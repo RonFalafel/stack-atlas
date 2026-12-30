@@ -20,10 +20,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python }}
-      - run: python -m unittest discover -s tests
+      - uses: astral-sh/setup-uv@v10.4.2                 # brings Python 3.9 also where the machine has none
+      - run: uv run --no-project --python ${{ matrix.python }} python -m unittest discover -s tests
 
   page:
     if: ${{ !github.event.repository.private }}
