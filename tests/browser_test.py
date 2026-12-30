@@ -97,6 +97,13 @@ def main():
         def open_(where, on=page):
             leave(on)
             on.goto(url + ("#" + where if where else ""))
+
+        def wheel(x, y, by):
+            """Turns the wheel, and waits until the page has heard it: a slow browser needs a moment."""
+            page.mouse.move(x, y)
+            page.evaluate("window.turned = false; addEventListener('wheel', () => { turned = true; }, {once: true})")
+            page.mouse.wheel(0, by)
+            page.wait_for_function("turned")
         inside = """() => { const s = document.getElementById('stage').getBoundingClientRect();
             return [...document.querySelectorAll('.node .tile, .area')].every(n => { const r = n.getBoundingClientRect(); return r.left >= s.left - 1 && r.right <= s.right + 1 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1; }); }"""
         # the legend covers nothing: no box, no name, no line
@@ -448,8 +455,7 @@ def main():
         page.keyboard.press("Escape")
         check("a card that moved the map puts it back", moved != home and box_() == home)
         page.evaluate("pickService(%r)" % ends)
-        page.mouse.move(400, 300)
-        page.mouse.wheel(0, -120)
+        wheel(400, 300, -120)
         mine_ = box_()
         page.keyboard.press("Escape")
         check("but not after the reader moved it", box_() == mine_)
@@ -467,8 +473,7 @@ def main():
         if d["flows"]:
             open_("")
             page.evaluate("openFlow(%r); goStep(1)" % d["flows"][0][0])
-            page.mouse.move(600, 300)
-            page.mouse.wheel(0, -200)
+            wheel(600, 300, -200)
             mine_ = box_()
             page.keyboard.press("Escape")
             check("a map that the reader moved during a flow stays there", box_() == mine_ and shown("#legend"))
@@ -605,8 +610,7 @@ def main():
         # moving about
         open_("")
         k = page.evaluate("box.k")
-        page.mouse.move(700, 400)
-        page.mouse.wheel(0, -300)
+        wheel(700, 400, -300)
         check("the wheel zooms", page.evaluate("box.k") > k)
         x = page.evaluate("box.x")
         page.mouse.down()
