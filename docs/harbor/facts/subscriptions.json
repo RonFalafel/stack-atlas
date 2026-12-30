@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "subscriptions",
+   "name": "subscriptions",
+   "role": "repeat orders",
+   "icon": "elixir",
+   "text": "Places an order every few weeks.",
+   "group": "orders",
+   "repo": "subscriptions",
+   "proof": [
+    "subscriptions/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "subscriptions",
+   "to": "checkout-service",
+   "kind": "http",
+   "name": "POST /checkouts",
+   "carries": "repeat cart",
+   "status": "live",
+   "proof": [
+    "subscriptions/src/checkout-service.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "subscriptions",
+   "to": "orders-db",
+   "kind": "sql",
+   "name": "table subscriptions",
+   "carries": "repeat orders",
+   "status": "live",
+   "proof": [
+    "subscriptions/src/orders-db.txt:34@0123abc"
+   ]
+  }
+ ]
+}

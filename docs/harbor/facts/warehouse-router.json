@@ -1,0 +1,57 @@
+{
+ "services": [
+  {
+   "id": "warehouse-router",
+   "name": "warehouse-router",
+   "role": "picks a warehouse",
+   "icon": "go",
+   "text": "Chooses the warehouse for each order.",
+   "group": "fulfil",
+   "repo": "warehouse-router",
+   "proof": [
+    "warehouse-router/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "warehouse-router",
+   "to": "stock-service",
+   "kind": "grpc",
+   "name": "Stock.Where",
+   "carries": "items",
+   "status": "live",
+   "proof": [
+    "warehouse-router/src/stock-service.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "warehouse-router",
+   "to": "pick-pack",
+   "kind": "kafka",
+   "name": "fulfil.jobs.v1",
+   "carries": "orders to pack",
+   "status": "live",
+   "proof": [
+    "warehouse-router/src/pick-pack.txt:34@0123abc"
+   ],
+   "example": [
+    {
+     "title": "Message",
+     "line": "topic fulfil.jobs.v1",
+     "body": {
+      "order_id": "ord_1042",
+      "warehouse": "north-1",
+      "lines": [
+       {
+        "sku": "mug-blue",
+        "shelf": "B-14",
+        "count": 2
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "cncf-envoy": {
+    "source": "cncf",
+    "url": "https://raw.githubusercontent.com/cncf/artwork/bffd512a8b625f15cf5f8e0427469380b5768e90/projects/envoy/icon/color/envoy-icon-color.svg",
+    "file": "cncf-envoy.svg",
+    "bytes": 1159,
+    "dark_file": "cncf-envoy_dark.svg",
+    "dark_url": "https://raw.githubusercontent.com/cncf/artwork/bffd512a8b625f15cf5f8e0427469380b5768e90/projects/envoy/icon/white/envoy-icon-white.svg"
+  },
+  "deno": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/deno.svg",
+    "file": "deno.svg",
+    "bytes": 1173,
+    "dark_file": "deno_dark.svg",
+    "dark_url": "https://svgl.app/library/deno_dark.svg"
+  },
+  "supabase": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/supabase.svg",
+    "file": "supabase.svg",
+    "bytes": 1082
+  },
+  "postgresql": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/postgresql.svg",
+    "file": "postgresql.svg",
+    "bytes": 3944
+  },
+  "openai": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/openai.svg",
+    "file": "openai.svg",
+    "bytes": 2430,
+    "dark_file": "openai_dark.svg",
+    "dark_url": "https://svgl.app/library/openai_dark.svg"
+  },
+  "redis": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/redis.svg",
+    "file": "redis.svg",
+    "bytes": 1928
+  },
+  "raw-githubusercontent-com-homarr-labs-dashboard-icons-main-svg-caddy-svg": {
+    "source": "explicit",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/caddy.svg",
+    "file": "raw-githubusercontent-com-homarr-labs-dashboard-icons-main-svg-caddy-svg.svg",
+    "bytes": 3363
+  },
+  "raw-githubusercontent-com-homarr-labs-dashboard-icons-main-svg-minio-svg": {
+    "source": "explicit",
+    "url": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/minio.svg",
+    "file": "raw-githubusercontent-com-homarr-labs-dashboard-icons-main-svg-minio-svg.svg",
+    "bytes": 774
+  }
+}

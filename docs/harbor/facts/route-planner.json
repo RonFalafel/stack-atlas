@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "route-planner",
+   "name": "route-planner",
+   "role": "routes",
+   "icon": "rust",
+   "text": "Plans each courier's day.",
+   "group": "delivery",
+   "repo": "route-planner",
+   "proof": [
+    "route-planner/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "route-planner",
+   "to": "google-maps",
+   "kind": "http",
+   "name": "POST /directions",
+   "carries": "stops",
+   "status": "live",
+   "proof": [
+    "route-planner/src/google-maps.txt:17@0123abc"
+   ]
+  }
+ ]
+}

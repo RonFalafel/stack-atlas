@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "alert-router",
+   "name": "alert-router",
+   "role": "wakes people",
+   "icon": "bell",
+   "text": "Sends an alert to who is on call.",
+   "area": "watch",
+   "repo": "alert-router",
+   "proof": [
+    "alert-router/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "alert-router",
+   "to": "twilio",
+   "kind": "http",
+   "name": "POST /Calls",
+   "carries": "calls to who is on call",
+   "status": "live",
+   "proof": [
+    "alert-router/src/twilio.txt:17@0123abc"
+   ]
+  }
+ ]
+}

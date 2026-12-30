@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "search-ranker",
+   "name": "search-ranker",
+   "role": "order of results",
+   "icon": "python",
+   "text": "Orders the results for this shopper.",
+   "group": "discovery",
+   "repo": "search-ranker",
+   "proof": [
+    "search-ranker/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "search-ranker",
+   "to": "feature-store",
+   "kind": "grpc",
+   "name": "Features.Get",
+   "carries": "product ids",
+   "status": "live",
+   "proof": [
+    "search-ranker/src/feature-store.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "search-ranker",
+   "to": "model-registry",
+   "kind": "http",
+   "name": "GET /models/ranker",
+   "carries": "ranking model",
+   "status": "live",
+   "proof": [
+    "search-ranker/src/model-registry.txt:34@0123abc"
+   ]
+  }
+ ]
+}

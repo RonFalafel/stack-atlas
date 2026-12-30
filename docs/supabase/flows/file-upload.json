@@ -1,0 +1,55 @@
+{
+ "title": "A picture is uploaded and shown small",
+ "question": "Who decides about a file, and where do the bytes go?",
+ "steps": [
+  {
+   "from": "app",
+   "to": "api-gw",
+   "title": "The user uploads a picture",
+   "api": "POST /storage/v1/object/{bucket}/{path}, GET /storage/v1/object/public/{bucket}/{path}"
+  },
+  {
+   "from": "api-gw",
+   "to": "storage",
+   "title": "No key check at the door",
+   "text": "The gateway passes everything under /storage/v1 on. Storage checks the JWT.",
+   "api": "POST /object/{bucket}/{path}, GET /render/image/{bucket}/{path}"
+  },
+  {
+   "from": "storage",
+   "to": "db",
+   "title": "May this user write here?",
+   "text": "Storage tries the insert as the user and rolls it back. If a policy says no, the upload stops here."
+  },
+  {
+   "from": "storage",
+   "to": "file-volume",
+   "title": "The bytes go to the folder",
+   "text": "Then the real row is written to storage.objects."
+  },
+  {
+   "from": "app",
+   "to": "api-gw",
+   "title": "Another page wants it 200 pixels wide",
+   "api": "GET /storage/v1/render/image/public/{bucket}/{path}"
+  },
+  {
+   "from": "api-gw",
+   "to": "storage",
+   "title": "Storage looks up the file",
+   "api": "POST /object/{bucket}/{path}, GET /render/image/{bucket}/{path}"
+  },
+  {
+   "from": "storage",
+   "to": "imgproxy",
+   "title": "Storage asks for a small copy",
+   "text": "It sends the path of the file and the size, not the picture."
+  },
+  {
+   "from": "file-volume",
+   "to": "imgproxy",
+   "title": "imgproxy opens the file itself",
+   "text": "Both containers mount the same folder. The small picture goes back the same way."
+  }
+ ]
+}

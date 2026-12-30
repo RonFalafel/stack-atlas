@@ -1,0 +1,44 @@
+{
+ "title": "A shopper logs in",
+ "question": "What happens to the cart they had before the login?",
+ "steps": [
+  {
+   "from": "browser",
+   "to": "front-end",
+   "api": "GET /login",
+   "title": "Name and password"
+  },
+  {
+   "from": "front-end",
+   "to": "user",
+   "api": "GET /login, POST /register",
+   "title": "Passed on as they are"
+  },
+  {
+   "from": "user",
+   "to": "user-db",
+   "api": "find customers, addresses, cards",
+   "title": "Is the password right?",
+   "text": "The user service looks the account up by name and compares a salted SHA-1 of the password with the saved one."
+  },
+  {
+   "from": "front-end",
+   "to": "carts",
+   "api": "GET /carts/:id/merge?sessionId=",
+   "title": "The two carts become one",
+   "text": "What was picked before the login moves into the customer's cart. If this fails, the login still works."
+  },
+  {
+   "from": "carts",
+   "to": "carts-db",
+   "api": "save and delete Cart, Item",
+   "title": "The cart of the session is deleted"
+  },
+  {
+   "from": "front-end",
+   "to": "session-db",
+   "title": "The session remembers the customer",
+   "text": "From now on every request of this browser belongs to them."
+  }
+ ]
+}

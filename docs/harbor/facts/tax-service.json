@@ -1,0 +1,17 @@
+{
+ "services": [
+  {
+   "id": "tax-service",
+   "name": "tax-service",
+   "role": "tax",
+   "icon": "csharp",
+   "text": "Tax for an address and a product.",
+   "group": "checkout",
+   "repo": "tax-service",
+   "proof": [
+    "tax-service/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": []
+}

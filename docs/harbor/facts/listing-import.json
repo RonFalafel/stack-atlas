@@ -1,0 +1,51 @@
+{
+ "services": [
+  {
+   "id": "listing-import",
+   "name": "listing-import",
+   "role": "product uploads",
+   "icon": "python",
+   "text": "Reads a seller's product file.",
+   "group": "sellers",
+   "repo": "listing-import",
+   "proof": [
+    "listing-import/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "listing-import",
+   "to": "catalog-api",
+   "kind": "http",
+   "name": "POST /products/bulk",
+   "carries": "products",
+   "status": "live",
+   "proof": [
+    "listing-import/src/catalog-api.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "listing-import",
+   "to": "media-service",
+   "kind": "http",
+   "name": "POST /media",
+   "carries": "pictures",
+   "status": "live",
+   "proof": [
+    "listing-import/src/media-service.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "listing-import",
+   "to": "file-service",
+   "kind": "http",
+   "name": "GET /files/{id}",
+   "carries": "file id",
+   "status": "live",
+   "proof": [
+    "listing-import/src/file-service.txt:51@0123abc"
+   ]
+  }
+ ]
+}

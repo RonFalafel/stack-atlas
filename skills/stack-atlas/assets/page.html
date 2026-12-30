@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%TEXT%%">
+<link rel="icon" href="%%LOGO%%">
+<style>
+%%CSS%%
+</style>
+</head>
+<body>
+<header>
+  <div id="where"><button id="title" data-home></button><button id="info" data-info data-icon="info" title="About this map" aria-label="About this map"></button><span id="crumb"></span></div>
+  <div id="find">
+    <span data-icon="search"></span>
+    <input id="q" type="search" placeholder="Search" title="Services, what they send, topics, teams, flows" autocomplete="off" spellcheck="false" aria-label="Search" aria-controls="hits">
+    <kbd>/</kbd>
+    <div id="hits" class="sheet" role="listbox" hidden></div>
+  </div>
+  <nav id="menus" aria-label="Flows and settings"></nav>
+</header>
+<main id="stage">
+  <svg id="drawing" role="group" aria-label="Map of services"><g id="world"></g></svg>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="legend"></div>
+  <div id="zoom" class="sheet">
+    <button data-z="out" title="Zoom out (-)" aria-label="Zoom out" data-icon="minus"></button>
+    <button data-z="fit" title="Fit the screen (0)" aria-label="Fit the screen" data-icon="maximize"></button>
+    <button data-z="in" title="Zoom in (+)" aria-label="Zoom in" data-icon="plus"></button>
+  </div>
+  <aside id="card" class="sheet" tabindex="-1" hidden aria-label="Details"></aside>
+</main>
+<section id="player" hidden aria-live="polite" aria-label="Steps"></section>
+<div id="menu" class="sheet" hidden></div>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>
+%%JS%%
+</script>
+</body>
+</html>

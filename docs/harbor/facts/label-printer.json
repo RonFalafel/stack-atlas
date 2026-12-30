@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "label-printer",
+   "name": "label-printer",
+   "role": "parcel labels",
+   "icon": "printer",
+   "text": "Makes the label of a carrier.",
+   "group": "delivery",
+   "repo": "label-printer",
+   "proof": [
+    "label-printer/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "label-printer",
+   "to": "file-service",
+   "kind": "http",
+   "name": "POST /files",
+   "carries": "label PDF",
+   "status": "live",
+   "proof": [
+    "label-printer/src/file-service.txt:17@0123abc"
+   ]
+  }
+ ]
+}

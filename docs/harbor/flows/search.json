@@ -1,0 +1,49 @@
+{
+ "id": "search",
+ "title": "A search",
+ "question": "What happens between typing and seeing results?",
+ "steps": [
+  {
+   "from": "web-shop",
+   "to": "edge-gateway",
+   "api": "GET /shop/* , POST /shop/*",
+   "title": "edge-gateway gets shop requests",
+   "text": ""
+  },
+  {
+   "from": "edge-gateway",
+   "to": "bff-shop",
+   "api": "HTTP with the shopper's token",
+   "title": "bff-shop gets shop requests",
+   "text": ""
+  },
+  {
+   "from": "bff-shop",
+   "to": "search-api",
+   "api": "GET /search",
+   "title": "search-api gets query",
+   "text": ""
+  },
+  {
+   "from": "search-api",
+   "to": "search-index",
+   "api": "POST /products/_search",
+   "title": "search-index gets query",
+   "text": ""
+  },
+  {
+   "from": "search-api",
+   "to": "search-ranker",
+   "api": "Ranker.Order",
+   "title": "search-ranker gets found products",
+   "text": ""
+  },
+  {
+   "from": "search-ranker",
+   "to": "feature-store",
+   "api": "Features.Get",
+   "title": "feature-store gets product ids",
+   "text": ""
+  }
+ ]
+}

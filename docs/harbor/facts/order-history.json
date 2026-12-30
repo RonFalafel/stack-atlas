@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "order-history",
+   "name": "order-history",
+   "role": "past orders",
+   "icon": "go",
+   "text": "A fast read copy of orders for the shop.",
+   "group": "orders",
+   "repo": "order-history",
+   "proof": [
+    "order-history/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "order-history",
+   "to": "orders-db",
+   "kind": "sql",
+   "name": "read copy",
+   "carries": "past orders",
+   "status": "live",
+   "proof": [
+    "order-history/src/orders-db.txt:17@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "payouts",
+   "name": "payouts",
+   "role": "pays sellers",
+   "icon": "kotlin",
+   "text": "Pays each seller once a week.",
+   "group": "payments",
+   "repo": "payouts",
+   "proof": [
+    "payouts/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "payouts",
+   "to": "stripe",
+   "kind": "http",
+   "name": "POST /v1/transfers",
+   "carries": "transfers to sellers",
+   "status": "live",
+   "proof": [
+    "payouts/src/stripe.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "payouts",
+   "to": "invoice-maker",
+   "kind": "http",
+   "name": "POST /invoices",
+   "carries": "payout to bill",
+   "status": "live",
+   "proof": [
+    "payouts/src/invoice-maker.txt:34@0123abc"
+   ]
+  }
+ ]
+}

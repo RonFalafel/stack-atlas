@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "gift-cards",
+   "name": "gift-cards",
+   "role": "gift cards",
+   "icon": "kotlin",
+   "text": "Balances and codes.",
+   "group": "checkout",
+   "repo": "gift-cards",
+   "proof": [
+    "gift-cards/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "gift-cards",
+   "to": "ledger",
+   "kind": "kafka",
+   "name": "giftcards.used.v1",
+   "carries": "gift cards used",
+   "status": "live",
+   "proof": [
+    "gift-cards/src/ledger.txt:17@0123abc"
+   ]
+  }
+ ]
+}

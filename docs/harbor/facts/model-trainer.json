@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "model-trainer",
+   "name": "model-trainer",
+   "role": "trains the models",
+   "icon": "python",
+   "text": "Trains ranking, fraud and arrival models each night.",
+   "group": "data",
+   "repo": "model-trainer",
+   "proof": [
+    "model-trainer/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "model-trainer",
+   "to": "data-warehouse",
+   "kind": "sql",
+   "name": "training sets",
+   "carries": "query",
+   "status": "live",
+   "proof": [
+    "model-trainer/src/data-warehouse.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "model-trainer",
+   "to": "model-registry",
+   "kind": "http",
+   "name": "PUT /models/{name}",
+   "carries": "trained models",
+   "status": "live",
+   "proof": [
+    "model-trainer/src/model-registry.txt:34@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "commission-engine",
+   "name": "commission-engine",
+   "role": "fees",
+   "icon": "scala",
+   "text": "Works out the fee on each sale.",
+   "group": "sellers",
+   "repo": "commission-engine",
+   "proof": [
+    "commission-engine/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "commission-engine",
+   "to": "ledger",
+   "kind": "kafka",
+   "name": "sellers.fees.v1",
+   "carries": "fees",
+   "status": "live",
+   "proof": [
+    "commission-engine/src/ledger.txt:17@0123abc"
+   ]
+  }
+ ]
+}

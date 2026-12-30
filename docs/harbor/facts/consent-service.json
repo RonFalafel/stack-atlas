@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "consent-service",
+   "name": "consent-service",
+   "role": "privacy choices",
+   "icon": "kotlin",
+   "text": "What each person agreed to.",
+   "group": "identity",
+   "repo": "consent-service",
+   "proof": [
+    "consent-service/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "consent-service",
+   "to": "accounts-db",
+   "kind": "sql",
+   "name": "table consents",
+   "carries": "choices",
+   "status": "live",
+   "proof": [
+    "consent-service/src/accounts-db.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "consent-service",
+   "to": "event-collector",
+   "kind": "kafka",
+   "name": "privacy.consents.v1",
+   "carries": "choices",
+   "status": "live",
+   "proof": [
+    "consent-service/src/event-collector.txt:34@0123abc"
+   ]
+  }
+ ]
+}

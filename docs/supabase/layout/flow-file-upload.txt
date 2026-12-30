@@ -1,0 +1,3 @@
+.    .       db        .
+app  api-gw  storage   file-volume
+.    .       imgproxy  .

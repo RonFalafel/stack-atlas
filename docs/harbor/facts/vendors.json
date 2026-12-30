@@ -1,0 +1,69 @@
+{
+ "services": [
+  {
+   "id": "stripe",
+   "name": "Stripe",
+   "role": "card payments",
+   "icon": "stripe",
+   "text": "Card payments.",
+   "area": "vendors"
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "role": "wallet payments",
+   "icon": "paypal",
+   "text": "Wallet payments.",
+   "area": "vendors"
+  },
+  {
+   "id": "sendgrid",
+   "name": "SendGrid",
+   "role": "sends email",
+   "icon": "sendgrid",
+   "text": "Sends email.",
+   "area": "vendors"
+  },
+  {
+   "id": "twilio",
+   "name": "Twilio",
+   "role": "sends texts",
+   "icon": "twilio",
+   "text": "Sends text messages.",
+   "area": "vendors"
+  },
+  {
+   "id": "google-maps",
+   "name": "Google Maps",
+   "role": "maps and traffic",
+   "icon": "google-maps",
+   "text": "Travel times.",
+   "area": "vendors"
+  },
+  {
+   "id": "carriers",
+   "name": "Other carriers",
+   "role": "other carriers",
+   "icon": "truck",
+   "text": "Parcel companies for far addresses.",
+   "area": "vendors"
+  },
+  {
+   "id": "zendesk",
+   "name": "Zendesk",
+   "role": "support desk",
+   "icon": "zendesk",
+   "text": "Where support staff answer.",
+   "area": "vendors"
+  },
+  {
+   "id": "claude-api",
+   "name": "Claude API",
+   "role": "language model",
+   "icon": "anthropic",
+   "text": "Answers for the help bot.",
+   "area": "vendors"
+  }
+ ],
+ "apis": []
+}

@@ -1,0 +1,50 @@
+{
+ "title": "Socks go into the cart",
+ "question": "Where do the socks and their price come from?",
+ "steps": [
+  {
+   "from": "browser",
+   "to": "front-end",
+   "api": "GET /catalogue, GET /catalogue/:id, GET /catalogue/size, GET /tags",
+   "title": "The shopper opens the catalogue"
+  },
+  {
+   "from": "front-end",
+   "to": "catalogue",
+   "api": "GET /catalogue, GET /catalogue/{id}, GET /catalogue/size, GET /tags",
+   "title": "The front-end asks for a page of socks"
+  },
+  {
+   "from": "catalogue",
+   "to": "catalogue-db",
+   "title": "The socks come from MySQL"
+  },
+  {
+   "from": "browser",
+   "to": "front-end",
+   "api": "POST /cart, POST /cart/update, DELETE /cart/:id",
+   "title": "Add to cart",
+   "text": "Only the id of the sock is sent, no price."
+  },
+  {
+   "from": "front-end",
+   "to": "catalogue",
+   "api": "GET /catalogue, GET /catalogue/{id}, GET /catalogue/size, GET /tags",
+   "title": "The price is looked up again",
+   "text": "So nobody can send a price of their own from the browser."
+  },
+  {
+   "from": "front-end",
+   "to": "carts",
+   "api": "POST /carts/:id/items, PATCH /carts/:id/items, DELETE /carts/:id/items/:itemId",
+   "title": "The sock and its price go to carts",
+   "text": "The same sock twice makes one line with the number 2."
+  },
+  {
+   "from": "carts",
+   "to": "carts-db",
+   "api": "save and delete Cart, Item",
+   "title": "The cart is saved"
+  }
+ ]
+}

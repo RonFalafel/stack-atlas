@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "seller-portal",
+   "name": "seller-portal",
+   "role": "sellers' website",
+   "icon": "react",
+   "text": "Where sellers manage products and money.",
+   "group": "partners",
+   "repo": "seller-portal",
+   "proof": [
+    "seller-portal/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "seller-portal",
+   "to": "edge-gateway",
+   "kind": "http",
+   "name": "/partners/*",
+   "carries": "seller requests",
+   "status": "live",
+   "proof": [
+    "seller-portal/src/edge-gateway.txt:17@0123abc"
+   ]
+  }
+ ]
+}

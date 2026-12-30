@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "supplier-hub",
+   "name": "supplier-hub",
+   "role": "suppliers",
+   "icon": "php",
+   "text": "Orders and delivery notes of suppliers.",
+   "group": "fulfil",
+   "repo": "supplier-hub",
+   "proof": [
+    "supplier-hub/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "supplier-hub",
+   "to": "stock-service",
+   "kind": "kafka",
+   "name": "suppliers.arrivals.v1",
+   "carries": "arrived goods",
+   "status": "live",
+   "proof": [
+    "supplier-hub/src/stock-service.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "supplier-hub",
+   "to": "file-service",
+   "kind": "http",
+   "name": "POST /files",
+   "carries": "delivery notes",
+   "status": "live",
+   "proof": [
+    "supplier-hub/src/file-service.txt:34@0123abc"
+   ]
+  }
+ ]
+}

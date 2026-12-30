@@ -1,0 +1,59 @@
+{
+ "services": [
+  {
+   "id": "supavisor",
+   "name": "Supavisor",
+   "group": "pooling",
+   "role": "connection pooler",
+   "icon": "merge",
+   "repo": "supavisor",
+   "runs": "supabase/supavisor:2.10.6, ports 5432 and 6543",
+   "aliases": [
+    "pooler",
+    "supabase-pooler"
+   ],
+   "text": "Lets many clients share a few database connections. Port 5432 keeps a connection for a whole session, port 6543 lends one per transaction. It is the only way to reach Postgres from outside: the db container opens no port. The app's API calls don't pass here.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:581@e62ad28740",
+    "supavisor/config/runtime.exs:303-305@a51e2e3549"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "supavisor",
+   "to": "db",
+   "kind": "postgres",
+   "name": "db:5432",
+   "carries": "SQL, shared connections",
+   "proof": [
+    "supavisor/lib/supavisor/db_handler.ex:323@a51e2e3549",
+    "supabase/docker/volumes/pooler/pooler.exs:11@e62ad28740"
+   ]
+  },
+  {
+   "from": "supavisor",
+   "to": "db",
+   "kind": "sql",
+   "name": "pgbouncer.get_auth()",
+   "carries": "password lookup",
+   "text": "Supavisor has no passwords of its own. It asks for the hash of whoever connects.",
+   "proof": [
+    "supavisor/lib/supavisor/auth_query.ex:107@a51e2e3549",
+    "supabase/docker/volumes/pooler/pooler.exs:15@e62ad28740"
+   ]
+  },
+  {
+   "from": "supavisor",
+   "to": "internal-db",
+   "kind": "sql",
+   "name": "_supavisor.tenants, _supavisor.users",
+   "carries": "its own settings",
+   "proof": [
+    "supavisor/lib/supavisor/tenants/tenant.ex:11@a51e2e3549",
+    "supabase/docker/docker-compose.yml:614@e62ad28740",
+    "supabase/docker/volumes/pooler/pooler.exs:29@e62ad28740"
+   ]
+  }
+ ]
+}

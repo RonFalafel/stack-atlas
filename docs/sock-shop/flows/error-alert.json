@@ -1,0 +1,24 @@
+{
+ "title": "Something breaks",
+ "question": "Who hears about it when a service gives errors?",
+ "steps": [
+  {
+   "from": "prometheus",
+   "to": "alertmanager",
+   "title": "Too many errors for 5 minutes",
+   "text": "Prometheus asks every service for its numbers each 15 seconds. But the rule watches a name that only shipping still sends, so errors in orders or carts would stay silent."
+  },
+  {
+   "from": "alertmanager",
+   "to": "slack",
+   "title": "A message in #sockshop-ops",
+   "text": "Only when the installer gave it a webhook."
+  },
+  {
+   "from": "grafana",
+   "to": "prometheus",
+   "title": "Someone opens the dashboard",
+   "text": "The shop's graphs ask for the same old name, so most of them would be empty."
+  }
+ ]
+}

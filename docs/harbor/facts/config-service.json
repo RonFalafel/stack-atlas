@@ -1,0 +1,234 @@
+{
+ "services": [
+  {
+   "id": "config-service",
+   "name": "config-service",
+   "role": "settings",
+   "icon": "cog",
+   "text": "Settings of every service, live.",
+   "group": "shared",
+   "repo": "config-service",
+   "proof": [
+    "config-service/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "config-service",
+   "to": "edge-gateway",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/edge-gateway.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "bff-shop",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/bff-shop.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "bff-partners",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/bff-partners.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "auth-service",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/auth-service.txt:68@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "catalog-api",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/catalog-api.txt:85@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "price-engine",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/price-engine.txt:102@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "search-api",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/search-api.txt:119@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "checkout-service",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/checkout-service.txt:136@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "payment-gateway",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/payment-gateway.txt:153@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "payment-router",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/payment-router.txt:170@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "order-service",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/order-service.txt:187@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "stock-service",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/stock-service.txt:204@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "shipment-service",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/shipment-service.txt:221@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "notifier",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/notifier.txt:238@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "help-bot",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/help-bot.txt:255@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "experiments",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/experiments.txt:272@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "courier-dispatch",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/courier-dispatch.txt:289@0123abc"
+   ]
+  },
+  {
+   "from": "config-service",
+   "to": "fraud-scorer",
+   "kind": "grpc",
+   "name": "Settings.Watch",
+   "carries": "settings",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "config-service/src/fraud-scorer.txt:306@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "courier-app",
+   "name": "courier-app",
+   "role": "couriers' app",
+   "icon": "flutter",
+   "text": "Routes, scans and proof of delivery.",
+   "group": "partners",
+   "repo": "courier-app",
+   "proof": [
+    "courier-app/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "courier-app",
+   "to": "edge-gateway",
+   "kind": "http",
+   "name": "/partners/courier/*",
+   "carries": "scans and positions",
+   "status": "live",
+   "proof": [
+    "courier-app/src/edge-gateway.txt:17@0123abc"
+   ]
+  }
+ ]
+}

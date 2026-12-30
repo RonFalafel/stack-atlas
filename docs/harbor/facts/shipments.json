@@ -1,0 +1,73 @@
+{
+ "services": [
+  {
+   "id": "shipment-service",
+   "name": "shipment-service",
+   "role": "shipments",
+   "icon": "go",
+   "text": "A parcel from the warehouse to the door.",
+   "group": "delivery",
+   "repo": "shipments",
+   "proof": [
+    "shipments/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "shipment-service",
+   "to": "orders-db",
+   "kind": "sql",
+   "name": "table shipments",
+   "carries": "shipments",
+   "status": "live",
+   "proof": [
+    "shipments/src/orders-db.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "shipment-service",
+   "to": "courier-dispatch",
+   "kind": "kafka",
+   "name": "delivery.shipments.v1",
+   "carries": "parcels to deliver",
+   "status": "live",
+   "proof": [
+    "shipments/src/courier-dispatch.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "shipment-service",
+   "to": "carriers",
+   "kind": "http",
+   "name": "carrier APIs",
+   "carries": "far parcels",
+   "status": "live",
+   "proof": [
+    "shipments/src/carriers.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "shipment-service",
+   "to": "tracking-api",
+   "kind": "kafka",
+   "name": "delivery.shipments.v1",
+   "carries": "parcel states",
+   "status": "live",
+   "proof": [
+    "shipments/src/tracking-api.txt:68@0123abc"
+   ]
+  },
+  {
+   "from": "shipment-service",
+   "to": "order-service",
+   "kind": "kafka",
+   "name": "delivery.shipments.v1",
+   "carries": "parcel states",
+   "status": "live",
+   "proof": [
+    "shipments/src/order-service.txt:85@0123abc"
+   ]
+  }
+ ]
+}

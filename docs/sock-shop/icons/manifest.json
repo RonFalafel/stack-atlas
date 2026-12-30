@@ -1,0 +1,104 @@
+{
+  "java": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/java.svg",
+    "file": "java.svg",
+    "bytes": 852
+  },
+  "go": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/golang.svg",
+    "file": "go.svg",
+    "bytes": 1472,
+    "dark_file": "go_dark.svg",
+    "dark_url": "https://svgl.app/library/golang_dark.svg"
+  },
+  "traefikproxy": {
+    "source": "devicon",
+    "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/traefikproxy/traefikproxy-original.svg",
+    "file": "traefikproxy.svg",
+    "bytes": 1407
+  },
+  "nodejs": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/nodejs.svg",
+    "file": "nodejs.svg",
+    "bytes": 2491
+  },
+  "mysql": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/mysql-icon-light.svg",
+    "file": "mysql.svg",
+    "bytes": 925,
+    "dark_file": "mysql_dark.svg",
+    "dark_url": "https://svgl.app/library/mysql-icon-dark.svg"
+  },
+  "mongodb": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/mongodb-icon-light.svg",
+    "file": "mongodb.svg",
+    "bytes": 518,
+    "dark_file": "mongodb_dark.svg",
+    "dark_url": "https://svgl.app/library/mongodb-icon-dark.svg"
+  },
+  "rabbitmq": {
+    "source": "devicon",
+    "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/rabbitmq/rabbitmq-original.svg",
+    "file": "rabbitmq.svg",
+    "bytes": 634
+  },
+  "redis": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/redis.svg",
+    "file": "redis.svg",
+    "bytes": 1928
+  },
+  "prometheus": {
+    "source": "cncf",
+    "url": "https://raw.githubusercontent.com/cncf/artwork/bffd512a8b625f15cf5f8e0427469380b5768e90/projects/prometheus/icon/color/prometheus-icon-color.svg",
+    "file": "prometheus.svg",
+    "bytes": 1389,
+    "dark_file": "prometheus_dark.svg",
+    "dark_url": "https://raw.githubusercontent.com/cncf/artwork/bffd512a8b625f15cf5f8e0427469380b5768e90/projects/prometheus/icon/white/prometheus-icon-white.svg"
+  },
+  "grafana": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/grafana.svg",
+    "file": "grafana.svg",
+    "bytes": 5850
+  },
+  "slack": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/slack.svg",
+    "file": "slack.svg",
+    "bytes": 1497
+  },
+  "fluentd": {
+    "source": "cncf",
+    "url": "https://raw.githubusercontent.com/cncf/artwork/bffd512a8b625f15cf5f8e0427469380b5768e90/projects/fluentd/icon/color/fluentd-icon-color.svg",
+    "file": "fluentd.svg",
+    "bytes": 4204,
+    "dark_file": "fluentd_dark.svg",
+    "dark_url": "https://raw.githubusercontent.com/cncf/artwork/bffd512a8b625f15cf5f8e0427469380b5768e90/projects/fluentd/icon/white/fluentd-icon-white.svg"
+  },
+  "elasticsearch": {
+    "source": "devicon",
+    "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/elasticsearch/elasticsearch-original.svg",
+    "file": "elasticsearch.svg",
+    "bytes": 552
+  },
+  "kibana": {
+    "source": "devicon",
+    "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/kibana/kibana-original.svg",
+    "file": "kibana.svg",
+    "bytes": 352
+  },
+  "jaeger": {
+    "source": "cncf",
+    "url": "https://raw.githubusercontent.com/cncf/artwork/bffd512a8b625f15cf5f8e0427469380b5768e90/projects/jaeger/icon/color/jaeger-icon-color.svg",
+    "file": "jaeger.svg",
+    "bytes": 34653,
+    "dark_file": "jaeger_dark.svg",
+    "dark_url": "https://raw.githubusercontent.com/cncf/artwork/bffd512a8b625f15cf5f8e0427469380b5768e90/projects/jaeger/icon/white/jaeger-icon-white.svg"
+  }
+}

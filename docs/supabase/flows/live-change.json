@@ -1,0 +1,51 @@
+{
+ "title": "A change shows up live",
+ "question": "How does a new row get to everybody who is watching?",
+ "steps": [
+  {
+   "from": "app",
+   "to": "api-gw",
+   "title": "Ada's app starts to listen",
+   "text": "It opens a WebSocket and joins a channel for the table todos.",
+   "api": "GET /realtime/v1/websocket (phx_join)"
+  },
+  {
+   "from": "api-gw",
+   "to": "realtime",
+   "title": "The socket reaches Realtime",
+   "text": "The gateway puts the tenant's name into the host header.",
+   "api": "GET /socket/websocket (phx_join)"
+  },
+  {
+   "from": "realtime",
+   "to": "db",
+   "title": "Realtime writes down who listens",
+   "text": "The table, the filter, and the claims of Ada's JWT.",
+   "api": "realtime.subscription"
+  },
+  {
+   "from": "rest",
+   "to": "db",
+   "title": "Bob adds a row",
+   "text": "His app does a normal insert. PostgREST knows nothing about Ada."
+  },
+  {
+   "from": "realtime",
+   "to": "db",
+   "title": "Realtime asks what is new",
+   "text": "Every 100 ms. The database compares each new row with the rights of each listener, and the answer has the row and who may see it.",
+   "api": "realtime.list_changes()"
+  },
+  {
+   "from": "realtime",
+   "to": "api-gw",
+   "title": "Only those who may see it",
+   "text": "The list of subscription ids says which sockets get the row."
+  },
+  {
+   "from": "api-gw",
+   "to": "app",
+   "title": "The row appears in Ada's app"
+  }
+ ]
+}

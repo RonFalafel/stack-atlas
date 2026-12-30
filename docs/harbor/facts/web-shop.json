@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "web-shop",
+   "name": "web-shop",
+   "role": "the shop in a browser",
+   "icon": "react",
+   "text": "The public shop.",
+   "group": "shoppers",
+   "repo": "web-shop",
+   "proof": [
+    "web-shop/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "web-shop",
+   "to": "edge-gateway",
+   "kind": "http",
+   "name": "GET /shop/* , POST /shop/*",
+   "carries": "shop requests",
+   "status": "live",
+   "proof": [
+    "web-shop/src/edge-gateway.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "web-shop",
+   "to": "sentry",
+   "kind": "http",
+   "name": "POST /envelope",
+   "carries": "errors",
+   "status": "live",
+   "proof": [
+    "web-shop/src/sentry.txt:34@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "id": "checkout",
+ "title": "A shopper buys something",
+ "question": "How does a cart become a parcel?",
+ "steps": [
+  {
+   "from": "web-shop",
+   "to": "edge-gateway",
+   "api": "GET /shop/* , POST /shop/*",
+   "title": "edge-gateway gets shop requests",
+   "text": ""
+  },
+  {
+   "from": "edge-gateway",
+   "to": "bff-shop",
+   "api": "HTTP with the shopper's token",
+   "title": "bff-shop gets shop requests",
+   "text": ""
+  },
+  {
+   "from": "bff-shop",
+   "to": "checkout-service",
+   "api": "POST /checkouts",
+   "title": "checkout-service gets cart to buy",
+   "text": "Starts a checkout. The answer comes when the order is placed or refused."
+  },
+  {
+   "from": "checkout-service",
+   "to": "price-engine",
+   "api": "Prices.Fix",
+   "title": "The price is fixed",
+   "text": ""
+  },
+  {
+   "from": "checkout-service",
+   "to": "stock-service",
+   "api": "Stock.Hold",
+   "title": "The items are held",
+   "text": ""
+  },
+  {
+   "from": "checkout-service",
+   "to": "payment-gateway",
+   "api": "POST /payments",
+   "title": "The payment starts",
+   "text": "The amount, the order and a one-time card token."
+  },
+  {
+   "from": "payment-gateway",
+   "to": "fraud-scorer",
+   "api": "Fraud.Score",
+   "title": "Is it fraud?",
+   "text": ""
+  },
+  {
+   "from": "payment-gateway",
+   "to": "payment-router",
+   "api": "Router.Charge",
+   "title": "payment-router gets payment",
+   "text": ""
+  },
+  {
+   "from": "payment-router",
+   "to": "stripe",
+   "api": "POST /v1/payment_intents",
+   "title": "stripe gets card payments",
+   "text": ""
+  },
+  {
+   "from": "checkout-service",
+   "to": "order-service",
+   "api": "POST /orders",
+   "title": "The order is placed",
+   "text": ""
+  },
+  {
+   "from": "order-service",
+   "to": "warehouse-router",
+   "api": "orders.events.v3",
+   "title": "warehouse-router gets order events",
+   "text": "Every change of an order. The most read topic of the platform."
+  },
+  {
+   "from": "warehouse-router",
+   "to": "pick-pack",
+   "api": "fulfil.jobs.v1",
+   "title": "pick-pack gets orders to pack",
+   "text": ""
+  },
+  {
+   "from": "pick-pack",
+   "to": "shipment-service",
+   "api": "fulfil.packed.v1",
+   "title": "shipment-service gets packed parcels",
+   "text": ""
+  }
+ ]
+}

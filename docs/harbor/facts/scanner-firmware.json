@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "warehouse-scanner",
+   "name": "warehouse-scanner",
+   "role": "handheld scanner",
+   "icon": "smartphone",
+   "text": "Scans shelves and parcels in a warehouse.",
+   "group": "partners",
+   "repo": "scanner-firmware",
+   "proof": [
+    "scanner-firmware/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "warehouse-scanner",
+   "to": "pick-pack",
+   "kind": "mqtt",
+   "name": "warehouse/{id}/scans",
+   "carries": "scans",
+   "status": "live",
+   "proof": [
+    "scanner-firmware/src/pick-pack.txt:17@0123abc"
+   ]
+  }
+ ]
+}

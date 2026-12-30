@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "stock-sync",
+   "name": "stock-sync",
+   "role": "sellers' stock",
+   "icon": "python",
+   "text": "Copies stock from sellers' own systems.",
+   "group": "fulfil",
+   "repo": "stock-sync",
+   "proof": [
+    "stock-sync/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "stock-sync",
+   "to": "stock-service",
+   "kind": "http",
+   "name": "PUT /stock/bulk",
+   "carries": "sellers' stock",
+   "status": "live",
+   "proof": [
+    "stock-sync/src/stock-service.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "stock-sync",
+   "to": "scheduler",
+   "kind": "http",
+   "name": "POST /jobs",
+   "carries": "job",
+   "status": "live",
+   "proof": [
+    "stock-sync/src/scheduler.txt:34@0123abc"
+   ]
+  }
+ ]
+}

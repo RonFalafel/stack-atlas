@@ -1,0 +1,62 @@
+{
+ "services": [
+  {
+   "id": "chat-service",
+   "name": "chat-service",
+   "role": "live chat",
+   "icon": "elixir",
+   "text": "Chat between shoppers and staff.",
+   "group": "support",
+   "repo": "chat-service",
+   "proof": [
+    "chat-service/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "chat-service",
+   "to": "ticket-bridge",
+   "kind": "kafka",
+   "name": "support.chats.v1",
+   "carries": "closed chats",
+   "status": "live",
+   "proof": [
+    "chat-service/src/ticket-bridge.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "chat-service",
+   "to": "help-bot",
+   "kind": "grpc",
+   "name": "HelpBot.Answer",
+   "carries": "question",
+   "status": "live",
+   "proof": [
+    "chat-service/src/help-bot.txt:34@0123abc"
+   ],
+   "example": [
+    {
+     "title": "Request",
+     "line": "HelpBot.Answer",
+     "body": {
+      "chat_id": "chat_77",
+      "question": "Where is my parcel?",
+      "language": "en"
+     }
+    }
+   ]
+  },
+  {
+   "from": "chat-service",
+   "to": "cart-cache",
+   "kind": "redis",
+   "name": "chat:{id}",
+   "carries": "open chats",
+   "status": "live",
+   "proof": [
+    "chat-service/src/cart-cache.txt:51@0123abc"
+   ]
+  }
+ ]
+}

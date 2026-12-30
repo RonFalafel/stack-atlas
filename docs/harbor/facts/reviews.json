@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "reviews-api",
+   "name": "reviews-api",
+   "role": "reviews",
+   "icon": "ruby",
+   "text": "Stars and texts of buyers.",
+   "group": "catalog",
+   "repo": "reviews",
+   "proof": [
+    "reviews/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "reviews-api",
+   "to": "catalog-db",
+   "kind": "mongodb",
+   "name": "collection reviews",
+   "carries": "reviews",
+   "status": "live",
+   "proof": [
+    "reviews/src/catalog-db.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "reviews-api",
+   "to": "catalog-indexer",
+   "kind": "kafka",
+   "name": "reviews.scores.v1",
+   "carries": "star scores",
+   "status": "live",
+   "proof": [
+    "reviews/src/catalog-indexer.txt:34@0123abc"
+   ]
+  }
+ ]
+}

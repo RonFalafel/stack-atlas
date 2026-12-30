@@ -1,0 +1,73 @@
+{
+  "title": "Supabase, self-hosted",
+  "text": "What the containers of the Docker setup do for each other, and how a request from supabase-js reaches Postgres. An example of stack-atlas read from the public code, not made by Supabase.",
+  "repos": {
+    "auth": "https://github.com/supabase/auth",
+    "edge-runtime": "https://github.com/supabase/edge-runtime",
+    "postgres-meta": "https://github.com/supabase/postgres-meta",
+    "realtime": "https://github.com/supabase/realtime",
+    "storage": "https://github.com/supabase/storage",
+    "supabase-js": "https://github.com/supabase/supabase-js",
+    "supabase": "https://github.com/supabase/supabase",
+    "supavisor": "https://github.com/supabase/supavisor",
+    "postgrest": "https://github.com/PostgREST/postgrest",
+    "logflare": "https://github.com/Logflare/logflare"
+  },
+  "areas": [
+    {
+      "id": "clients",
+      "name": "Clients",
+      "color": "orange"
+    },
+    {
+      "id": "platform",
+      "name": "Supabase containers",
+      "color": "blue",
+      "text": "What docker compose up starts, and three optional add-ons.",
+      "groups": [
+        {
+          "id": "entry",
+          "name": "Front door"
+        },
+        {
+          "id": "apis",
+          "name": "App services",
+          "color": "green"
+        },
+        {
+          "id": "dashboard",
+          "name": "Dashboard"
+        },
+        {
+          "id": "pooling",
+          "name": "Connection pooling"
+        },
+        {
+          "id": "logs",
+          "name": "Logs (optional)"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "color": "teal",
+      "text": "One Postgres container and three folders or buckets."
+    },
+    {
+      "id": "outside",
+      "name": "Outside",
+      "color": "purple",
+      "text": "Things you bring yourself, or the internet."
+    }
+  ],
+  "mainPath": [
+    "app",
+    "api-gw",
+    "rest",
+    "db"
+  ],
+  "quiet": [
+    "vector"
+  ]
+}

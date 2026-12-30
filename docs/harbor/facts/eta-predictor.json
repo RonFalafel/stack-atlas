@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "eta-predictor",
+   "name": "eta-predictor",
+   "role": "arrival times",
+   "icon": "python",
+   "text": "Guesses when a parcel arrives.",
+   "group": "delivery",
+   "repo": "eta-predictor",
+   "proof": [
+    "eta-predictor/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "eta-predictor",
+   "to": "model-registry",
+   "kind": "http",
+   "name": "GET /models/eta",
+   "carries": "arrival model",
+   "status": "live",
+   "proof": [
+    "eta-predictor/src/model-registry.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "eta-predictor",
+   "to": "feature-store",
+   "kind": "grpc",
+   "name": "Features.Get",
+   "carries": "area and hour",
+   "status": "dev",
+   "proof": [
+    "eta-predictor/src/feature-store.txt:34@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "title": "An admin runs SQL in the dashboard",
+ "question": "Why does the dashboard not use the REST API?",
+ "steps": [
+  {
+   "from": "dashboard-user",
+   "to": "api-gw",
+   "title": "The admin opens the SQL editor",
+   "text": "The gateway asks for the dashboard's user name and password."
+  },
+  {
+   "from": "api-gw",
+   "to": "studio",
+   "title": "The browser sends the SQL to Studio",
+   "text": "To Studio's own server side, not to the database.",
+   "api": "/* (all other paths)"
+  },
+  {
+   "from": "studio",
+   "to": "meta",
+   "title": "Studio passes it to postgres-meta",
+   "text": "With the connection string, encrypted, in a header."
+  },
+  {
+   "from": "meta",
+   "to": "db",
+   "title": "It runs as postgres",
+   "text": "No row level security here. PostgREST could not do this: it knows tables and functions, not free SQL."
+  }
+ ]
+}

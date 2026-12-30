@@ -1,0 +1,86 @@
+{
+ "title": "Parcel tracking",
+ "question": "How could the page show where a parcel really is?",
+ "services": [
+  {
+   "id": "tracking",
+   "name": "tracking",
+   "group": "delivery",
+   "icon": "map-pin",
+   "role": "knows where parcels are",
+   "text": "Remembers the last known state of every parcel and answers the page. One small service with its own table."
+  }
+ ],
+ "changes": [
+  {
+   "service": "queue-master",
+   "job": "Says when it has taken a parcel, instead of only printing its name."
+  },
+  {
+   "service": "front-end",
+   "job": "Shows the state from tracking instead of the fixed word Shipped."
+  }
+ ],
+ "apis": [
+  {
+   "from": "queue-master",
+   "to": "tracking",
+   "kind": "http",
+   "name": "PUT /parcels/:id",
+   "carries": "parcel state",
+   "text": "The new state of one parcel, with the time.",
+   "example": [
+    {
+     "title": "Request",
+     "line": "PUT http://tracking/parcels/parcel-example-9",
+     "body": {
+      "state": "PICKED_UP",
+      "at": "2030-01-01T10:05:00Z"
+     }
+    }
+   ]
+  },
+  {
+   "from": "front-end",
+   "to": "tracking",
+   "kind": "http",
+   "name": "GET /parcels/:id",
+   "carries": "parcel lookup",
+   "text": "Back comes the last state of a parcel. Its id is already saved with the order."
+  }
+ ],
+ "steps": [
+  {
+   "from": "rabbitmq",
+   "to": "queue-master",
+   "title": "A parcel comes out of the queue",
+   "text": "As today."
+  },
+  {
+   "from": "queue-master",
+   "to": "tracking",
+   "title": "Its state is written down",
+   "text": "New: today the parcel ends in a line of the log."
+  },
+  {
+   "from": "browser",
+   "to": "front-end",
+   "api": "GET /orders, GET /orders/:id",
+   "title": "The shopper opens past orders",
+   "text": "As today."
+  },
+  {
+   "from": "front-end",
+   "to": "orders",
+   "api": "GET /orders/search/customerId, GET /orders/:id",
+   "title": "The orders are looked up",
+   "text": "As today. Every order already has the id of its parcel."
+  },
+  {
+   "from": "front-end",
+   "to": "tracking",
+   "title": "The real state is looked up",
+   "text": "New: the page shows it instead of the fixed word Shipped."
+  }
+ ]
+}

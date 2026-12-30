@@ -1,0 +1,73 @@
+{
+ "services": [
+  {
+   "id": "scheduler",
+   "name": "scheduler",
+   "role": "timed jobs",
+   "icon": "clock",
+   "text": "Starts jobs at a set time.",
+   "group": "shared",
+   "repo": "scheduler",
+   "proof": [
+    "scheduler/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "scheduler",
+   "to": "payouts",
+   "kind": "http",
+   "name": "POST /run",
+   "carries": "weekly run",
+   "status": "live",
+   "proof": [
+    "scheduler/src/payouts.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "scheduler",
+   "to": "subscriptions",
+   "kind": "http",
+   "name": "POST /run",
+   "carries": "hourly run",
+   "status": "live",
+   "proof": [
+    "scheduler/src/subscriptions.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "scheduler",
+   "to": "model-trainer",
+   "kind": "http",
+   "name": "POST /run",
+   "carries": "nightly run",
+   "status": "live",
+   "proof": [
+    "scheduler/src/model-trainer.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "scheduler",
+   "to": "stock-sync",
+   "kind": "http",
+   "name": "POST /run",
+   "carries": "every 10 minutes",
+   "status": "live",
+   "proof": [
+    "scheduler/src/stock-sync.txt:68@0123abc"
+   ]
+  },
+  {
+   "from": "scheduler",
+   "to": "replenishment",
+   "kind": "http",
+   "name": "POST /run",
+   "carries": "daily run",
+   "status": "live",
+   "proof": [
+    "scheduler/src/replenishment.txt:85@0123abc"
+   ]
+  }
+ ]
+}

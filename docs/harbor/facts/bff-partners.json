@@ -1,0 +1,162 @@
+{
+ "services": [
+  {
+   "id": "bff-partners",
+   "name": "bff-partners",
+   "role": "backend for partners",
+   "icon": "typescript",
+   "text": "The same for sellers, couriers and staff.",
+   "group": "edge",
+   "repo": "bff-partners",
+   "proof": [
+    "bff-partners/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "bff-partners",
+   "to": "seller-onboarding",
+   "kind": "http",
+   "name": "POST /sellers",
+   "carries": "seller's papers",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/seller-onboarding.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "listing-import",
+   "kind": "http",
+   "name": "POST /imports",
+   "carries": "product file",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/listing-import.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "seller-stats",
+   "kind": "http",
+   "name": "GET /stats",
+   "carries": "seller id",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/seller-stats.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "access-service",
+   "kind": "grpc",
+   "name": "Access.Check",
+   "carries": "who and what",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/access-service.txt:68@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "courier-dispatch",
+   "kind": "http",
+   "name": "POST /scans",
+   "carries": "courier scans",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/courier-dispatch.txt:85@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "order-service",
+   "kind": "http",
+   "name": "GET /orders/{id}",
+   "carries": "order id",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/order-service.txt:102@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "stock-service",
+   "kind": "http",
+   "name": "GET /stock",
+   "carries": "product id",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/stock-service.txt:119@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "metrics-api",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "report name",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/metrics-api.txt:136@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "refunds",
+   "kind": "http",
+   "name": "POST /refunds",
+   "carries": "refund by staff",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/refunds.txt:153@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "promotions",
+   "kind": "http",
+   "name": "POST /campaigns",
+   "carries": "campaign",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/promotions.txt:170@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "catalog-api",
+   "kind": "http",
+   "name": "PUT /products/{id}",
+   "carries": "product changes",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/catalog-api.txt:187@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "audit-log",
+   "kind": "kafka",
+   "name": "audit.events.v1",
+   "carries": "changes by partners",
+   "status": "live",
+   "proof": [
+    "bff-partners/src/audit-log.txt:204@0123abc"
+   ]
+  },
+  {
+   "from": "bff-partners",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "metrics",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "bff-partners/src/prometheus.txt:221@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "replenishment",
+   "name": "replenishment",
+   "role": "buys more",
+   "icon": "python",
+   "text": "Says what to order from suppliers, and when.",
+   "group": "fulfil",
+   "repo": "replenishment",
+   "proof": [
+    "replenishment/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "replenishment",
+   "to": "supplier-hub",
+   "kind": "http",
+   "name": "POST /purchase-orders",
+   "carries": "what to buy",
+   "status": "live",
+   "proof": [
+    "replenishment/src/supplier-hub.txt:17@0123abc"
+   ]
+  }
+ ]
+}

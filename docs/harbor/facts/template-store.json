@@ -1,0 +1,17 @@
+{
+ "services": [
+  {
+   "id": "template-store",
+   "name": "template-store",
+   "role": "message texts",
+   "icon": "file-text",
+   "text": "The texts in every language.",
+   "group": "messaging",
+   "repo": "template-store",
+   "proof": [
+    "template-store/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": []
+}

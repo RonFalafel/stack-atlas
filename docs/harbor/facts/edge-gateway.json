@@ -1,0 +1,108 @@
+{
+ "services": [
+  {
+   "id": "edge-gateway",
+   "name": "edge-gateway",
+   "role": "the front door",
+   "icon": "nginx",
+   "text": "Ends TLS, checks tokens and sends each request to the right backend.",
+   "group": "edge",
+   "repo": "edge-gateway",
+   "proof": [
+    "edge-gateway/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "rate-limiter",
+   "name": "rate-limiter",
+   "role": "request limits",
+   "icon": "gauge",
+   "text": "Counts requests per caller.",
+   "group": "edge",
+   "repo": "edge-gateway",
+   "proof": [
+    "edge-gateway/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "edge-gateway",
+   "to": "bff-shop",
+   "kind": "http",
+   "name": "HTTP with the shopper's token",
+   "carries": "shop requests",
+   "status": "live",
+   "proof": [
+    "edge-gateway/src/bff-shop.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "edge-gateway",
+   "to": "bff-partners",
+   "kind": "http",
+   "name": "HTTP with the partner's token",
+   "carries": "partner requests",
+   "status": "live",
+   "proof": [
+    "edge-gateway/src/bff-partners.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "edge-gateway",
+   "to": "rate-limiter",
+   "kind": "grpc",
+   "name": "Limits.Check",
+   "carries": "caller id",
+   "status": "live",
+   "proof": [
+    "edge-gateway/src/rate-limiter.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "edge-gateway",
+   "to": "auth-service",
+   "kind": "grpc",
+   "name": "Tokens.Verify",
+   "carries": "token",
+   "status": "live",
+   "proof": [
+    "edge-gateway/src/auth-service.txt:68@0123abc"
+   ]
+  },
+  {
+   "from": "edge-gateway",
+   "to": "bot-shield",
+   "kind": "grpc",
+   "name": "Sessions.Score",
+   "carries": "session signals",
+   "status": "live",
+   "proof": [
+    "edge-gateway/src/bot-shield.txt:85@0123abc"
+   ]
+  },
+  {
+   "from": "edge-gateway",
+   "to": "event-collector",
+   "kind": "http",
+   "name": "POST /events",
+   "carries": "clicks and views",
+   "status": "live",
+   "proof": [
+    "edge-gateway/src/event-collector.txt:102@0123abc"
+   ]
+  },
+  {
+   "from": "edge-gateway",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "metrics",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "edge-gateway/src/prometheus.txt:119@0123abc"
+   ]
+  }
+ ]
+}

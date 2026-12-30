@@ -1,0 +1,90 @@
+{
+ "services": [
+  {
+   "id": "user",
+   "name": "user",
+   "group": "shelves",
+   "icon": "go",
+   "role": "customers, addresses, cards",
+   "text": "Accounts, addresses and payment cards. It answers with links, and the checkout is built on those links.",
+   "repo": "user",
+   "runs": "Kubernetes, 1 pod",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:778@9dff06fae4",
+    "user/api/transport.go:50@e1a79e7786"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "user",
+   "to": "user-db",
+   "kind": "mongodb",
+   "name": "upsert customers, addresses, cards",
+   "carries": "new accounts and cards",
+   "text": "Writes a new account, address or card, and adds its id to the customer.",
+   "proof": [
+    "user/db/mongodb/mongodb.go:121@e1a79e7786",
+    "user/db/mongodb/mongodb.go:328@e1a79e7786",
+    "user/db/mongodb/mongodb.go:384@e1a79e7786",
+    "user/docker/user/Dockerfile-release:23@e1a79e7786"
+   ],
+   "note": "Kubernetes sets a variable named mongo that the code never reads (it wants MONGO_HOST). It works because user-db is the default inside the image."
+  },
+  {
+   "from": "user",
+   "to": "user-db",
+   "kind": "mongodb",
+   "name": "find customers, addresses, cards",
+   "carries": "account lookup",
+   "text": "Finds an account by name for a login, and by id for everything else.",
+   "proof": [
+    "user/db/mongodb/mongodb.go:206@e1a79e7786",
+    "user/db/mongodb/mongodb.go:220@e1a79e7786",
+    "user/db/mongodb/mongodb.go:274@e1a79e7786"
+   ]
+  },
+  {
+   "from": "user",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "numbers",
+   "text": "Number and duration of requests, as http_request_duration_seconds.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:820@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/04-prometheus-configmap.yaml:61-67@9dff06fae4",
+    "user/api/transport.go:98@e1a79e7786"
+   ],
+   "status": "partial",
+   "pulled": true
+  },
+  {
+   "from": "user",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:81-83@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  },
+  {
+   "from": "user",
+   "to": "jaeger",
+   "kind": "http",
+   "name": "POST /api/v1/spans",
+   "carries": "traces",
+   "text": "Where the time of each request went.",
+   "proof": [
+    "user/main.go:81@e1a79e7786",
+    "microservices-demo/deploy/kubernetes/manifests-jaeger/user-dep.yaml:34-35@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only when user is installed from the tracing files instead of the normal ones, or with the Helm chart and zipkin.enabled, which is off by default."
+  }
+ ]
+}

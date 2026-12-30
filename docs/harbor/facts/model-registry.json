@@ -1,0 +1,17 @@
+{
+ "services": [
+  {
+   "id": "model-registry",
+   "name": "model-registry",
+   "role": "trained models",
+   "icon": "archive",
+   "text": "Keeps every version of a model.",
+   "group": "data",
+   "repo": "model-registry",
+   "proof": [
+    "model-registry/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": []
+}

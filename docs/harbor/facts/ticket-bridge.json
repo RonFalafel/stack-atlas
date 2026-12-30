@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "ticket-bridge",
+   "name": "ticket-bridge",
+   "role": "support tickets",
+   "icon": "python",
+   "text": "Keeps tickets and orders together.",
+   "group": "support",
+   "repo": "ticket-bridge",
+   "proof": [
+    "ticket-bridge/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "ticket-bridge",
+   "to": "zendesk",
+   "kind": "http",
+   "name": "POST /api/v2/tickets",
+   "carries": "tickets",
+   "status": "live",
+   "proof": [
+    "ticket-bridge/src/zendesk.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "zendesk",
+   "to": "ticket-bridge",
+   "kind": "webhook",
+   "name": "ticket.updated",
+   "carries": "ticket changes",
+   "status": "live",
+   "proof": [
+    "ticket-bridge/src/ticket-bridge.txt:34@0123abc"
+   ]
+  }
+ ]
+}

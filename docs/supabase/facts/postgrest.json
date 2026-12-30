@@ -1,0 +1,60 @@
+{
+ "services": [
+  {
+   "id": "rest",
+   "name": "PostgREST",
+   "group": "apis",
+   "role": "tables as a REST API",
+   "icon": "table-2",
+   "repo": "postgrest",
+   "runs": "postgrest/postgrest:v14.18, port 3000",
+   "aliases": [
+    "postgrest",
+    "data API",
+    "supabase-rest"
+   ],
+   "text": "Turns an HTTP request into one SQL statement and the answer into JSON. It has no rules of its own: it switches to the user's database role, and the row level security in Postgres decides which rows come back.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:267@e62ad28740",
+    "postgrest/src/library/PostgREST/Query/PreQuery.hs:55@833d873959"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "rest",
+   "to": "db",
+   "kind": "sql",
+   "name": "one transaction: set role and claims, then the query",
+   "carries": "query, as SQL",
+   "text": "It logs in as authenticator, which may do nothing, and becomes anon, authenticated or service_role for this one transaction.",
+   "example": [
+    {
+     "title": "What Postgres gets (shortened)",
+     "line": "as authenticator",
+     "body": "BEGIN READ ONLY;\nselect set_config('search_path', '\"public\"', true),\n       set_config('role', 'authenticated', true),\n       set_config('request.jwt.claims', '{\"sub\":\"11111111-…\",\"role\":\"authenticated\"}', true);\nselect id, title from public.todos where done = false;\nCOMMIT;"
+    }
+   ],
+   "proof": [
+    "postgrest/src/library/PostgREST/MainTx.hs:95@833d873959",
+    "postgrest/src/library/PostgREST/Query/PreQuery.hs:55@833d873959",
+    "supabase/docker/docker-compose.yml:281@e62ad28740"
+   ]
+  },
+  {
+   "from": "db",
+   "to": "rest",
+   "kind": "notify",
+   "name": "LISTEN pgrst",
+   "carries": "schema change signal",
+   "text": "PostgREST keeps the list of tables in memory. After a change of the schema, a message on this channel makes it read the list again.",
+   "pulled": true,
+   "note": "Who sends it is a trigger in the supabase/postgres image, whose code is not in these repos.",
+   "proof": [
+    "postgrest/src/library/PostgREST/AppState/Reload.hs:273@833d873959",
+    "postgrest/src/library/PostgREST/AppState/Reload.hs:301@833d873959",
+    "postgrest/src/library/PostgREST/Config.hs:301@833d873959"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "services": [
+  {
+   "id": "storage",
+   "name": "Storage",
+   "group": "apis",
+   "role": "files, with rules in SQL",
+   "icon": "files",
+   "repo": "storage",
+   "runs": "supabase/storage-api:v1.112.8, port 5000",
+   "aliases": [
+    "storage-api",
+    "supabase-storage"
+   ],
+   "text": "Takes and serves files. The bytes go to a folder or a bucket, and every file has a row in Postgres. Whether you may read or write a file is decided by row level security on that row.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:363@e62ad28740",
+    "storage/src/app.ts:102@4b969ca624"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "storage",
+   "to": "db",
+   "kind": "sql",
+   "name": "storage.objects, storage.buckets",
+   "carries": "permission check, row",
+   "text": "Before the bytes are written it tries the insert as the user and rolls it back. That is the permission check. After the upload it writes the real row.",
+   "proof": [
+    "storage/src/storage/uploader.ts:98@4b969ca624",
+    "storage/src/storage/uploader.ts:342@4b969ca624",
+    "storage/src/storage/database/pg.ts:1580@4b969ca624",
+    "supabase/docker/docker-compose.yml:398@e62ad28740"
+   ]
+  },
+  {
+   "from": "storage",
+   "to": "file-volume",
+   "kind": "file",
+   "name": "write and read {bucket}/{path}/{version}",
+   "carries": "file contents",
+   "text": "Every upload is a new version of the file, in its own file on the disk.",
+   "proof": [
+    "storage/src/storage/backend/file.ts:226@4b969ca624",
+    "storage/src/storage/backend/file.ts:181@4b969ca624",
+    "supabase/docker/docker-compose.yml:403@e62ad28740",
+    "supabase/docker/docker-compose.yml:421@e62ad28740"
+   ]
+  },
+  {
+   "from": "storage",
+   "to": "imgproxy",
+   "kind": "http",
+   "name": "GET /public/{size}/plain/{file}",
+   "carries": "file path and size",
+   "text": "Storage sends no image, only the path of it. imgproxy opens the file by itself.",
+   "proof": [
+    "storage/src/storage/renderer/image.ts:268@4b969ca624",
+    "storage/src/storage/renderer/image.ts:578-582@4b969ca624",
+    "supabase/docker/docker-compose.yml:416@e62ad28740"
+   ]
+  },
+  {
+   "from": "file-volume",
+   "to": "imgproxy",
+   "kind": "file",
+   "name": "local:///var/lib/storage/…",
+   "carries": "the original image",
+   "pulled": true,
+   "proof": [
+    "storage/src/storage/backend/file.ts:774@4b969ca624",
+    "supabase/docker/docker-compose.yml:428@e62ad28740",
+    "supabase/docker/docker-compose.yml:441@e62ad28740"
+   ]
+  },
+  {
+   "from": "storage",
+   "to": "object-store",
+   "kind": "s3",
+   "name": "PutObject, GetObject, DeleteObjects",
+   "carries": "file contents",
+   "status": "partial",
+   "note": "Only with docker-compose.s3.yml or docker-compose.rustfs.yml.",
+   "proof": [
+    "storage/src/storage/backend/s3/adapter.ts:242@4b969ca624",
+    "storage/src/storage/backend/s3/adapter.ts:151@4b969ca624",
+    "storage/src/storage/backend/s3/adapter.ts:599@4b969ca624",
+    "supabase/docker/docker-compose.s3.yml:40@e62ad28740"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "services": [
+  {
+   "id": "returns-service",
+   "name": "returns-service",
+   "role": "returns",
+   "icon": "kotlin",
+   "text": "Return requests and labels.",
+   "group": "orders",
+   "repo": "returns",
+   "proof": [
+    "returns/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "returns-service",
+   "to": "order-service",
+   "kind": "http",
+   "name": "POST /orders/{id}/return",
+   "carries": "returned order",
+   "status": "live",
+   "proof": [
+    "returns/src/order-service.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "returns-service",
+   "to": "label-printer",
+   "kind": "http",
+   "name": "POST /labels",
+   "carries": "return label",
+   "status": "live",
+   "proof": [
+    "returns/src/label-printer.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "returns-service",
+   "to": "refunds",
+   "kind": "kafka",
+   "name": "returns.received.v1",
+   "carries": "returns received",
+   "status": "live",
+   "proof": [
+    "returns/src/refunds.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "returns-service",
+   "to": "stock-service",
+   "kind": "kafka",
+   "name": "returns.received.v1",
+   "carries": "returns received",
+   "status": "live",
+   "proof": [
+    "returns/src/stock-service.txt:68@0123abc"
+   ]
+  }
+ ]
+}

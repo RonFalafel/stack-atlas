@@ -1,0 +1,6 @@
+# The path of a purchase is row 2. Stores stand under the service that owns them, add-ons at the bottom.
+load-test   edge-router    .        .         payment    .                   .              .                            .
+browser     front-end      .        .         orders     shipping            rabbitmq       queue-master                 .
+.           catalogue      user     carts     .          .                   .              shipping-worker              .
+session-db  catalogue-db   user-db  carts-db  orders-db  kube-state-metrics  node-exporter  node-directory-size-metrics  .
+fluentd     elasticsearch  kibana   jaeger    .          grafana             prometheus     alertmanager                 slack

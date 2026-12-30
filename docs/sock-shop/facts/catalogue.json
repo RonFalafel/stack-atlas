@@ -1,0 +1,76 @@
+{
+ "services": [
+  {
+   "id": "catalogue",
+   "name": "catalogue",
+   "group": "shelves",
+   "icon": "go",
+   "role": "knows all socks",
+   "text": "The list of socks, with prices, tags and pictures. It only reads.",
+   "repo": "catalogue",
+   "runs": "Kubernetes, 1 pod",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:151@9dff06fae4",
+    "catalogue/transport.go:38@925e08ee17"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "catalogue",
+   "to": "catalogue-db",
+   "kind": "sql",
+   "name": "SELECT sock, sock_tag, tag",
+   "carries": "sock query",
+   "text": "Every list and every single sock is a query. Nothing is ever written.",
+   "proof": [
+    "catalogue/service.go:55@925e08ee17",
+    "catalogue/service.go:154@925e08ee17",
+    "catalogue/cmd/cataloguesvc/main.go:48@925e08ee17"
+   ],
+   "note": "The number of socks in stock (count) is shown but never goes down after an order."
+  },
+  {
+   "from": "catalogue",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "numbers",
+   "text": "Number and duration of requests, as http_request_duration_seconds.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:193@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/04-prometheus-configmap.yaml:61-67@9dff06fae4",
+    "catalogue/transport.go:92@925e08ee17"
+   ],
+   "status": "partial",
+   "pulled": true
+  },
+  {
+   "from": "catalogue",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:31-33@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  },
+  {
+   "from": "catalogue",
+   "to": "jaeger",
+   "kind": "http",
+   "name": "POST /api/v1/spans",
+   "carries": "traces",
+   "text": "Where the time of each request went.",
+   "proof": [
+    "catalogue/cmd/cataloguesvc/main.go:89@925e08ee17",
+    "microservices-demo/deploy/kubernetes/manifests-jaeger/catalogue-dep.yaml:22-24@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only when catalogue is installed from the tracing files instead of the normal ones, or with the Helm chart and zipkin.enabled, which is off by default."
+  }
+ ]
+}

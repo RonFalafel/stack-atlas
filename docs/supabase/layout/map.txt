@@ -1,0 +1,8 @@
+# the main path is row 3: app, gateway, PostgREST, Postgres
+# the cell under the gateway stays empty, so that a proposal can add something to the front door
+.               openai     .       oauth-providers  mail-server  sms-provider  package-registry  webhook-receiver
+dashboard-user  studio     meta    auth             functions    .             function-files    .
+app             api-gw     .       rest             .            .             db                .
+s3-client       .          .       realtime         .            .             .                 .
+mcp-client      tls-proxy  .       storage          imgproxy     .             file-volume       object-store
+sql-client      .          vector  analytics        pgbouncer    supavisor     internal-db       .

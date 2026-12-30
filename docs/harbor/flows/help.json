@@ -1,0 +1,42 @@
+{
+ "id": "help",
+ "title": "The help bot answers",
+ "question": "What does the bot read before it answers?",
+ "steps": [
+  {
+   "from": "bff-shop",
+   "to": "chat-service",
+   "api": "/chat",
+   "title": "chat-service gets chat messages",
+   "text": ""
+  },
+  {
+   "from": "chat-service",
+   "to": "help-bot",
+   "api": "HelpBot.Answer",
+   "title": "help-bot gets question",
+   "text": ""
+  },
+  {
+   "from": "help-bot",
+   "to": "search-index",
+   "api": "POST /help/_search",
+   "title": "search-index gets question",
+   "text": ""
+  },
+  {
+   "from": "help-bot",
+   "to": "order-history",
+   "api": "GET /orders",
+   "title": "order-history gets shopper id",
+   "text": ""
+  },
+  {
+   "from": "help-bot",
+   "to": "claude-api",
+   "api": "POST /v1/messages",
+   "title": "claude-api gets question and help pages",
+   "text": ""
+  }
+ ]
+}

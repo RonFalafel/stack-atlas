@@ -1,0 +1,12 @@
+{
+ "id": "fraud",
+ "title": "Fewer false alarms in fraud",
+ "note": "The payments team's work this quarter.",
+ "services": [
+  "fraud-scorer",
+  "payment-gateway",
+  "feature-store",
+  "model-trainer",
+  "model-registry"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "services": [
+  {
+   "id": "pick-pack",
+   "name": "pick-pack",
+   "role": "picking and packing",
+   "icon": "java",
+   "text": "The work list of a warehouse.",
+   "group": "fulfil",
+   "repo": "pick-pack",
+   "proof": [
+    "pick-pack/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "pick-pack",
+   "to": "shipment-service",
+   "kind": "kafka",
+   "name": "fulfil.packed.v1",
+   "carries": "packed parcels",
+   "status": "live",
+   "proof": [
+    "pick-pack/src/shipment-service.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "pick-pack",
+   "to": "stock-service",
+   "kind": "kafka",
+   "name": "fulfil.picked.v1",
+   "carries": "picked items",
+   "status": "live",
+   "proof": [
+    "pick-pack/src/stock-service.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "pick-pack",
+   "to": "label-printer",
+   "kind": "http",
+   "name": "POST /labels",
+   "carries": "parcel to label",
+   "status": "live",
+   "proof": [
+    "pick-pack/src/label-printer.txt:51@0123abc"
+   ]
+  }
+ ]
+}

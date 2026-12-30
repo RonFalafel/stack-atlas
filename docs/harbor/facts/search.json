@@ -1,0 +1,64 @@
+{
+ "services": [
+  {
+   "id": "search-api",
+   "name": "search-api",
+   "role": "search",
+   "icon": "go",
+   "text": "Finds products for a query.",
+   "group": "discovery",
+   "repo": "search",
+   "proof": [
+    "search/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "search-index",
+   "name": "search-index",
+   "role": "search index",
+   "icon": "elasticsearch",
+   "text": "Products, ready to search.",
+   "area": "stores",
+   "repo": "search",
+   "proof": [
+    "search/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "search-api",
+   "to": "search-index",
+   "kind": "http",
+   "name": "POST /products/_search",
+   "carries": "query",
+   "status": "live",
+   "proof": [
+    "search/src/search-index.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "search-api",
+   "to": "search-ranker",
+   "kind": "grpc",
+   "name": "Ranker.Order",
+   "carries": "found products",
+   "status": "live",
+   "proof": [
+    "search/src/search-ranker.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "search-api",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "metrics",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "search/src/prometheus.txt:51@0123abc"
+   ]
+  }
+ ]
+}

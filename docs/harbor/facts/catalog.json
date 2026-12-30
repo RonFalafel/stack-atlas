@@ -1,0 +1,109 @@
+{
+ "services": [
+  {
+   "id": "catalog-api",
+   "name": "catalog-api",
+   "role": "products",
+   "icon": "java",
+   "text": "The product a shopper sees.",
+   "group": "catalog",
+   "repo": "catalog",
+   "proof": [
+    "catalog/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "catalog-indexer",
+   "name": "catalog-indexer",
+   "role": "feeds the search index",
+   "icon": "java",
+   "text": "Turns product changes into search documents.",
+   "group": "catalog",
+   "repo": "catalog",
+   "proof": [
+    "catalog/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "catalog-db",
+   "name": "catalog-db",
+   "role": "products",
+   "icon": "mongodb",
+   "text": "Products as documents.",
+   "area": "stores",
+   "repo": "catalog",
+   "proof": [
+    "catalog/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "catalog-api",
+   "to": "catalog-db",
+   "kind": "mongodb",
+   "name": "collection products",
+   "carries": "products",
+   "status": "live",
+   "proof": [
+    "catalog/src/catalog-db.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "catalog-api",
+   "to": "catalog-indexer",
+   "kind": "kafka",
+   "name": "catalog.products.v2",
+   "carries": "product changes",
+   "status": "live",
+   "text": "One message per changed product, with the whole product.",
+   "proof": [
+    "catalog/src/catalog-indexer.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "catalog-api",
+   "to": "price-engine",
+   "kind": "grpc",
+   "name": "Prices.Quote",
+   "carries": "products",
+   "status": "live",
+   "proof": [
+    "catalog/src/price-engine.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "catalog-api",
+   "to": "media-service",
+   "kind": "http",
+   "name": "GET /media/{id}",
+   "carries": "picture id",
+   "status": "live",
+   "proof": [
+    "catalog/src/media-service.txt:68@0123abc"
+   ]
+  },
+  {
+   "from": "catalog-api",
+   "to": "taxonomy",
+   "kind": "grpc",
+   "name": "Categories.Path",
+   "carries": "category id",
+   "status": "live",
+   "proof": [
+    "catalog/src/taxonomy.txt:85@0123abc"
+   ]
+  },
+  {
+   "from": "catalog-indexer",
+   "to": "search-index",
+   "kind": "http",
+   "name": "POST /_bulk",
+   "carries": "search documents",
+   "status": "live",
+   "proof": [
+    "catalog/src/search-index.txt:102@0123abc"
+   ]
+  }
+ ]
+}

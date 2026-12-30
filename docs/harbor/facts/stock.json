@@ -1,0 +1,75 @@
+{
+ "services": [
+  {
+   "id": "stock-service",
+   "name": "stock-service",
+   "role": "stock",
+   "icon": "go",
+   "text": "How many of each product, and where.",
+   "group": "fulfil",
+   "repo": "stock",
+   "proof": [
+    "stock/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "stock-db",
+   "name": "stock-db",
+   "role": "stock",
+   "icon": "cockroach-labs",
+   "text": "Stock in every warehouse.",
+   "area": "stores",
+   "repo": "stock",
+   "proof": [
+    "stock/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "stock-service",
+   "to": "stock-db",
+   "kind": "sql",
+   "name": "table stock",
+   "carries": "stock",
+   "status": "live",
+   "proof": [
+    "stock/src/stock-db.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "stock-service",
+   "to": "catalog-indexer",
+   "kind": "kafka",
+   "name": "stock.levels.v1",
+   "carries": "in stock or not",
+   "status": "live",
+   "proof": [
+    "stock/src/catalog-indexer.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "stock-service",
+   "to": "replenishment",
+   "kind": "kafka",
+   "name": "stock.levels.v1",
+   "carries": "stock levels",
+   "status": "live",
+   "proof": [
+    "stock/src/replenishment.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "stock-service",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "metrics",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "stock/src/prometheus.txt:68@0123abc"
+   ]
+  }
+ ]
+}

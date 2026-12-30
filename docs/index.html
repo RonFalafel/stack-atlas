@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stack-atlas</title>
+<meta name="description" content="Point your coding agent at your repos. Get a map of the whole system that you can click, search and play.">
+<meta property="og:title" content="stack-atlas">
+<meta property="og:description" content="Point your coding agent at your repos. Get a map of the whole system that you can click, search and play.">
+<meta property="og:image" content="https://ronfalafel.github.io/stack-atlas/pictures/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="pictures/logo.svg">
+<style>
+:root { color-scheme: light dark; --ground: #f8f8fc; --card: #fff; --edge: #dcdeeb; --text: #16182b; --soft: #565c78; --main: #3543b8; }
+@media (prefers-color-scheme: dark) { :root { --ground: #12131c; --card: #1c1e2b; --edge: #363a50; --text: #eceefa; --soft: #a8adc4; --main: #b4bdff; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 7vh 24px; background: var(--ground); color: var(--text); font: 17px/1.55 ui-sans-serif, system-ui, sans-serif; }
+main { max-width: 1040px; margin: auto; }
+header { text-align: center; margin-bottom: 44px; }
+h1 { margin: 14px 0 6px; font-size: 38px; letter-spacing: -.02em; }
+header p { margin: 0 auto 18px; max-width: 34em; color: var(--soft); text-wrap: balance; }
+a { color: var(--main); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+.cards a { display: block; overflow: hidden; border: 1px solid var(--edge); border-radius: 14px; background: var(--card); color: inherit; text-decoration: none; transition: border-color .15s; }
+.cards a:hover, .cards a:focus-visible { border-color: var(--main); }
+.cards img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--edge); }
+.cards div { padding: 14px 18px 18px; }
+.cards b { font-size: 19px; } .cards p { margin: 4px 0 0; color: var(--soft); font-size: 15px; }
+footer { margin-top: 36px; text-align: center; color: var(--soft); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="pictures/logo.svg" alt="" width="76" height="76">
+    <h1>stack-atlas</h1>
+    <p>Point your coding agent at your repos. Get a map of the whole system that you can click, search and play.</p>
+    <a href="https://github.com/RonFalafel/stack-atlas">Code and how to install it, on GitHub</a>
+  </header>
+  <div class="cards">
+    <a href="harbor/"><picture><source media="(prefers-color-scheme: dark)" srcset="pictures/harbor-dark.webp"><img src="pictures/harbor.webp" alt=""></picture><div><b>Harbor</b><p>A made-up marketplace with 100 services and 223 APIs, to show how it handles size.</p></div></a>
+    <a href="sock-shop/"><picture><source media="(prefers-color-scheme: dark)" srcset="pictures/sock-shop-dark.webp"><img src="pictures/sock-shop.webp" alt=""></picture><div><b>Sock Shop</b><p>The well-known microservices demo, read from its 10 public repos.</p></div></a>
+    <a href="supabase/"><picture><source media="(prefers-color-scheme: dark)" srcset="pictures/supabase-dark.webp"><img src="pictures/supabase.webp" alt=""></picture><div><b>Supabase</b><p>The self-hosted setup, read from 10 public repos.</p></div></a>
+  </div>
+  <footer>Sock Shop and Supabase did not make or review these examples. Logos and names are trademarks of their owners.</footer>
+</main>
+</body>
+</html>

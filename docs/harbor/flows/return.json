@@ -1,0 +1,70 @@
+{
+ "id": "return",
+ "title": "A return",
+ "question": "How does a returned parcel become a refund?",
+ "steps": [
+  {
+   "from": "bff-shop",
+   "to": "returns-service",
+   "api": "POST /returns",
+   "title": "returns-service gets return request",
+   "text": ""
+  },
+  {
+   "from": "returns-service",
+   "to": "label-printer",
+   "api": "POST /labels",
+   "title": "label-printer gets return label",
+   "text": ""
+  },
+  {
+   "from": "returns-service",
+   "to": "stock-service",
+   "api": "returns.received.v1",
+   "title": "stock-service gets returns received",
+   "text": ""
+  },
+  {
+   "from": "returns-service",
+   "to": "refunds",
+   "api": "returns.received.v1",
+   "title": "refunds gets returns received",
+   "text": ""
+  },
+  {
+   "from": "refunds",
+   "to": "payment-gateway",
+   "api": "POST /payments/{id}/refund",
+   "title": "payment-gateway gets refund",
+   "text": ""
+  },
+  {
+   "from": "refunds",
+   "to": "ledger",
+   "api": "payments.refunds.v1",
+   "title": "ledger gets refunds",
+   "text": ""
+  },
+  {
+   "from": "refunds",
+   "to": "notifier",
+   "api": "payments.refunds.v1",
+   "title": "notifier gets refunds",
+   "text": ""
+  },
+  {
+   "from": "notifier",
+   "to": "email-worker",
+   "api": "messages.email",
+   "title": "email-worker gets emails",
+   "text": ""
+  },
+  {
+   "from": "email-worker",
+   "to": "sendgrid",
+   "api": "POST /v3/mail/send",
+   "title": "sendgrid gets emails",
+   "text": ""
+  }
+ ]
+}

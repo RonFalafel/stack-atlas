@@ -1,0 +1,10 @@
+# The main path is row 4. Vendors above, stores below, next to who uses them.
+ios-app            zendesk          claude-api       .                 stripe           paypal           .                 .                sendgrid          twilio             google-maps    carriers         .              .
+android-app        ticket-bridge    help-bot         .                 payment-router   fraud-scorer     payouts           invoice-maker    email-worker      sms-worker         push-worker    file-service     audit-log      sentry
+store-kiosk        .                chat-service     gift-cards        payment-gateway  refunds          ledger            .                template-store    notifier           .              scheduler        config-service alert-router
+web-shop           edge-gateway     bff-shop         checkout-service  order-service    .                warehouse-router  pick-pack        shipment-service  courier-dispatch   route-planner  .                .              prometheus
+seller-portal      rate-limiter     bff-partners     cart-service      order-history    returns-service  stock-service     replenishment    label-printer     tracking-api       eta-predictor  event-collector  experiments    grafana
+courier-app        bot-shield       .                tax-service       subscriptions    .                stock-sync        supplier-hub     .                 .                  .              stream-enricher  sessionizer    .
+staff-console      auth-service     access-service   price-engine      catalog-api      promotions       .                 recommendations  feature-store     commission-engine  seller-stats   lake-loader      metrics-api    .
+warehouse-scanner  account-service  consent-service  reviews-api       taxonomy         media-service    catalog-indexer   search-api       search-ranker     listing-import     seller-onboarding  model-registry  model-trainer .
+.                  accounts-db      cart-cache       catalog-db        orders-db        media-bucket     stock-db          search-index     ledger-db         .                  .              data-warehouse   .              .

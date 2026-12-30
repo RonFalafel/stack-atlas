@@ -1,0 +1,219 @@
+{
+ "services": [
+  {
+   "id": "app",
+   "name": "Your app",
+   "area": "clients",
+   "role": "uses supabase-js",
+   "icon": "app-window",
+   "repo": "supabase-js",
+   "aliases": [
+    "supabase-js",
+    "browser",
+    "mobile app"
+   ],
+   "text": "A web or mobile app with the supabase-js library. The library has one client per service, and all of them send to one address, the gateway, with the API key and the user's token.",
+   "proof": [
+    "supabase-js/packages/core/supabase-js/src/SupabaseClient.ts:328-332@1da566e46d",
+    "supabase-js/packages/core/supabase-js/src/SupabaseClient.ts:405@1da566e46d"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "app",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "GET /rest/v1/{table}, POST /rest/v1/{table}, POST /rest/v1/rpc/{function}",
+   "carries": "table queries",
+   "text": "supabase.from('todos').select() becomes one HTTP request. The filters are in the URL. The gateway answers 401 when the API key is missing or wrong.",
+   "example": [
+    {
+     "title": "In the app",
+     "line": "supabase-js",
+     "body": "await supabase\n  .from('todos')\n  .select('id, title')\n  .eq('done', false)"
+    },
+    {
+     "title": "Request",
+     "line": "GET /rest/v1/todos?select=id%2Ctitle&done=eq.false",
+     "body": "apikey: <publishable key>\nAuthorization: Bearer <the user's JWT>"
+    },
+    {
+     "title": "Answer",
+     "line": "200 OK",
+     "body": [
+      {
+       "id": 7,
+       "title": "Water the plants"
+      }
+     ]
+    }
+   ],
+   "proof": [
+    "supabase-js/packages/core/postgrest-js/src/PostgrestBuilder.ts:273@1da566e46d",
+    "supabase-js/packages/core/supabase-js/src/lib/fetch.ts:103@1da566e46d",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:533-538@e62ad28740"
+   ]
+  },
+  {
+   "from": "app",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "POST /auth/v1/signup, POST /auth/v1/token, GET /auth/v1/verify, GET /auth/v1/user",
+   "carries": "sign-ups, sign-ins",
+   "text": "Sign-up, sign-in, refresh of the session, and the link from the confirmation mail. The link works without an API key, because a mail client can't send one.",
+   "example": [
+    {
+     "title": "Request",
+     "line": "POST /auth/v1/signup",
+     "body": {
+      "email": "ada at example.com",
+      "password": "<password>",
+      "data": {
+       "first_name": "Ada"
+      }
+     }
+    },
+    {
+     "title": "Answer, mail not confirmed yet",
+     "line": "200 OK",
+     "body": {
+      "id": "11111111-2222-4333-8444-555555555555",
+      "role": "authenticated",
+      "confirmation_sent_at": "2026-01-05T09:00:00Z"
+     }
+    }
+   ],
+   "proof": [
+    "supabase-js/packages/core/auth-js/src/GoTrueClient.ts:1046@1da566e46d",
+    "supabase-js/packages/core/auth-js/src/GoTrueClient.ts:1243@1da566e46d",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:64-67@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:480-485@e62ad28740"
+   ]
+  },
+  {
+   "from": "app",
+   "to": "api-gw",
+   "kind": "websocket",
+   "name": "GET /realtime/v1/websocket (phx_join)",
+   "carries": "channel subscription",
+   "text": "One WebSocket for all channels. The app joins a channel and says which tables and which rows it wants to hear about.",
+   "example": [
+    {
+     "title": "Message on the socket",
+     "line": "phx_join realtime:todos",
+     "body": {
+      "config": {
+       "postgres_changes": [
+        {
+         "event": "INSERT",
+         "schema": "public",
+         "table": "todos"
+        }
+       ],
+       "private": false
+      },
+      "access_token": "<the user's JWT>"
+     }
+    }
+   ],
+   "proof": [
+    "supabase-js/packages/core/realtime-js/src/phoenix/socketAdapter.ts:23@1da566e46d",
+    "supabase-js/packages/core/realtime-js/src/RealtimeChannel.ts:441@1da566e46d",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:650-655@e62ad28740"
+   ]
+  },
+  {
+   "from": "app",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "POST /realtime/v1/api/broadcast/{topic}/events/{event}",
+   "carries": "broadcast message",
+   "text": "Sends one message to a channel with a plain request, for code that has no open socket.",
+   "proof": [
+    "supabase-js/packages/core/realtime-js/src/RealtimeChannel.ts:972@1da566e46d",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:631-636@e62ad28740"
+   ]
+  },
+  {
+   "from": "app",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "POST /storage/v1/object/{bucket}/{path}, GET /storage/v1/object/public/{bucket}/{path}",
+   "carries": "upload and download",
+   "text": "The gateway does not check the API key here. Storage checks the token itself, so that public files and signed links work without one.",
+   "example": [
+    {
+     "title": "Request",
+     "line": "POST /storage/v1/object/avatars/ada/cat.png",
+     "body": "Authorization: Bearer <the user's JWT>\ncontent-type: image/png\nx-upsert: false\n\n<the bytes>"
+    },
+    {
+     "title": "Answer",
+     "line": "200 OK",
+     "body": {
+      "Id": "99999999-8888-4777-8666-555555555555",
+      "Key": "avatars/ada/cat.png"
+     }
+    }
+   ],
+   "proof": [
+    "supabase-js/packages/core/storage-js/src/packages/StorageFileApi.ts:139-141@1da566e46d",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:452-455@e62ad28740"
+   ]
+  },
+  {
+   "from": "app",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "GET /storage/v1/render/image/public/{bucket}/{path}",
+   "carries": "resized image",
+   "text": "The same file, with a width, height or quality in the URL.",
+   "proof": [
+    "supabase-js/packages/core/storage-js/src/packages/StorageFileApi.ts:1108@1da566e46d",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:452-455@e62ad28740"
+   ]
+  },
+  {
+   "from": "app",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "POST /functions/v1/{function}",
+   "carries": "function call",
+   "text": "supabase.functions.invoke('hello'). CORS and the token are left to the function's side.",
+   "proof": [
+    "supabase-js/packages/core/functions-js/src/FunctionsClient.ts:284@1da566e46d",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:412-417@e62ad28740"
+   ]
+  },
+  {
+   "from": "app",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "GET /auth/v1/authorize, GET /auth/v1/callback",
+   "carries": "login with a provider",
+   "text": "The browser is sent to the provider, and the provider sends it back to /callback. Both pass without an API key.",
+   "status": "partial",
+   "note": "Off until you set up a provider.",
+   "proof": [
+    "supabase-js/packages/core/auth-js/src/GoTrueClient.ts:4900@1da566e46d",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:122-125@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:93-96@e62ad28740"
+   ]
+  },
+  {
+   "from": "app",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "GET /auth/v1/.well-known/jwks.json",
+   "carries": "signing key request",
+   "text": "getClaims() checks a token inside the app, with the public key from here, so it needs no call for each check.",
+   "status": "partial",
+   "note": "Only after you turn on GOTRUE_JWT_KEYS. With the default shared secret, getClaims() asks /user instead.",
+   "proof": [
+    "supabase-js/packages/core/auth-js/src/GoTrueClient.ts:6666@1da566e46d",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:151-154@e62ad28740"
+   ]
+  }
+ ]
+}

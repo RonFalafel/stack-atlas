@@ -1,0 +1,137 @@
+{
+ "services": [
+  {
+   "id": "order-service",
+   "name": "order-service",
+   "role": "orders",
+   "icon": "java",
+   "text": "The state of every order.",
+   "group": "orders",
+   "repo": "orders",
+   "proof": [
+    "orders/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "orders-db",
+   "name": "orders-db",
+   "role": "orders",
+   "icon": "postgresql",
+   "text": "Orders and their history.",
+   "area": "stores",
+   "repo": "orders",
+   "proof": [
+    "orders/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "order-service",
+   "to": "orders-db",
+   "kind": "sql",
+   "name": "tables orders, lines",
+   "carries": "orders",
+   "status": "live",
+   "proof": [
+    "orders/src/orders-db.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "order-service",
+   "to": "warehouse-router",
+   "kind": "kafka",
+   "name": "orders.events.v3",
+   "carries": "order events",
+   "status": "live",
+   "text": "Every change of an order. The most read topic of the platform.",
+   "proof": [
+    "orders/src/warehouse-router.txt:34@0123abc"
+   ],
+   "example": [
+    {
+     "title": "Message",
+     "line": "topic orders.events.v3, key ord_1042",
+     "body": {
+      "order_id": "ord_1042",
+      "state": "PAID",
+      "lines": [
+       {
+        "sku": "mug-blue",
+        "count": 2
+       }
+      ],
+      "at": "2026-01-15T10:00:00Z"
+     }
+    }
+   ]
+  },
+  {
+   "from": "order-service",
+   "to": "order-history",
+   "kind": "kafka",
+   "name": "orders.events.v3",
+   "carries": "order events",
+   "status": "live",
+   "proof": [
+    "orders/src/order-history.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "order-service",
+   "to": "notifier",
+   "kind": "kafka",
+   "name": "orders.events.v3",
+   "carries": "order events",
+   "status": "live",
+   "proof": [
+    "orders/src/notifier.txt:68@0123abc"
+   ]
+  },
+  {
+   "from": "order-service",
+   "to": "commission-engine",
+   "kind": "kafka",
+   "name": "orders.events.v3",
+   "carries": "order events",
+   "status": "live",
+   "proof": [
+    "orders/src/commission-engine.txt:85@0123abc"
+   ]
+  },
+  {
+   "from": "order-service",
+   "to": "stream-enricher",
+   "kind": "kafka",
+   "name": "orders.events.v3",
+   "carries": "order events",
+   "status": "live",
+   "proof": [
+    "orders/src/stream-enricher.txt:102@0123abc"
+   ]
+  },
+  {
+   "from": "order-service",
+   "to": "ticket-bridge",
+   "kind": "kafka",
+   "name": "orders.events.v3",
+   "carries": "order events",
+   "status": "live",
+   "proof": [
+    "orders/src/ticket-bridge.txt:119@0123abc"
+   ]
+  },
+  {
+   "from": "order-service",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "metrics",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "orders/src/prometheus.txt:136@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "invoice-maker",
+   "name": "invoice-maker",
+   "role": "invoices",
+   "icon": "go",
+   "text": "Makes the PDF of an invoice.",
+   "group": "payments",
+   "repo": "invoice-maker",
+   "proof": [
+    "invoice-maker/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "invoice-maker",
+   "to": "file-service",
+   "kind": "http",
+   "name": "POST /files",
+   "carries": "invoice PDF",
+   "status": "live",
+   "proof": [
+    "invoice-maker/src/file-service.txt:17@0123abc"
+   ]
+  }
+ ]
+}

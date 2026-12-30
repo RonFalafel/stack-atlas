@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "access-service",
+   "name": "access-service",
+   "role": "roles",
+   "icon": "go",
+   "text": "Which staff member or seller may do what.",
+   "group": "identity",
+   "repo": "access-service",
+   "proof": [
+    "access-service/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "access-service",
+   "to": "accounts-db",
+   "kind": "sql",
+   "name": "table roles",
+   "carries": "roles",
+   "status": "live",
+   "proof": [
+    "access-service/src/accounts-db.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "access-service",
+   "to": "audit-log",
+   "kind": "kafka",
+   "name": "audit.events.v1",
+   "carries": "role changes",
+   "status": "live",
+   "proof": [
+    "access-service/src/audit-log.txt:34@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "services": [
+  {
+   "id": "lake-loader",
+   "name": "lake-loader",
+   "role": "fills the warehouse",
+   "icon": "apachespark",
+   "text": "Loads topics into the data warehouse.",
+   "group": "data",
+   "repo": "lake-loader",
+   "proof": [
+    "lake-loader/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "data-warehouse",
+   "name": "data-warehouse",
+   "role": "reports",
+   "icon": "snowflake",
+   "text": "All data for reports and training.",
+   "area": "stores",
+   "repo": "lake-loader",
+   "proof": [
+    "lake-loader/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "lake-loader",
+   "to": "data-warehouse",
+   "kind": "sql",
+   "name": "COPY INTO raw.*",
+   "carries": "everything",
+   "status": "live",
+   "proof": [
+    "lake-loader/src/data-warehouse.txt:17@0123abc"
+   ]
+  }
+ ]
+}

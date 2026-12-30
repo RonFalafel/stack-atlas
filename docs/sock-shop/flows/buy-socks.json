@@ -1,0 +1,83 @@
+{
+ "title": "Someone buys socks",
+ "question": "What happens between the Place order button and the parcel?",
+ "steps": [
+  {
+   "from": "browser",
+   "to": "front-end",
+   "api": "POST /orders",
+   "title": "The shopper presses Place order",
+   "text": "The request is empty. The front-end knows from the session who it is."
+  },
+  {
+   "from": "front-end",
+   "to": "user",
+   "api": "GET /customers/:id, GET /customers/:id/addresses, GET /customers/:id/cards",
+   "title": "The front-end collects links",
+   "text": "It asks for the customer, and follows the links to the first saved address and the first saved card."
+  },
+  {
+   "from": "front-end",
+   "to": "orders",
+   "api": "POST /orders",
+   "title": "Four links go to orders",
+   "text": "Customer, address, card and cart. Only the addresses of these things, not what is in them."
+  },
+  {
+   "from": "orders",
+   "to": "user",
+   "title": "Orders looks up who, where and which card",
+   "text": "It opens the links itself, all at the same time."
+  },
+  {
+   "from": "orders",
+   "to": "carts",
+   "title": "Orders looks up the cart",
+   "text": "It adds up the prices and puts 4.99 on top for shipping."
+  },
+  {
+   "from": "orders",
+   "to": "payment",
+   "title": "May we take the money?",
+   "text": "Up to 105 the answer is yes. Above it the order stops here, and the shopper reads why."
+  },
+  {
+   "from": "orders",
+   "to": "shipping",
+   "title": "A parcel is ordered",
+   "text": "Only a random id and the customer's id. Not the address."
+  },
+  {
+   "from": "shipping",
+   "to": "rabbitmq",
+   "title": "The parcel waits in the queue",
+   "text": "Shipping says yes even when the queue is down."
+  },
+  {
+   "from": "orders",
+   "to": "orders-db",
+   "api": "save CustomerOrder",
+   "title": "The order is saved",
+   "text": "Only now, after the payment and the parcel. The answer goes back to the shopper."
+  },
+  {
+   "from": "browser",
+   "to": "front-end",
+   "api": "DELETE /cart",
+   "title": "The page empties the cart",
+   "text": "The browser does this, not the server."
+  },
+  {
+   "from": "front-end",
+   "to": "carts",
+   "api": "DELETE /carts/:id",
+   "title": "The cart is gone"
+  },
+  {
+   "from": "rabbitmq",
+   "to": "queue-master",
+   "title": "The parcel reaches the end of the line",
+   "text": "At its own pace, queue-master takes the message and prints it. No one delivers anything: the code that started a worker is commented out."
+  }
+ ]
+}

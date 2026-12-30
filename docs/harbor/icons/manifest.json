@@ -1,0 +1,228 @@
+{
+  "go": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/golang.svg",
+    "file": "go.svg",
+    "bytes": 1472,
+    "dark_file": "go_dark.svg",
+    "dark_url": "https://svgl.app/library/golang_dark.svg"
+  },
+  "kotlin": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/kotlin.svg",
+    "file": "kotlin.svg",
+    "bytes": 410
+  },
+  "typescript": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/typescript.svg",
+    "file": "typescript.svg",
+    "bytes": 1744
+  },
+  "rust": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/rust.svg",
+    "file": "rust.svg",
+    "bytes": 5425,
+    "dark_file": "rust_dark.svg",
+    "dark_url": "https://svgl.app/library/rust_dark.svg"
+  },
+  "nodejs": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/nodejs.svg",
+    "file": "nodejs.svg",
+    "bytes": 2491
+  },
+  "redis": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/redis.svg",
+    "file": "redis.svg",
+    "bytes": 1928
+  },
+  "java": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/java.svg",
+    "file": "java.svg",
+    "bytes": 852
+  },
+  "mongodb": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/mongodb-icon-light.svg",
+    "file": "mongodb.svg",
+    "bytes": 518,
+    "dark_file": "mongodb_dark.svg",
+    "dark_url": "https://svgl.app/library/mongodb-icon-dark.svg"
+  },
+  "elixir": {
+    "source": "devicon",
+    "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/elixir/elixir-original.svg",
+    "file": "elixir.svg",
+    "bytes": 2854
+  },
+  "scala": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/scala.svg",
+    "file": "scala.svg",
+    "bytes": 1101
+  },
+  "flutter": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/flutter.svg",
+    "file": "flutter.svg",
+    "bytes": 548
+  },
+  "nginx": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/nginx.svg",
+    "file": "nginx.svg",
+    "bytes": 1027
+  },
+  "python": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/python.svg",
+    "file": "python.svg",
+    "bytes": 1126
+  },
+  "postgresql": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/postgresql.svg",
+    "file": "postgresql.svg",
+    "bytes": 3944
+  },
+  "swift": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/swift.svg",
+    "file": "swift.svg",
+    "bytes": 1476
+  },
+  "apachespark": {
+    "source": "devicon",
+    "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/apachespark/apachespark-original.svg",
+    "file": "apachespark.svg",
+    "bytes": 1423
+  },
+  "snowflake": {
+    "source": "gilbarbara",
+    "url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/snowflake-icon.svg",
+    "file": "snowflake.svg",
+    "bytes": 5529
+  },
+  "haskell": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/haskell.svg",
+    "file": "haskell.svg",
+    "bytes": 288
+  },
+  "prometheus": {
+    "source": "cncf",
+    "url": "https://raw.githubusercontent.com/cncf/artwork/bffd512a8b625f15cf5f8e0427469380b5768e90/projects/prometheus/icon/color/prometheus-icon-color.svg",
+    "file": "prometheus.svg",
+    "bytes": 1389,
+    "dark_file": "prometheus_dark.svg",
+    "dark_url": "https://raw.githubusercontent.com/cncf/artwork/bffd512a8b625f15cf5f8e0427469380b5768e90/projects/prometheus/icon/white/prometheus-icon-white.svg"
+  },
+  "grafana": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/grafana.svg",
+    "file": "grafana.svg",
+    "bytes": 5850
+  },
+  "sentry": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/sentry.svg",
+    "file": "sentry.svg",
+    "bytes": 894
+  },
+  "ruby": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/ruby.svg",
+    "file": "ruby.svg",
+    "bytes": 7075
+  },
+  "elasticsearch": {
+    "source": "devicon",
+    "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/elasticsearch/elasticsearch-original.svg",
+    "file": "elasticsearch.svg",
+    "bytes": 552
+  },
+  "react": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/react_light.svg",
+    "file": "react.svg",
+    "bytes": 6534,
+    "dark_file": "react_dark.svg",
+    "dark_url": "https://svgl.app/library/react_dark.svg"
+  },
+  "php": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/php.svg",
+    "file": "php.svg",
+    "bytes": 1259,
+    "dark_file": "php_dark.svg",
+    "dark_url": "https://svgl.app/library/php_dark.svg"
+  },
+  "csharp": {
+    "source": "devicon",
+    "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg",
+    "file": "csharp.svg",
+    "bytes": 851
+  },
+  "stripe": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/stripe.svg",
+    "file": "stripe.svg",
+    "bytes": 212
+  },
+  "paypal": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/paypal.svg",
+    "file": "paypal.svg",
+    "bytes": 692
+  },
+  "sendgrid": {
+    "source": "gilbarbara",
+    "url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/sendgrid-icon.svg",
+    "file": "sendgrid.svg",
+    "bytes": 1158
+  },
+  "twilio": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/twilio.svg",
+    "file": "twilio.svg",
+    "bytes": 504
+  },
+  "google-maps": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/googleMaps.svg",
+    "file": "google-maps.svg",
+    "bytes": 774
+  },
+  "zendesk": {
+    "source": "gilbarbara",
+    "url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/zendesk-icon.svg",
+    "file": "zendesk.svg",
+    "bytes": 778
+  },
+  "anthropic": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/anthropic_black.svg",
+    "file": "anthropic.svg",
+    "bytes": 347,
+    "dark_file": "anthropic_dark.svg",
+    "dark_url": "https://svgl.app/library/anthropic_white.svg"
+  },
+  "cockroach-labs": {
+    "source": "svgl",
+    "url": "https://svgl.app/library/cockroachlabs-light.svg",
+    "file": "cockroach-labs.svg",
+    "bytes": 1151,
+    "dark_file": "cockroach-labs_dark.svg",
+    "dark_url": "https://svgl.app/library/cockroachlabs-dark.svg"
+  },
+  "apache-flink": {
+    "source": "gilbarbara",
+    "url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/apache-flink-icon.svg",
+    "file": "apache-flink.svg",
+    "bytes": 129901
+  }
+}

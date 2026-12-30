@@ -1,0 +1,63 @@
+{
+ "id": "payout",
+ "title": "A seller gets paid",
+ "question": "How does a sale become money for the seller?",
+ "steps": [
+  {
+   "from": "order-service",
+   "to": "commission-engine",
+   "api": "orders.events.v3",
+   "title": "commission-engine gets order events",
+   "text": ""
+  },
+  {
+   "from": "commission-engine",
+   "to": "ledger",
+   "api": "sellers.fees.v1",
+   "title": "ledger gets fees",
+   "text": ""
+  },
+  {
+   "from": "ledger",
+   "to": "ledger-db",
+   "api": "table entries",
+   "title": "ledger-db gets entries",
+   "text": ""
+  },
+  {
+   "from": "ledger",
+   "to": "payouts",
+   "api": "ledger.balances.v1",
+   "title": "payouts gets seller balances",
+   "text": ""
+  },
+  {
+   "from": "payouts",
+   "to": "stripe",
+   "api": "POST /v1/transfers",
+   "title": "stripe gets transfers to sellers",
+   "text": ""
+  },
+  {
+   "from": "payouts",
+   "to": "invoice-maker",
+   "api": "POST /invoices",
+   "title": "invoice-maker gets payout to bill",
+   "text": ""
+  },
+  {
+   "from": "invoice-maker",
+   "to": "file-service",
+   "api": "POST /files",
+   "title": "file-service gets invoice PDF",
+   "text": ""
+  },
+  {
+   "from": "file-service",
+   "to": "media-bucket",
+   "api": "signed links",
+   "title": "media-bucket gets files",
+   "text": ""
+  }
+ ]
+}

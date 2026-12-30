@@ -1,0 +1,75 @@
+{
+ "services": [
+  {
+   "id": "prometheus",
+   "name": "prometheus",
+   "role": "metrics",
+   "icon": "prometheus",
+   "text": "Metrics of every service.",
+   "area": "watch",
+   "repo": "monitoring",
+   "proof": [
+    "monitoring/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "grafana",
+   "name": "grafana",
+   "role": "dashboards",
+   "icon": "grafana",
+   "text": "Dashboards.",
+   "area": "watch",
+   "repo": "monitoring",
+   "proof": [
+    "monitoring/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "sentry",
+   "name": "sentry",
+   "role": "errors",
+   "icon": "sentry",
+   "text": "Errors of websites and apps.",
+   "area": "watch",
+   "repo": "monitoring",
+   "proof": [
+    "monitoring/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "prometheus",
+   "to": "grafana",
+   "kind": "http",
+   "name": "PromQL",
+   "carries": "metrics",
+   "status": "live",
+   "proof": [
+    "monitoring/src/grafana.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "prometheus",
+   "to": "alert-router",
+   "kind": "http",
+   "name": "POST /alerts",
+   "carries": "alerts",
+   "status": "live",
+   "proof": [
+    "monitoring/src/alert-router.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "sentry",
+   "to": "alert-router",
+   "kind": "webhook",
+   "name": "issue.alert",
+   "carries": "error alerts",
+   "status": "live",
+   "proof": [
+    "monitoring/src/alert-router.txt:51@0123abc"
+   ]
+  }
+ ]
+}

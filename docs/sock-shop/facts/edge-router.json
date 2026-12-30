@@ -1,0 +1,61 @@
+{
+ "services": [
+  {
+   "id": "edge-router",
+   "name": "edge-router",
+   "group": "door",
+   "icon": "traefikproxy",
+   "role": "front door on Compose",
+   "text": "A Traefik proxy that sends everything on port 80 to the front-end. Only the Docker Compose setup has it.",
+   "repo": "edge-router",
+   "runs": "Docker Compose only",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.yml:11-15@9dff06fae4",
+    "edge-router/traefik.toml:11-22@d3d65f4ff4"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "browser",
+   "to": "edge-router",
+   "kind": "http",
+   "name": "port 80, every path",
+   "carries": "every request",
+   "text": "On Docker Compose the browser comes in here. The answers go back the same way.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.yml:14@9dff06fae4",
+    "edge-router/traefik.toml:7-8@d3d65f4ff4"
+   ],
+   "status": "partial",
+   "note": "Docker Compose only. On Kubernetes the browser reaches the front-end directly."
+  },
+  {
+   "from": "edge-router",
+   "to": "front-end",
+   "kind": "http",
+   "name": "http://front-end:8079",
+   "carries": "every request",
+   "text": "Passes requests on unchanged, no rules by path.",
+   "proof": [
+    "edge-router/traefik.toml:17@d3d65f4ff4",
+    "front-end/server.js:55@52dee656f4"
+   ],
+   "status": "partial",
+   "note": "Docker Compose only."
+  },
+  {
+   "from": "edge-router",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:26-28@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  }
+ ]
+}

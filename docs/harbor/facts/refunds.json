@@ -1,0 +1,62 @@
+{
+ "services": [
+  {
+   "id": "refunds",
+   "name": "refunds",
+   "role": "money back",
+   "icon": "kotlin",
+   "text": "Refunds a payment, fully or in part.",
+   "group": "payments",
+   "repo": "refunds",
+   "proof": [
+    "refunds/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "refunds",
+   "to": "payment-gateway",
+   "kind": "http",
+   "name": "POST /payments/{id}/refund",
+   "carries": "refund",
+   "status": "live",
+   "proof": [
+    "refunds/src/payment-gateway.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "refunds",
+   "to": "ledger",
+   "kind": "kafka",
+   "name": "payments.refunds.v1",
+   "carries": "refunds",
+   "status": "live",
+   "proof": [
+    "refunds/src/ledger.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "refunds",
+   "to": "notifier",
+   "kind": "kafka",
+   "name": "payments.refunds.v1",
+   "carries": "refunds",
+   "status": "live",
+   "proof": [
+    "refunds/src/notifier.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "refunds",
+   "to": "audit-log",
+   "kind": "kafka",
+   "name": "audit.events.v1",
+   "carries": "refunds by staff",
+   "status": "live",
+   "proof": [
+    "refunds/src/audit-log.txt:68@0123abc"
+   ]
+  }
+ ]
+}

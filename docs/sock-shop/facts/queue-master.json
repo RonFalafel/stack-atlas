@@ -1,0 +1,76 @@
+{
+ "services": [
+  {
+   "id": "queue-master",
+   "name": "queue-master",
+   "group": "delivery",
+   "icon": "java",
+   "role": "end of the line",
+   "text": "Takes a parcel from the queue and prints its name. That is all: the code that would start a worker is commented out.",
+   "repo": "queue-master",
+   "runs": "Kubernetes, 1 pod",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:535@9dff06fae4",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java:14-16@7dc33721c7"
+   ]
+  },
+  {
+   "id": "shipping-worker",
+   "name": "shipping-worker",
+   "group": "delivery",
+   "icon": "container",
+   "role": "was the delivery",
+   "text": "A container that queue-master once started for each parcel. All it did was ping rabbitmq for 40 seconds.",
+   "repo": "queue-master",
+   "runs": "Nowhere any more",
+   "proof": [
+    "queue-master/src/main/java/works/weave/socks/queuemaster/DockerSpawner.java:23@7dc33721c7",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java:15-16@7dc33721c7"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "queue-master",
+   "to": "shipping-worker",
+   "kind": "docker",
+   "name": "docker run weaveworksdemos/worker",
+   "carries": "a start command",
+   "text": "One container per parcel, over the Docker socket.",
+   "proof": [
+    "queue-master/src/main/java/works/weave/socks/queuemaster/DockerSpawner.java:47-49@7dc33721c7",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java:15-16@7dc33721c7"
+   ],
+   "status": "off",
+   "note": "The two calls are commented out. The Compose file still gives queue-master the Docker socket, which it no longer needs."
+  },
+  {
+   "from": "queue-master",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /prometheus",
+   "carries": "numbers",
+   "text": "Numbers of the Java process.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/prometheus.yml:63-67@9dff06fae4",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/controllers/PrometheusEndpoint.java:16@7dc33721c7"
+   ],
+   "status": "partial",
+   "pulled": true,
+   "note": "On Kubernetes nothing tells Prometheus about this path, so it asks /metrics there. What comes back is not confirmed."
+  },
+  {
+   "from": "queue-master",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:66-68@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  }
+ ]
+}

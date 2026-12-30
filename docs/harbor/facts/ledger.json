@@ -1,0 +1,63 @@
+{
+ "services": [
+  {
+   "id": "ledger",
+   "name": "ledger",
+   "role": "the books",
+   "icon": "haskell",
+   "text": "Every movement of money, never changed.",
+   "group": "payments",
+   "repo": "ledger",
+   "proof": [
+    "ledger/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "ledger-db",
+   "name": "ledger-db",
+   "role": "the books",
+   "icon": "postgresql",
+   "text": "Append only.",
+   "area": "stores",
+   "repo": "ledger",
+   "proof": [
+    "ledger/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "ledger",
+   "to": "ledger-db",
+   "kind": "sql",
+   "name": "table entries",
+   "carries": "entries",
+   "status": "live",
+   "proof": [
+    "ledger/src/ledger-db.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "ledger",
+   "to": "payouts",
+   "kind": "kafka",
+   "name": "ledger.balances.v1",
+   "carries": "seller balances",
+   "status": "live",
+   "proof": [
+    "ledger/src/payouts.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "ledger",
+   "to": "lake-loader",
+   "kind": "kafka",
+   "name": "ledger.entries.v1",
+   "carries": "entries",
+   "status": "live",
+   "proof": [
+    "ledger/src/lake-loader.txt:51@0123abc"
+   ]
+  }
+ ]
+}

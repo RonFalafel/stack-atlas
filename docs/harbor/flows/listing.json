@@ -1,0 +1,63 @@
+{
+ "id": "listing",
+ "title": "A seller adds products",
+ "question": "How does a seller's file reach the search?",
+ "steps": [
+  {
+   "from": "seller-portal",
+   "to": "edge-gateway",
+   "api": "/partners/*",
+   "title": "edge-gateway gets seller requests",
+   "text": ""
+  },
+  {
+   "from": "edge-gateway",
+   "to": "bff-partners",
+   "api": "HTTP with the partner's token",
+   "title": "bff-partners gets partner requests",
+   "text": ""
+  },
+  {
+   "from": "bff-partners",
+   "to": "listing-import",
+   "api": "POST /imports",
+   "title": "listing-import gets product file",
+   "text": ""
+  },
+  {
+   "from": "listing-import",
+   "to": "media-service",
+   "api": "POST /media",
+   "title": "media-service gets pictures",
+   "text": ""
+  },
+  {
+   "from": "media-service",
+   "to": "media-bucket",
+   "api": "PutObject products/{id}",
+   "title": "media-bucket gets pictures",
+   "text": ""
+  },
+  {
+   "from": "listing-import",
+   "to": "catalog-api",
+   "api": "POST /products/bulk",
+   "title": "catalog-api gets products",
+   "text": ""
+  },
+  {
+   "from": "catalog-api",
+   "to": "catalog-indexer",
+   "api": "catalog.products.v2",
+   "title": "catalog-indexer gets product changes",
+   "text": "One message per changed product, with the whole product."
+  },
+  {
+   "from": "catalog-indexer",
+   "to": "search-index",
+   "api": "POST /_bulk",
+   "title": "search-index gets search documents",
+   "text": ""
+  }
+ ]
+}

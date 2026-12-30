@@ -1,0 +1,51 @@
+{
+ "services": [
+  {
+   "id": "seller-onboarding",
+   "name": "seller-onboarding",
+   "role": "new sellers",
+   "icon": "ruby",
+   "text": "Checks a new seller's papers.",
+   "group": "sellers",
+   "repo": "seller-onboarding",
+   "proof": [
+    "seller-onboarding/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "seller-onboarding",
+   "to": "accounts-db",
+   "kind": "sql",
+   "name": "table sellers",
+   "carries": "sellers",
+   "status": "live",
+   "proof": [
+    "seller-onboarding/src/accounts-db.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "seller-onboarding",
+   "to": "access-service",
+   "kind": "grpc",
+   "name": "Access.Grant",
+   "carries": "new seller",
+   "status": "live",
+   "proof": [
+    "seller-onboarding/src/access-service.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "seller-onboarding",
+   "to": "notifier",
+   "kind": "kafka",
+   "name": "sellers.onboarded.v1",
+   "carries": "new sellers",
+   "status": "live",
+   "proof": [
+    "seller-onboarding/src/notifier.txt:51@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "promotions",
+   "name": "promotions",
+   "role": "discounts",
+   "icon": "kotlin",
+   "text": "Codes, campaigns and bundles.",
+   "group": "catalog",
+   "repo": "promotions",
+   "proof": [
+    "promotions/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "promotions",
+   "to": "audit-log",
+   "kind": "kafka",
+   "name": "audit.events.v1",
+   "carries": "campaign changes",
+   "status": "live",
+   "proof": [
+    "promotions/src/audit-log.txt:17@0123abc"
+   ]
+  }
+ ]
+}

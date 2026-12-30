@@ -1,0 +1,323 @@
+# A made-up company: an online marketplace with its own warehouses and couriers. 100 services, 70 repos.
+# area id | name | color ;  group id | name | area ;  service: id | group | repo | icon | role | text
+@area
+clients | Clients | teal
+platform | Harbor platform | blue
+vendors | Other companies | orange
+stores | Data stores | green
+watch | Watching it run | gray
+@group
+shoppers | Shoppers | clients
+partners | Partners and staff | clients
+edge | Edge | platform
+identity | Identity | platform
+catalog | Catalog | platform
+discovery | Search and advice | platform
+checkout | Cart and checkout | platform
+payments | Payments | platform | green
+orders | Orders | platform
+fulfil | Warehouses | platform
+delivery | Delivery | platform
+sellers | Sellers | platform
+messaging | Messages | platform
+support | Support | platform
+data | Data and learning | platform
+shared | Shared | platform
+@service
+web-shop | shoppers | web-shop | react | the shop in a browser | The public shop.
+ios-app | shoppers | ios-app | swift | iPhone app | The shop on an iPhone.
+android-app | shoppers | android-app | kotlin | Android app | The shop on Android.
+store-kiosk | shoppers | kiosk | monitor | kiosk in a store | Orders at a pick-up point.
+seller-portal | partners | seller-portal | react | sellers' website | Where sellers manage products and money.
+courier-app | partners | courier-app | flutter | couriers' app | Routes, scans and proof of delivery.
+staff-console | partners | staff-console | react | staff website | Support, warehouses and finance work here.
+warehouse-scanner | partners | scanner-firmware | smartphone | handheld scanner | Scans shelves and parcels in a warehouse.
+edge-gateway | edge | edge-gateway | nginx | the front door | Ends TLS, checks tokens and sends each request to the right backend.
+bff-shop | edge | bff-shop | typescript | backend for the shop | Joins several services into one answer for the shop and its apps.
+bff-partners | edge | bff-partners | typescript | backend for partners | The same for sellers, couriers and staff.
+rate-limiter | edge | edge-gateway | gauge | request limits | Counts requests per caller.
+bot-shield | edge | bot-shield | rust | keeps bots out | Scores each session for automated traffic.
+auth-service | identity | identity | go | sign-in | Signs people in and gives out tokens.
+account-service | identity | identity | go | accounts | Names, addresses and settings of a shopper.
+consent-service | identity | consent-service | kotlin | privacy choices | What each person agreed to.
+access-service | identity | access-service | go | roles | Which staff member or seller may do what.
+catalog-api | catalog | catalog | java | products | The product a shopper sees.
+catalog-indexer | catalog | catalog | java | feeds the search index | Turns product changes into search documents.
+media-service | catalog | media-service | rust | product pictures | Resizes and serves pictures.
+price-engine | catalog | price-engine | scala | prices | Works out the price for this shopper, now.
+promotions | catalog | promotions | kotlin | discounts | Codes, campaigns and bundles.
+reviews-api | catalog | reviews | ruby | reviews | Stars and texts of buyers.
+taxonomy | catalog | taxonomy | tags | categories | The tree of categories and attributes.
+search-api | discovery | search | go | search | Finds products for a query.
+search-ranker | discovery | search-ranker | python | order of results | Orders the results for this shopper.
+recommendations | discovery | recommendations | python | "you may also like" | Suggests products.
+feature-store | discovery | feature-store | python | numbers for the models | Serves fresh features to the models.
+cart-service | checkout | cart | nodejs | carts | What a shopper is about to buy.
+checkout-service | checkout | checkout | java | runs a checkout | Takes a cart through price, tax, stock and payment to an order.
+tax-service | checkout | tax-service | csharp | tax | Tax for an address and a product.
+gift-cards | checkout | gift-cards | kotlin | gift cards | Balances and codes.
+payment-gateway | payments | payments | java | takes payments | The only service that talks about cards.
+payment-router | payments | payments | java | picks a provider | Sends a payment to the best provider.
+fraud-scorer | payments | fraud-scorer | python | fraud score | Scores each payment before it is taken.
+refunds | payments | refunds | kotlin | money back | Refunds a payment, fully or in part.
+ledger | payments | ledger | haskell | the books | Every movement of money, never changed.
+payouts | payments | payouts | kotlin | pays sellers | Pays each seller once a week.
+invoice-maker | payments | invoice-maker | go | invoices | Makes the PDF of an invoice.
+order-service | orders | orders | java | orders | The state of every order.
+order-history | orders | order-history | go | past orders | A fast read copy of orders for the shop.
+returns-service | orders | returns | kotlin | returns | Return requests and labels.
+subscriptions | orders | subscriptions | elixir | repeat orders | Places an order every few weeks.
+stock-service | fulfil | stock | go | stock | How many of each product, and where.
+warehouse-router | fulfil | warehouse-router | go | picks a warehouse | Chooses the warehouse for each order.
+pick-pack | fulfil | pick-pack | java | picking and packing | The work list of a warehouse.
+stock-sync | fulfil | stock-sync | python | sellers' stock | Copies stock from sellers' own systems.
+replenishment | fulfil | replenishment | python | buys more | Says what to order from suppliers, and when.
+supplier-hub | fulfil | supplier-hub | php | suppliers | Orders and delivery notes of suppliers.
+shipment-service | delivery | shipments | go | shipments | A parcel from the warehouse to the door.
+route-planner | delivery | route-planner | rust | routes | Plans each courier's day.
+courier-dispatch | delivery | courier-dispatch | elixir | couriers | Gives stops to couriers, live.
+tracking-api | delivery | tracking | go | "where is my parcel" | The position and state of a parcel.
+eta-predictor | delivery | eta-predictor | python | arrival times | Guesses when a parcel arrives.
+label-printer | delivery | label-printer | printer | parcel labels | Makes the label of a carrier.
+seller-onboarding | sellers | seller-onboarding | ruby | new sellers | Checks a new seller's papers.
+listing-import | sellers | listing-import | python | product uploads | Reads a seller's product file.
+seller-stats | sellers | seller-stats | go | sellers' numbers | Sales and visits for the portal.
+commission-engine | sellers | commission-engine | scala | fees | Works out the fee on each sale.
+notifier | messaging | notifier | elixir | who gets which message | Picks channel, language and time.
+email-worker | messaging | message-workers | nodejs | email | Sends email.
+sms-worker | messaging | message-workers | nodejs | text messages | Sends text messages.
+push-worker | messaging | message-workers | nodejs | push messages | Sends push messages.
+template-store | messaging | template-store | file-text | message texts | The texts in every language.
+ticket-bridge | support | ticket-bridge | python | support tickets | Keeps tickets and orders together.
+chat-service | support | chat-service | elixir | live chat | Chat between shoppers and staff.
+help-bot | support | help-bot | bot | answers questions | A language model with the help pages and the order at hand.
+event-collector | data | event-collector | rust | clicks and views | Takes events from the shop and the apps.
+stream-enricher | data | stream-jobs | apache-flink | cleans events | Adds product and session to each event.
+sessionizer | data | stream-jobs | apache-flink | visits | Turns events into visits.
+lake-loader | data | lake-loader | apachespark | fills the warehouse | Loads topics into the data warehouse.
+metrics-api | data | metrics-api | go | business numbers | Serves sales numbers to websites.
+experiments | data | experiments | kotlin | A/B tests | Who sees which version.
+model-trainer | data | model-trainer | python | trains the models | Trains ranking, fraud and arrival models each night.
+model-registry | data | model-registry | archive | trained models | Keeps every version of a model.
+config-service | shared | config-service | cog | settings | Settings of every service, live.
+scheduler | shared | scheduler | clock | timed jobs | Starts jobs at a set time.
+audit-log | shared | audit-log | scroll-text | who did what | Keeps what staff and sellers changed.
+file-service | shared | file-service | files | files | Short-lived links to files.
+stripe | vendors | | stripe | card payments | Card payments.
+paypal | vendors | | paypal | wallet payments | Wallet payments.
+sendgrid | vendors | | sendgrid | sends email | Sends email.
+twilio | vendors | | twilio | sends texts | Sends text messages.
+google-maps | vendors | | google-maps | maps and traffic | Travel times.
+carriers | vendors | | truck | other carriers | Parcel companies for far addresses.
+zendesk | vendors | | zendesk | support desk | Where support staff answer.
+claude-api | vendors | | anthropic | language model | Answers for the help bot.
+orders-db | stores | orders | postgresql | orders | Orders and their history.
+accounts-db | stores | identity | postgresql | accounts | People and sellers.
+catalog-db | stores | catalog | mongodb | products | Products as documents.
+search-index | stores | search | elasticsearch | search index | Products, ready to search.
+cart-cache | stores | cart | redis | carts and sessions | Carts and sessions.
+ledger-db | stores | ledger | postgresql | the books | Append only.
+stock-db | stores | stock | cockroach-labs | stock | Stock in every warehouse.
+media-bucket | stores | media-service | cloud | pictures and files | Pictures, labels and invoices.
+data-warehouse | stores | lake-loader | snowflake | reports | All data for reports and training.
+prometheus | watch | monitoring | prometheus | metrics | Metrics of every service.
+grafana | watch | monitoring | grafana | dashboards | Dashboards.
+sentry | watch | monitoring | sentry | errors | Errors of websites and apps.
+alert-router | watch | alert-router | bell | wakes people | Sends an alert to who is on call.
+@api
+web-shop > edge-gateway | http | GET /shop/* , POST /shop/* | shop requests
+ios-app > edge-gateway | http | GET /shop/* , POST /shop/* | shop requests
+android-app > edge-gateway | http | GET /shop/* , POST /shop/* | shop requests
+store-kiosk > edge-gateway | http | POST /kiosk/orders | kiosk orders | partial | Only in the pick-up points of two cities.
+seller-portal > edge-gateway | http | /partners/* | seller requests
+courier-app > edge-gateway | http | /partners/courier/* | scans and positions
+staff-console > edge-gateway | http | /partners/staff/* | staff requests
+warehouse-scanner > pick-pack | mqtt | warehouse/{id}/scans | scans
+edge-gateway > bff-shop | http | HTTP with the shopper's token | shop requests
+edge-gateway > bff-partners | http | HTTP with the partner's token | partner requests
+edge-gateway > rate-limiter | grpc | Limits.Check | caller id
+edge-gateway > auth-service | grpc | Tokens.Verify | token
+edge-gateway > bot-shield | grpc | Sessions.Score | session signals
+edge-gateway > event-collector | http | POST /events | clicks and views
+bff-shop > account-service | http | GET /accounts/{id} | account id
+bff-shop > catalog-api | http | GET /products/{id} | product id
+bff-shop > search-api | http | GET /search | query
+bff-shop > recommendations | http | GET /recommendations | shopper and page
+bff-shop > cart-service | http | POST /carts/{id}/items | cart items
+bff-shop > checkout-service | http | POST /checkouts | cart to buy | live | Starts a checkout. The answer comes when the order is placed or refused.
+bff-shop > order-history | http | GET /orders | shopper id
+bff-shop > tracking-api | http | GET /parcels/{id} | parcel id
+bff-shop > reviews-api | http | POST /reviews | a review
+bff-shop > returns-service | http | POST /returns | return request
+bff-shop > chat-service | websocket | /chat | chat messages
+bff-shop > experiments | grpc | Experiments.Assign | shopper id
+bff-shop > consent-service | http | PUT /consents | privacy choices
+bff-shop > subscriptions | http | POST /subscriptions | repeat order
+bff-partners > seller-onboarding | http | POST /sellers | seller's papers
+bff-partners > listing-import | http | POST /imports | product file
+bff-partners > seller-stats | http | GET /stats | seller id
+bff-partners > access-service | grpc | Access.Check | who and what
+bff-partners > courier-dispatch | http | POST /scans | courier scans
+bff-partners > order-service | http | GET /orders/{id} | order id
+bff-partners > stock-service | http | GET /stock | product id
+bff-partners > metrics-api | http | GET /metrics | report name
+bff-partners > refunds | http | POST /refunds | refund by staff
+bff-partners > promotions | http | POST /campaigns | campaign
+bff-partners > catalog-api | http | PUT /products/{id} | product changes
+auth-service > accounts-db | sql | table credentials | sign-ins
+auth-service > cart-cache | redis | session:{id} | sessions
+account-service > accounts-db | sql | tables people, addresses | accounts
+access-service > accounts-db | sql | table roles | roles
+consent-service > accounts-db | sql | table consents | choices
+consent-service > event-collector | kafka | privacy.consents.v1 | choices
+account-service > notifier | kafka | accounts.changes.v1 | account changes
+catalog-api > catalog-db | mongodb | collection products | products
+catalog-api > catalog-indexer | kafka | catalog.products.v2 | product changes | live | One message per changed product, with the whole product.
+catalog-api > price-engine | grpc | Prices.Quote | products
+catalog-api > media-service | http | GET /media/{id} | picture id
+catalog-api > taxonomy | grpc | Categories.Path | category id
+price-engine > promotions | grpc | Promotions.Active | shopper and product
+catalog-indexer > search-index | http | POST /_bulk | search documents
+reviews-api > catalog-db | mongodb | collection reviews | reviews
+reviews-api > catalog-indexer | kafka | reviews.scores.v1 | star scores
+media-service > media-bucket | s3 | PutObject products/{id} | pictures
+taxonomy > catalog-db | mongodb | collection categories | categories
+search-api > search-index | http | POST /products/_search | query
+search-api > search-ranker | grpc | Ranker.Order | found products
+search-ranker > feature-store | grpc | Features.Get | product ids
+recommendations > feature-store | grpc | Features.Get | shopper id
+recommendations > catalog-api | http | GET /products?ids= | product ids
+search-ranker > model-registry | http | GET /models/ranker | ranking model
+cart-service > cart-cache | redis | cart:{id} | carts
+cart-service > price-engine | grpc | Prices.Quote | cart items
+cart-service > stock-service | grpc | Stock.Look | product ids
+checkout-service > cart-service | http | GET /carts/{id} | cart id
+checkout-service > price-engine | grpc | Prices.Fix | final price
+checkout-service > tax-service | http | POST /tax | address and items
+checkout-service > stock-service | grpc | Stock.Hold | items to hold
+checkout-service > payment-gateway | http | POST /payments | payment | live | The amount, the order and a one-time card token.
+checkout-service > gift-cards | http | POST /gift-cards/{code}/use | gift card code
+checkout-service > order-service | http | POST /orders | paid order
+checkout-service > account-service | grpc | Accounts.Address | shopper id
+payment-gateway > fraud-scorer | grpc | Fraud.Score | payment details
+payment-gateway > payment-router | grpc | Router.Charge | payment
+payment-gateway > ledger | kafka | payments.taken.v1 | payments taken
+payment-router > stripe | http | POST /v1/payment_intents | card payments
+payment-router > paypal | http | POST /v2/checkout/orders | wallet payments
+stripe > payment-gateway | webhook | payment_intent.* | payment results
+fraud-scorer > feature-store | grpc | Features.Get | shopper id
+fraud-scorer > model-registry | http | GET /models/fraud | fraud model
+refunds > payment-gateway | http | POST /payments/{id}/refund | refund
+refunds > ledger | kafka | payments.refunds.v1 | refunds
+refunds > notifier | kafka | payments.refunds.v1 | refunds
+ledger > ledger-db | sql | table entries | entries
+ledger > payouts | kafka | ledger.balances.v1 | seller balances
+ledger > lake-loader | kafka | ledger.entries.v1 | entries
+payouts > stripe | http | POST /v1/transfers | transfers to sellers
+payouts > invoice-maker | http | POST /invoices | payout to bill
+invoice-maker > file-service | http | POST /files | invoice PDF
+commission-engine > ledger | kafka | sellers.fees.v1 | fees
+gift-cards > ledger | kafka | giftcards.used.v1 | gift cards used
+order-service > orders-db | sql | tables orders, lines | orders
+order-service > warehouse-router | kafka | orders.events.v3 | order events | live | Every change of an order. The most read topic of the platform.
+order-service > order-history | kafka | orders.events.v3 | order events
+order-service > notifier | kafka | orders.events.v3 | order events
+order-service > commission-engine | kafka | orders.events.v3 | order events
+order-service > stream-enricher | kafka | orders.events.v3 | order events
+order-service > ticket-bridge | kafka | orders.events.v3 | order events
+order-history > orders-db | sql | read copy | past orders
+returns-service > order-service | http | POST /orders/{id}/return | returned order
+returns-service > label-printer | http | POST /labels | return label
+returns-service > refunds | kafka | returns.received.v1 | returns received
+returns-service > stock-service | kafka | returns.received.v1 | returns received
+subscriptions > checkout-service | http | POST /checkouts | repeat cart
+subscriptions > orders-db | sql | table subscriptions | repeat orders
+stock-service > stock-db | sql | table stock | stock
+stock-service > catalog-indexer | kafka | stock.levels.v1 | in stock or not
+stock-service > replenishment | kafka | stock.levels.v1 | stock levels
+warehouse-router > stock-service | grpc | Stock.Where | items
+warehouse-router > pick-pack | kafka | fulfil.jobs.v1 | orders to pack
+pick-pack > shipment-service | kafka | fulfil.packed.v1 | packed parcels
+pick-pack > stock-service | kafka | fulfil.picked.v1 | picked items
+pick-pack > label-printer | http | POST /labels | parcel to label
+stock-sync > stock-service | http | PUT /stock/bulk | sellers' stock
+replenishment > supplier-hub | http | POST /purchase-orders | what to buy
+supplier-hub > stock-service | kafka | suppliers.arrivals.v1 | arrived goods
+supplier-hub > file-service | http | POST /files | delivery notes
+shipment-service > orders-db | sql | table shipments | shipments
+shipment-service > courier-dispatch | kafka | delivery.shipments.v1 | parcels to deliver
+shipment-service > carriers | http | carrier APIs | far parcels
+shipment-service > tracking-api | kafka | delivery.shipments.v1 | parcel states
+shipment-service > order-service | kafka | delivery.shipments.v1 | parcel states
+carriers > tracking-api | webhook | POST /carrier-updates | carrier updates
+courier-dispatch > route-planner | grpc | Routes.Plan | stops
+courier-dispatch > tracking-api | kafka | delivery.positions.v1 | courier positions
+courier-dispatch > push-worker | kafka | delivery.stops.v1 | next stop
+route-planner > google-maps | http | POST /directions | stops
+tracking-api > eta-predictor | grpc | Eta.Predict | position
+tracking-api > notifier | kafka | delivery.status.v1 | "out for delivery"
+eta-predictor > model-registry | http | GET /models/eta | arrival model
+eta-predictor > feature-store | grpc | Features.Get | area and hour | dev
+label-printer > file-service | http | POST /files | label PDF
+seller-onboarding > accounts-db | sql | table sellers | sellers
+seller-onboarding > access-service | grpc | Access.Grant | new seller
+seller-onboarding > notifier | kafka | sellers.onboarded.v1 | new sellers
+listing-import > catalog-api | http | POST /products/bulk | products
+listing-import > media-service | http | POST /media | pictures
+listing-import > file-service | http | GET /files/{id} | file id
+seller-stats > data-warehouse | sql | view seller_daily | seller id
+stock-sync > scheduler | http | POST /jobs | job
+notifier > template-store | http | GET /templates/{id} | template id
+notifier > email-worker | rabbitmq | messages.email | emails
+notifier > sms-worker | rabbitmq | messages.sms | texts
+notifier > push-worker | rabbitmq | messages.push | push messages
+notifier > consent-service | grpc | Consents.May | person and topic
+email-worker > sendgrid | http | POST /v3/mail/send | emails
+sms-worker > twilio | http | POST /Messages | texts
+push-worker > ios-app | push | APNs | push messages
+push-worker > android-app | push | FCM | push messages
+ticket-bridge > zendesk | http | POST /api/v2/tickets | tickets
+zendesk > ticket-bridge | webhook | ticket.updated | ticket changes
+chat-service > ticket-bridge | kafka | support.chats.v1 | closed chats
+chat-service > help-bot | grpc | HelpBot.Answer | question
+help-bot > claude-api | http | POST /v1/messages | question and help pages
+help-bot > order-history | http | GET /orders | shopper id
+help-bot > search-index | http | POST /help/_search | question
+help-bot > refunds | http | POST /refunds | small refunds | planned | A bot may refund small amounts by itself. Not decided yet.
+chat-service > cart-cache | redis | chat:{id} | open chats
+event-collector > stream-enricher | kafka | events.raw.v2 | clicks and views
+stream-enricher > sessionizer | kafka | events.clean.v2 | clean events
+stream-enricher > feature-store | kafka | events.clean.v2 | clean events
+stream-enricher > lake-loader | kafka | events.clean.v2 | clean events
+sessionizer > lake-loader | kafka | events.visits.v1 | visits
+sessionizer > experiments | kafka | events.visits.v1 | visits
+sessionizer > recommendations | kafka | events.visits.v1 | visits
+lake-loader > data-warehouse | sql | COPY INTO raw.* | everything
+metrics-api > data-warehouse | sql | views of finance and sales | report name
+model-trainer > data-warehouse | sql | training sets | query
+model-trainer > model-registry | http | PUT /models/{name} | trained models
+experiments > data-warehouse | sql | table assignments | who saw what
+bot-shield > model-registry | http | GET /models/bots | bot model | unknown
+bot-shield > cart-cache | redis | shield:{session} | scores
+file-service > media-bucket | s3 | signed links | files
+scheduler > payouts | http | POST /run | weekly run
+scheduler > subscriptions | http | POST /run | hourly run
+scheduler > model-trainer | http | POST /run | nightly run
+scheduler > stock-sync | http | POST /run | every 10 minutes
+scheduler > replenishment | http | POST /run | daily run
+access-service > audit-log | kafka | audit.events.v1 | role changes
+refunds > audit-log | kafka | audit.events.v1 | refunds by staff
+bff-partners > audit-log | kafka | audit.events.v1 | changes by partners
+promotions > audit-log | kafka | audit.events.v1 | campaign changes
+audit-log > data-warehouse | sql | table audit | audit trail
+prometheus > grafana | http | PromQL | metrics
+prometheus > alert-router | http | POST /alerts | alerts
+web-shop > sentry | http | POST /envelope | errors
+ios-app > sentry | http | POST /envelope | errors
+android-app > sentry | http | POST /envelope | errors
+sentry > alert-router | webhook | issue.alert | error alerts
+alert-router > twilio | http | POST /Calls | calls to who is on call
+@config
+edge-gateway bff-shop bff-partners auth-service catalog-api price-engine search-api checkout-service payment-gateway payment-router order-service stock-service shipment-service notifier help-bot experiments courier-dispatch fraud-scorer
+@metrics
+edge-gateway bff-shop bff-partners checkout-service payment-gateway order-service stock-service search-api event-collector stream-enricher notifier courier-dispatch auth-service

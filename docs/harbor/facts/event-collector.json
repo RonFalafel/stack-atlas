@@ -1,0 +1,52 @@
+{
+ "services": [
+  {
+   "id": "event-collector",
+   "name": "event-collector",
+   "role": "clicks and views",
+   "icon": "rust",
+   "text": "Takes events from the shop and the apps.",
+   "group": "data",
+   "repo": "event-collector",
+   "proof": [
+    "event-collector/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "event-collector",
+   "to": "stream-enricher",
+   "kind": "kafka",
+   "name": "events.raw.v2",
+   "carries": "clicks and views",
+   "status": "live",
+   "proof": [
+    "event-collector/src/stream-enricher.txt:17@0123abc"
+   ],
+   "example": [
+    {
+     "title": "Message",
+     "line": "topic events.raw.v2",
+     "body": {
+      "kind": "product_view",
+      "sku": "mug-blue",
+      "session": "s_9"
+     }
+    }
+   ]
+  },
+  {
+   "from": "event-collector",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "metrics",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "event-collector/src/prometheus.txt:34@0123abc"
+   ]
+  }
+ ]
+}

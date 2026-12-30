@@ -1,0 +1,3 @@
+.        carts      .  .       orders-db  .         .
+browser  front-end  .  orders  shipping   rabbitmq  queue-master
+.        user       .  .       payment    .         .

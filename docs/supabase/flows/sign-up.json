@@ -1,0 +1,46 @@
+{
+ "title": "A user signs up",
+ "question": "What happens between the form and the first session?",
+ "steps": [
+  {
+   "from": "app",
+   "to": "api-gw",
+   "title": "The user sends the form",
+   "text": "supabase.auth.signUp() with a mail address and a password.",
+   "api": "POST /auth/v1/signup, POST /auth/v1/token, GET /auth/v1/verify, GET /auth/v1/user"
+  },
+  {
+   "from": "api-gw",
+   "to": "auth",
+   "title": "The gateway passes it on",
+   "api": "POST /signup, POST /token, GET /verify, GET /user"
+  },
+  {
+   "from": "auth",
+   "to": "db",
+   "title": "Auth saves the user",
+   "text": "A row in auth.users, not confirmed yet.",
+   "api": "auth.users, auth.identities, auth.sessions, auth.refresh_tokens"
+  },
+  {
+   "from": "auth",
+   "to": "mail-server",
+   "title": "Auth sends a mail",
+   "text": "With a link to /auth/v1/verify. A fresh install has no mail server, so this step fails until you set one."
+  },
+  {
+   "from": "app",
+   "to": "api-gw",
+   "title": "The user opens the link",
+   "text": "It needs no API key: the token in the link is enough.",
+   "api": "POST /auth/v1/signup, POST /auth/v1/token, GET /auth/v1/verify, GET /auth/v1/user"
+  },
+  {
+   "from": "api-gw",
+   "to": "auth",
+   "title": "Auth confirms the address",
+   "text": "It sends the browser back to your app, with a session.",
+   "api": "POST /signup, POST /token, GET /verify, GET /user"
+  }
+ ]
+}

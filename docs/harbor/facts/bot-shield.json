@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "bot-shield",
+   "name": "bot-shield",
+   "role": "keeps bots out",
+   "icon": "rust",
+   "text": "Scores each session for automated traffic.",
+   "group": "edge",
+   "repo": "bot-shield",
+   "proof": [
+    "bot-shield/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "bot-shield",
+   "to": "model-registry",
+   "kind": "http",
+   "name": "GET /models/bots",
+   "carries": "bot model",
+   "status": "unknown",
+   "proof": [
+    "bot-shield/src/model-registry.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "bot-shield",
+   "to": "cart-cache",
+   "kind": "redis",
+   "name": "shield:{session}",
+   "carries": "scores",
+   "status": "live",
+   "proof": [
+    "bot-shield/src/cart-cache.txt:34@0123abc"
+   ]
+  }
+ ]
+}

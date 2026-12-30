@@ -1,0 +1,61 @@
+{
+ "services": [],
+ "apis": [
+  {
+   "from": "function-files",
+   "to": "functions",
+   "kind": "file",
+   "name": "/home/deno/functions/{function}",
+   "carries": "your code",
+   "text": "Read when a worker starts.",
+   "pulled": true,
+   "proof": [
+    "supabase/docker/docker-compose.yml:487@e62ad28740",
+    "supabase/docker/volumes/functions/main/index.ts:397@e62ad28740"
+   ]
+  },
+  {
+   "from": "functions",
+   "to": "package-registry",
+   "kind": "http",
+   "name": "GET jsr.io, GET registry.npmjs.org",
+   "carries": "package download",
+   "text": "Asked once. After that the packages are kept in a Docker volume.",
+   "proof": [
+    "supabase/docker/volumes/functions/main/index.ts:1@e62ad28740",
+    "supabase/docker/volumes/functions/deno.jsonc:4@e62ad28740",
+    "edge-runtime/crates/deno_facade/jsr.rs:27@d40020c6de",
+    "edge-runtime/deno/args/mod.rs:60@d40020c6de",
+    "supabase/docker/docker-compose.yml:488@e62ad28740"
+   ]
+  },
+  {
+   "from": "functions",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "SUPABASE_URL: /rest/v1, /auth/v1, /storage/v1",
+   "carries": "API calls",
+   "text": "Inside a function, supabase-js works as in the app: back in through the front door.",
+   "status": "partial",
+   "note": "Every function gets the address and the keys. Whether it uses them is up to your code.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:501@e62ad28740",
+    "supabase/docker/volumes/functions/main/index.ts:441@e62ad28740"
+   ]
+  },
+  {
+   "from": "functions",
+   "to": "db",
+   "kind": "postgres",
+   "name": "SUPABASE_DB_URL",
+   "carries": "SQL as postgres",
+   "text": "Skips the gateway and row level security.",
+   "status": "partial",
+   "note": "Every function gets the address. Whether it uses it is up to your code.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:509@e62ad28740",
+    "supabase/docker/volumes/functions/main/index.ts:441@e62ad28740"
+   ]
+  }
+ ]
+}

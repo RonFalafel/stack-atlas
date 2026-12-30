@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "file-service",
+   "name": "file-service",
+   "role": "files",
+   "icon": "files",
+   "text": "Short-lived links to files.",
+   "group": "shared",
+   "repo": "file-service",
+   "proof": [
+    "file-service/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "file-service",
+   "to": "media-bucket",
+   "kind": "s3",
+   "name": "signed links",
+   "carries": "files",
+   "status": "live",
+   "proof": [
+    "file-service/src/media-bucket.txt:17@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "seller-stats",
+   "name": "seller-stats",
+   "role": "sellers' numbers",
+   "icon": "go",
+   "text": "Sales and visits for the portal.",
+   "group": "sellers",
+   "repo": "seller-stats",
+   "proof": [
+    "seller-stats/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "seller-stats",
+   "to": "data-warehouse",
+   "kind": "sql",
+   "name": "view seller_daily",
+   "carries": "seller id",
+   "status": "live",
+   "proof": [
+    "seller-stats/src/data-warehouse.txt:17@0123abc"
+   ]
+  }
+ ]
+}

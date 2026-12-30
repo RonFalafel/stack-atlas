@@ -1,0 +1,87 @@
+{
+ "services": [
+  {
+   "id": "shipping",
+   "name": "shipping",
+   "group": "delivery",
+   "icon": "java",
+   "role": "takes in parcels",
+   "text": "Puts each parcel in the queue and says yes at once. It also says yes when the queue is down, and then the parcel is lost.",
+   "repo": "shipping",
+   "runs": "Kubernetes, 1 pod",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:707@9dff06fae4",
+    "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:42-48@9c0fbfa318"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "shipping",
+   "to": "rabbitmq",
+   "kind": "rabbitmq",
+   "name": "shipping-task",
+   "carries": "parcels to send",
+   "text": "One message per order.",
+   "proof": [
+    "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:43@9c0fbfa318",
+    "shipping/src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java:18@9c0fbfa318",
+    "shipping/src/main/resources/application.properties:2@9c0fbfa318"
+   ],
+   "note": "Sent with the queue's name as the key. The exchange shipping-task-exchange is made as well, but no message goes through it.",
+   "example": [
+    {
+     "title": "Message",
+     "line": "queue shipping-task",
+     "body": {
+      "id": "parcel-example-9",
+      "name": "customer-example-1"
+     }
+    }
+   ]
+  },
+  {
+   "from": "shipping",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "numbers",
+   "text": "Number and duration of requests, as request_duration_seconds.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:746@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/04-prometheus-configmap.yaml:61-67@9dff06fae4",
+    "shipping/src/main/java/works/weave/socks/shipping/configuration/PrometheusAutoConfiguration.java:30-33@9c0fbfa318"
+   ],
+   "status": "partial",
+   "pulled": true,
+   "note": "The only service that still uses the old name, which is the name that the alert rule watches."
+  },
+  {
+   "from": "shipping",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:61-63@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  },
+  {
+   "from": "shipping",
+   "to": "jaeger",
+   "kind": "http",
+   "name": "spring.zipkin",
+   "carries": "traces",
+   "text": "Built in, but turned off.",
+   "proof": [
+    "shipping/src/main/resources/application.properties:5@9c0fbfa318",
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:712@9dff06fae4"
+   ],
+   "status": "off",
+   "note": "The start options turn it off. The Helm chart can set ZIPKIN, but the code reads zipkin_enabled. So a checkout can't be followed from end to end."
+  }
+ ]
+}

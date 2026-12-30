@@ -1,0 +1,108 @@
+{
+ "services": [
+  {
+   "id": "payment-gateway",
+   "name": "payment-gateway",
+   "role": "takes payments",
+   "icon": "java",
+   "text": "The only service that talks about cards.",
+   "group": "payments",
+   "repo": "payments",
+   "proof": [
+    "payments/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "payment-router",
+   "name": "payment-router",
+   "role": "picks a provider",
+   "icon": "java",
+   "text": "Sends a payment to the best provider.",
+   "group": "payments",
+   "repo": "payments",
+   "proof": [
+    "payments/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "payment-gateway",
+   "to": "fraud-scorer",
+   "kind": "grpc",
+   "name": "Fraud.Score",
+   "carries": "payment details",
+   "status": "live",
+   "proof": [
+    "payments/src/fraud-scorer.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "payment-gateway",
+   "to": "payment-router",
+   "kind": "grpc",
+   "name": "Router.Charge",
+   "carries": "payment",
+   "status": "live",
+   "proof": [
+    "payments/src/payment-router.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "payment-gateway",
+   "to": "ledger",
+   "kind": "kafka",
+   "name": "payments.taken.v1",
+   "carries": "payments taken",
+   "status": "live",
+   "proof": [
+    "payments/src/ledger.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "payment-router",
+   "to": "stripe",
+   "kind": "http",
+   "name": "POST /v1/payment_intents",
+   "carries": "card payments",
+   "status": "live",
+   "proof": [
+    "payments/src/stripe.txt:68@0123abc"
+   ]
+  },
+  {
+   "from": "payment-router",
+   "to": "paypal",
+   "kind": "http",
+   "name": "POST /v2/checkout/orders",
+   "carries": "wallet payments",
+   "status": "live",
+   "proof": [
+    "payments/src/paypal.txt:85@0123abc"
+   ]
+  },
+  {
+   "from": "stripe",
+   "to": "payment-gateway",
+   "kind": "webhook",
+   "name": "payment_intent.*",
+   "carries": "payment results",
+   "status": "live",
+   "proof": [
+    "payments/src/payment-gateway.txt:102@0123abc"
+   ]
+  },
+  {
+   "from": "payment-gateway",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "metrics",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "payments/src/prometheus.txt:119@0123abc"
+   ]
+  }
+ ]
+}

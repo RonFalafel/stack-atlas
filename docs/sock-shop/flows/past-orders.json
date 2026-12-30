@@ -1,0 +1,39 @@
+{
+ "title": "A shopper looks at past orders",
+ "question": "Is a parcel really shipped when the page says so?",
+ "steps": [
+  {
+   "from": "browser",
+   "to": "front-end",
+   "api": "GET /orders, GET /orders/:id",
+   "title": "The page says Shipped",
+   "text": "Next to every order, always. The word is part of the page, no service sends it."
+  },
+  {
+   "from": "front-end",
+   "to": "orders",
+   "api": "GET /orders/search/customerId, GET /orders/:id",
+   "title": "The front-end asks for the orders"
+  },
+  {
+   "from": "orders",
+   "to": "orders-db",
+   "api": "findByCustomerId",
+   "title": "All orders of this customer"
+  },
+  {
+   "from": "browser",
+   "to": "front-end",
+   "api": "GET /catalogue, GET /catalogue/:id, GET /catalogue/size, GET /tags",
+   "title": "One order is opened",
+   "text": "The page looks up every sock in it again, for its name and picture."
+  },
+  {
+   "from": "front-end",
+   "to": "catalogue",
+   "api": "GET /catalogue, GET /catalogue/{id}, GET /catalogue/size, GET /tags",
+   "title": "The price of today comes back",
+   "text": "And that is what the page shows, not the price that was paid."
+  }
+ ]
+}

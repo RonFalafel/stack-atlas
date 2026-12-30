@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "experiments",
+   "name": "experiments",
+   "role": "A/B tests",
+   "icon": "kotlin",
+   "text": "Who sees which version.",
+   "group": "data",
+   "repo": "experiments",
+   "proof": [
+    "experiments/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "experiments",
+   "to": "data-warehouse",
+   "kind": "sql",
+   "name": "table assignments",
+   "carries": "who saw what",
+   "status": "live",
+   "proof": [
+    "experiments/src/data-warehouse.txt:17@0123abc"
+   ]
+  }
+ ]
+}

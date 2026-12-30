@@ -1,0 +1,67 @@
+{
+ "id": "slots",
+ "title": "Delivery slots",
+ "question": "How could a shopper pick the hour of the delivery?",
+ "services": [
+  {
+   "id": "slot-service",
+   "name": "slot-service",
+   "group": "delivery",
+   "icon": "calendar",
+   "role": "delivery hours",
+   "text": "Knows which hours are still free in each area."
+  }
+ ],
+ "changes": [
+  {
+   "service": "route-planner",
+   "job": "Plans around the promised hours."
+  },
+  {
+   "service": "checkout-service",
+   "job": "Asks for a slot and holds it."
+  }
+ ],
+ "apis": [
+  {
+   "from": "checkout-service",
+   "to": "slot-service",
+   "kind": "http",
+   "name": "POST /slots/hold",
+   "carries": "hour to hold"
+  },
+  {
+   "from": "slot-service",
+   "to": "route-planner",
+   "kind": "kafka",
+   "name": "delivery.slots.v1",
+   "carries": "promised hours"
+  }
+ ],
+ "steps": [
+  {
+   "from": "bff-shop",
+   "to": "checkout-service",
+   "title": "The shopper picks an hour",
+   "text": "The checkout shows only free hours."
+  },
+  {
+   "from": "checkout-service",
+   "to": "slot-service",
+   "title": "The hour is held",
+   "text": "For 15 minutes, until the payment is done."
+  },
+  {
+   "from": "slot-service",
+   "to": "route-planner",
+   "title": "The route respects it",
+   "text": "The planner gets every promised hour."
+  },
+  {
+   "from": "courier-dispatch",
+   "to": "route-planner",
+   "title": "The courier's day",
+   "text": "As today, with fixed hours in it."
+  }
+ ]
+}

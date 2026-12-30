@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "fraud-scorer",
+   "name": "fraud-scorer",
+   "role": "fraud score",
+   "icon": "python",
+   "text": "Scores each payment before it is taken.",
+   "group": "payments",
+   "repo": "fraud-scorer",
+   "proof": [
+    "fraud-scorer/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "fraud-scorer",
+   "to": "feature-store",
+   "kind": "grpc",
+   "name": "Features.Get",
+   "carries": "shopper id",
+   "status": "live",
+   "proof": [
+    "fraud-scorer/src/feature-store.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "fraud-scorer",
+   "to": "model-registry",
+   "kind": "http",
+   "name": "GET /models/fraud",
+   "carries": "fraud model",
+   "status": "live",
+   "proof": [
+    "fraud-scorer/src/model-registry.txt:34@0123abc"
+   ]
+  }
+ ]
+}

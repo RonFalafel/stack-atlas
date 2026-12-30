@@ -1,0 +1,70 @@
+{
+ "title": "Usage limits per API key",
+ "question": "What if one app sends so many requests that the others get slow?",
+ "services": [
+  {
+   "id": "rate-limiter",
+   "name": "Rate limiter",
+   "group": "entry",
+   "icon": "gauge",
+   "role": "counts requests per key",
+   "text": "Answers one question for the gateway: may this key send one more request now? Envoy has a ready filter for this question, so the gateway needs settings, not code."
+  },
+  {
+   "id": "rate-counters",
+   "name": "Request counters",
+   "area": "data",
+   "icon": "redis",
+   "role": "one number per key and minute",
+   "text": "Holds the counters. If it is down, requests pass, so that a counter never stops the product."
+  }
+ ],
+ "changes": [
+  {
+   "service": "api-gw",
+   "job": "Asks the rate limiter after the key check, and answers 429 when the limit is reached."
+  }
+ ],
+ "apis": [
+  {
+   "from": "api-gw",
+   "to": "rate-limiter",
+   "kind": "grpc",
+   "name": "ShouldRateLimit",
+   "carries": "key and path"
+  },
+  {
+   "from": "rate-limiter",
+   "to": "rate-counters",
+   "kind": "redis",
+   "name": "INCR {key}:{minute}",
+   "carries": "one more"
+  }
+ ],
+ "steps": [
+  {
+   "from": "app",
+   "to": "api-gw",
+   "title": "The app sends a query",
+   "text": "As today.",
+   "api": "GET /rest/v1/{table}, POST /rest/v1/{table}, POST /rest/v1/rpc/{function}"
+  },
+  {
+   "from": "api-gw",
+   "to": "rate-limiter",
+   "title": "The gateway asks if there is room"
+  },
+  {
+   "from": "rate-limiter",
+   "to": "rate-counters",
+   "title": "The counter goes up by one",
+   "text": "Under the limit: go on. Over it: the gateway answers 429, and nothing behind it notices."
+  },
+  {
+   "from": "api-gw",
+   "to": "rest",
+   "title": "The query goes on as today",
+   "api": "GET /{table}, POST /{table}, POST /rpc/{function}"
+  }
+ ]
+}

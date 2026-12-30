@@ -1,0 +1,30 @@
+{
+ "services": [
+  {
+   "id": "store-kiosk",
+   "name": "store-kiosk",
+   "role": "kiosk in a store",
+   "icon": "monitor",
+   "text": "Orders at a pick-up point.",
+   "group": "shoppers",
+   "repo": "kiosk",
+   "proof": [
+    "kiosk/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "store-kiosk",
+   "to": "edge-gateway",
+   "kind": "http",
+   "name": "POST /kiosk/orders",
+   "carries": "kiosk orders",
+   "status": "partial",
+   "text": "Only in the pick-up points of two cities.",
+   "proof": [
+    "kiosk/src/edge-gateway.txt:17@0123abc"
+   ]
+  }
+ ]
+}

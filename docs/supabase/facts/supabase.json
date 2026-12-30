@@ -1,0 +1,916 @@
+{
+ "services": [
+  {
+   "id": "dashboard-user",
+   "name": "Dashboard user",
+   "area": "clients",
+   "role": "person in the browser",
+   "icon": "user",
+   "aliases": [
+    "admin",
+    "developer"
+   ],
+   "text": "Someone who opens the dashboard. The gateway asks for one shared user name and password; there are no personal accounts.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:826@e62ad28740"
+   ]
+  },
+  {
+   "id": "sql-client",
+   "name": "SQL client",
+   "area": "clients",
+   "role": "psql, an ORM, a backend",
+   "icon": "terminal",
+   "aliases": [
+    "psql",
+    "Prisma",
+    "backend"
+   ],
+   "text": "Anything that speaks the Postgres protocol instead of HTTP. It skips the gateway and enters through the connection pooler.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:586-587@e62ad28740"
+   ]
+  },
+  {
+   "id": "s3-client",
+   "name": "S3 client",
+   "area": "clients",
+   "role": "aws cli, rclone",
+   "icon": "hard-drive",
+   "text": "A tool that speaks the S3 protocol. It has its own pair of S3 keys instead of an API key.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:418-419@e62ad28740"
+   ]
+  },
+  {
+   "id": "mcp-client",
+   "name": "AI assistant",
+   "area": "clients",
+   "role": "MCP client",
+   "icon": "bot",
+   "aliases": [
+    "MCP client",
+    "Cursor",
+    "Claude"
+   ],
+   "text": "A coding assistant that could run SQL through the dashboard's MCP server. The gateway refuses it until someone allows their own address.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:753@e62ad28740"
+   ]
+  },
+  {
+   "id": "api-gw",
+   "name": "API gateway",
+   "group": "entry",
+   "role": "Envoy, the only front door",
+   "icon": "cncf/envoy",
+   "repo": "supabase",
+   "runs": "envoyproxy/envoy:v1.39.6, port 8000",
+   "aliases": [
+    "envoy",
+    "kong",
+    "supabase-envoy"
+   ],
+   "text": "The one address of the whole stack. It checks the API key, turns a new sb_ key into the token that the services understand, cuts the prefix (/rest/v1) and passes the request on. Kong can take its place with docker-compose.kong.yml.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:73@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:907@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:975@e62ad28740"
+   ]
+  },
+  {
+   "id": "tls-proxy",
+   "name": "TLS proxy",
+   "group": "entry",
+   "role": "Caddy or nginx, optional",
+   "icon": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/caddy.svg",
+   "repo": "supabase",
+   "runs": "only with docker-compose.caddy.yml or docker-compose.nginx.yml",
+   "aliases": [
+    "caddy",
+    "nginx"
+   ],
+   "text": "Adds HTTPS with a certificate in front of the gateway. API paths go to the gateway, everything else goes straight to the dashboard.",
+   "proof": [
+    "supabase/docker/docker-compose.caddy.yml:12@e62ad28740",
+    "supabase/docker/docker-compose.nginx.yml:12@e62ad28740"
+   ]
+  },
+  {
+   "id": "functions",
+   "name": "Edge Functions",
+   "group": "apis",
+   "role": "runs your TypeScript",
+   "icon": "deno",
+   "repo": "edge-runtime",
+   "runs": "supabase/edge-runtime:v1.82.0, port 9000",
+   "aliases": [
+    "edge-runtime",
+    "supabase-edge-functions",
+    "deno"
+   ],
+   "text": "Runs your own functions in Deno. A main function gets every request, checks the token when FUNCTIONS_VERIFY_JWT is on, and starts a separate worker with 256 MB for the function in the path.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:481@e62ad28740",
+    "supabase/docker/volumes/functions/main/index.ts:455@e62ad28740",
+    "edge-runtime/cli/src/flags.rs:127@d40020c6de"
+   ]
+  },
+  {
+   "id": "imgproxy",
+   "name": "imgproxy",
+   "group": "apis",
+   "role": "resizes images",
+   "icon": "image",
+   "runs": "ghcr.io/imgproxy/imgproxy:v4.0.25, port 5001",
+   "aliases": [
+    "supabase-imgproxy"
+   ],
+   "text": "Makes a smaller or converted copy of an image each time one is asked for. Only Storage talks to it.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:423@e62ad28740"
+   ]
+  },
+  {
+   "id": "studio",
+   "name": "Studio",
+   "group": "dashboard",
+   "role": "the dashboard",
+   "icon": "supabase",
+   "repo": "supabase",
+   "runs": "supabase/studio:2026.12.21, port 3000",
+   "aliases": [
+    "supabase-studio",
+    "dashboard"
+   ],
+   "text": "The web dashboard: table editor, SQL editor, users, buckets, logs. Its server side does the work: SQL goes through postgres-meta, everything else through the gateway with the service role key. Saved SQL snippets are files in volumes/snippets.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:15@e62ad28740",
+    "supabase/docker/docker-compose.yml:68@e62ad28740",
+    "supabase/apps/studio/lib/api/snippets.utils.ts:378@e62ad28740"
+   ]
+  },
+  {
+   "id": "pgbouncer",
+   "name": "PgBouncer",
+   "group": "pooling",
+   "role": "replaces Supavisor, optional",
+   "icon": "merge",
+   "runs": "only with docker-compose.pgbouncer.yml",
+   "aliases": [
+    "supabase-pgbouncer"
+   ],
+   "text": "A smaller pooler. Its compose file removes Supavisor and takes over port 6543, in transaction mode only.",
+   "proof": [
+    "supabase/docker/docker-compose.pgbouncer.yml:14@e62ad28740",
+    "supabase/docker/docker-compose.pgbouncer.yml:24@e62ad28740"
+   ]
+  },
+  {
+   "id": "vector",
+   "name": "Vector",
+   "group": "logs",
+   "role": "collects container logs, optional",
+   "icon": "filter",
+   "runs": "timberio/vector:0.62.0, only with docker-compose.logs.yml",
+   "aliases": [
+    "supabase-vector"
+   ],
+   "text": "Reads what the containers print, through the Docker socket, and sends it to Logflare. Seven containers have a route. What Studio, postgres-meta, Supavisor and imgproxy print is read and then dropped.",
+   "proof": [
+    "supabase/docker/docker-compose.logs.yml:75@e62ad28740",
+    "supabase/docker/volumes/logs/vector.yml:33-39@e62ad28740"
+   ]
+  },
+  {
+   "id": "db",
+   "name": "Postgres",
+   "area": "data",
+   "role": "everything ends here",
+   "icon": "postgresql",
+   "runs": "supabase/postgres:17.6.1.136, port 5432 inside only",
+   "aliases": [
+    "supabase-db",
+    "database",
+    "postgres"
+   ],
+   "text": "Your tables, and a schema for each service: auth, storage, realtime. Each service logs in with its own database user. Row level security here is what protects the data, whichever way a request comes in.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:524@e62ad28740",
+    "supabase/docker/volumes/db/roles.sql:4-8@e62ad28740"
+   ]
+  },
+  {
+   "id": "internal-db",
+   "name": "_supabase database",
+   "area": "data",
+   "role": "second database, same container",
+   "icon": "database",
+   "aliases": [
+    "_supabase",
+    "_analytics",
+    "_supavisor"
+   ],
+   "text": "A second database in the db container, for what users should not see: the pooler's settings (_supavisor) and the logs (_analytics).",
+   "proof": [
+    "supabase/docker/volumes/db/_supabase.sql:3@e62ad28740",
+    "supabase/docker/volumes/db/logs.sql:4@e62ad28740",
+    "supabase/docker/volumes/db/pooler.sql:4@e62ad28740"
+   ]
+  },
+  {
+   "id": "file-volume",
+   "name": "File folder",
+   "area": "data",
+   "role": "volumes/storage",
+   "icon": "folder",
+   "aliases": [
+    "/var/lib/storage"
+   ],
+   "text": "The folder on the host with the uploaded files. Storage and imgproxy both mount it.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:421@e62ad28740",
+    "supabase/docker/docker-compose.yml:428@e62ad28740"
+   ]
+  },
+  {
+   "id": "object-store",
+   "name": "S3 bucket",
+   "area": "data",
+   "role": "MinIO or RustFS, optional",
+   "icon": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/svg/minio.svg",
+   "runs": "only with docker-compose.s3.yml or docker-compose.rustfs.yml",
+   "aliases": [
+    "minio",
+    "rustfs",
+    "s3"
+   ],
+   "text": "Holds the files instead of the folder when STORAGE_BACKEND is s3. A helper container makes the bucket at the start and then stops.",
+   "proof": [
+    "supabase/docker/docker-compose.s3.yml:3@e62ad28740",
+    "supabase/docker/docker-compose.rustfs.yml:3@e62ad28740",
+    "supabase/docker/docker-compose.s3.yml:21@e62ad28740"
+   ]
+  },
+  {
+   "id": "function-files",
+   "name": "Function code",
+   "area": "data",
+   "role": "volumes/functions",
+   "icon": "file-text",
+   "aliases": [
+    "/home/deno/functions"
+   ],
+   "text": "The folder on the host with your functions, one folder each. To deploy one, put it here. The dashboard can read it but not write to it.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:487@e62ad28740",
+    "supabase/docker/docker-compose.yml:69@e62ad28740"
+   ]
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "area": "outside",
+   "role": "helps to write SQL",
+   "icon": "openai",
+   "text": "The assistant in the dashboard. Works only when you set OPENAI_API_KEY.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:52@e62ad28740"
+   ]
+  },
+  {
+   "id": "package-registry",
+   "name": "JSR and npm",
+   "area": "outside",
+   "role": "packages for functions",
+   "icon": "package",
+   "aliases": [
+    "jsr",
+    "npm"
+   ],
+   "text": "Where Deno gets the packages that a function imports. Even the main function needs one (jose), so the container needs the internet the first time it starts.",
+   "proof": [
+    "supabase/docker/volumes/functions/main/index.ts:1@e62ad28740"
+   ]
+  },
+  {
+   "id": "webhook-receiver",
+   "name": "Your webhook URL",
+   "area": "outside",
+   "role": "any HTTP address",
+   "icon": "webhook",
+   "text": "The address that a database webhook or an Auth hook calls. It can also be one of your own edge functions.",
+   "proof": [
+    "supabase/docker/volumes/db/webhooks.sql:28@e62ad28740"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "app",
+   "to": "tls-proxy",
+   "kind": "https",
+   "name": "https://{your domain}/*",
+   "carries": "all requests",
+   "text": "With a proxy the app uses your domain, and the gateway opens no port of its own.",
+   "status": "partial",
+   "note": "Only with docker-compose.caddy.yml or docker-compose.nginx.yml.",
+   "proof": [
+    "supabase/docker/docker-compose.caddy.yml:18@e62ad28740",
+    "supabase/docker/docker-compose.caddy.yml:7@e62ad28740"
+   ]
+  },
+  {
+   "from": "tls-proxy",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "/auth/v1, /rest/v1, /graphql/v1, /realtime/v1, /storage/v1, /functions/v1, /mcp, /sso",
+   "carries": "API paths",
+   "status": "partial",
+   "note": "Only with the Caddy or nginx compose file.",
+   "proof": [
+    "supabase/docker/volumes/proxy/caddy/Caddyfile:5@e62ad28740",
+    "supabase/docker/volumes/proxy/nginx/supabase-nginx.conf.tpl:48@e62ad28740"
+   ]
+  },
+  {
+   "from": "tls-proxy",
+   "to": "studio",
+   "kind": "http",
+   "name": "/* (all other paths)",
+   "carries": "dashboard pages",
+   "text": "The dashboard is reached directly here, not through the gateway. The proxy asks for the password instead.",
+   "status": "partial",
+   "note": "Only with the Caddy or nginx compose file.",
+   "proof": [
+    "supabase/docker/volumes/proxy/caddy/Caddyfile:14@e62ad28740",
+    "supabase/docker/volumes/proxy/caddy/Caddyfile:9@e62ad28740"
+   ]
+  },
+  {
+   "from": "dashboard-user",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "GET / (basic auth)",
+   "carries": "dashboard visit",
+   "text": "Every path that is not an API path is the dashboard.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:783-786@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:826@e62ad28740"
+   ]
+  },
+  {
+   "from": "dashboard-user",
+   "to": "tls-proxy",
+   "kind": "https",
+   "name": "https://{your domain}/ (basic auth)",
+   "carries": "dashboard visit",
+   "text": "With a proxy, the dashboard has your domain too.",
+   "status": "partial",
+   "note": "Only with the Caddy or nginx compose file.",
+   "proof": [
+    "supabase/docker/docker-compose.caddy.yml:18@e62ad28740",
+    "supabase/docker/volumes/proxy/caddy/Caddyfile:9-15@e62ad28740"
+   ]
+  },
+  {
+   "from": "s3-client",
+   "to": "api-gw",
+   "kind": "s3",
+   "name": "/storage/v1/s3",
+   "carries": "files, S3 protocol",
+   "text": "Lists, uploads and downloads with S3 signatures.",
+   "proof": [
+    "supabase/docker/tests/test-s3.sh:27@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:452-455@e62ad28740"
+   ]
+  },
+  {
+   "from": "mcp-client",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "POST /mcp",
+   "carries": "SQL, schema questions",
+   "status": "off",
+   "note": "The gateway refuses everybody until you allow an address in lds.template.yaml.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:731-734@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:753-762@e62ad28740"
+   ]
+  },
+  {
+   "from": "sql-client",
+   "to": "supavisor",
+   "kind": "postgres",
+   "name": "ports 5432 and 6543",
+   "carries": "SQL",
+   "text": "The user name carries the tenant: postgres.your-tenant-id.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:586-587@e62ad28740",
+    "supavisor/lib/supavisor/application.ex:67-70@a51e2e3549",
+    "supavisor/lib/supavisor/handler_helpers.ex:67-79@a51e2e3549"
+   ]
+  },
+  {
+   "from": "sql-client",
+   "to": "pgbouncer",
+   "kind": "postgres",
+   "name": "port 6543",
+   "carries": "SQL",
+   "status": "partial",
+   "note": "Only with docker-compose.pgbouncer.yml.",
+   "proof": [
+    "supabase/docker/docker-compose.pgbouncer.yml:29@e62ad28740"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "auth",
+   "kind": "http",
+   "name": "POST /signup, POST /token, GET /verify, GET /user",
+   "carries": "sign-ups, sign-ins",
+   "text": "/auth/v1/ becomes /. The links that come from a mail or from a sign-in provider pass without a key, all else needs one.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/cds.yaml:18-19@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:480-485@e62ad28740",
+    "auth/internal/api/api.go:232@7912aac23d",
+    "auth/internal/api/api.go:271@7912aac23d",
+    "auth/internal/api/api.go:273@7912aac23d"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "auth",
+   "kind": "http",
+   "name": "GET /authorize, GET /callback",
+   "carries": "login with a provider",
+   "status": "partial",
+   "note": "Off until you set up a provider.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/cds.yaml:18-19@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:93-96@e62ad28740",
+    "auth/internal/api/api.go:229@7912aac23d",
+    "auth/internal/api/api.go:213@7912aac23d"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "auth",
+   "kind": "http",
+   "name": "GET /.well-known/jwks.json",
+   "carries": "signing key request",
+   "status": "partial",
+   "note": "Without GOTRUE_JWT_KEYS there is no public key to give.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/cds.yaml:18-19@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:151-154@e62ad28740",
+    "auth/internal/api/api.go:206@7912aac23d",
+    "supabase/docker/docker-compose.yml:164@e62ad28740"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "rest",
+   "kind": "http",
+   "name": "GET /{table}, POST /{table}, POST /rpc/{function}",
+   "carries": "table queries",
+   "text": "/rest/v1/ becomes /. The list of all tables, at exactly /rest/v1/, is open only to the service role key.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/cds.yaml:51-52@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:533-538@e62ad28740",
+    "postgrest/src/library/PostgREST/App.hs:163@833d873959",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:498-503@e62ad28740"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "rest",
+   "kind": "http",
+   "name": "POST /rpc/graphql",
+   "carries": "GraphQL",
+   "text": "/graphql/v1 is not a service of its own. It becomes a call of the function graphql in the schema graphql_public.",
+   "note": "The function comes from the pg_graphql extension in the Postgres image, whose code is not in these repos.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:551-556@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:565@e62ad28740"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "realtime",
+   "kind": "websocket",
+   "name": "GET /socket/websocket (phx_join)",
+   "carries": "channel subscription",
+   "text": "The gateway sets the host to realtime-dev.supabase-realtime, because Realtime finds its tenant in the host name.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:650-657@e62ad28740",
+    "supabase/docker/volumes/api/envoy/cds.yaml:88-89@e62ad28740",
+    "realtime/lib/realtime_web/endpoint.ex:14@03579cd5d2",
+    "realtime/lib/realtime_web/channels/user_socket.ex:204@03579cd5d2"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "realtime",
+   "kind": "http",
+   "name": "POST /api/broadcast/{topic}/events/{event}",
+   "carries": "broadcast message",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:631-636@e62ad28740",
+    "realtime/lib/realtime_web/router.ex:131@03579cd5d2"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "storage",
+   "kind": "http",
+   "name": "POST /object/{bucket}/{path}, GET /render/image/{bucket}/{path}",
+   "carries": "files and images",
+   "text": "/storage/v1/ becomes /. The original prefix goes along in X-Forwarded-Prefix, so that Storage can build correct links.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:452-461@e62ad28740",
+    "supabase/docker/volumes/api/envoy/cds.yaml:121-122@e62ad28740",
+    "storage/src/http/routes/object/createObject.ts:67@4b969ca624",
+    "storage/src/app.ts:103@4b969ca624"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "storage",
+   "kind": "s3",
+   "name": "/s3",
+   "carries": "files, S3 protocol",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:452-461@e62ad28740",
+    "storage/src/app.ts:104@4b969ca624"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "functions",
+   "kind": "http",
+   "name": "POST /{function}",
+   "carries": "function call",
+   "text": "The gateway waits up to 410 seconds. A new sb_ key arrives as the header sb-api-key, which the main function removes before your code runs.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:412-419@e62ad28740",
+    "supabase/docker/volumes/api/envoy/cds.yaml:154-155@e62ad28740",
+    "supabase/docker/volumes/functions/main/index.ts:340@e62ad28740",
+    "supabase/docker/volumes/functions/main/index.ts:467@e62ad28740"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "studio",
+   "kind": "http",
+   "name": "/* (all other paths)",
+   "carries": "dashboard pages",
+   "text": "Whatever no other rule wants.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:783-786@e62ad28740",
+    "supabase/docker/volumes/api/envoy/cds.yaml:219-220@e62ad28740"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "studio",
+   "kind": "http",
+   "name": "POST /api/mcp",
+   "carries": "SQL, schema questions",
+   "status": "off",
+   "note": "Refused at the gateway until you allow an address.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:734@e62ad28740",
+    "supabase/apps/studio/routes/api/mcp/index.ts:39@e62ad28740"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "meta",
+   "kind": "http",
+   "name": "/pg/*",
+   "carries": "schema over HTTP",
+   "text": "Open only to the service role key.",
+   "status": "off",
+   "note": "The route is open, but nothing in these repos calls it. Studio goes to postgres-meta directly.",
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:669-674@e62ad28740",
+    "supabase/docker/volumes/api/envoy/cds.yaml:186-187@e62ad28740",
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:1373@e62ad28740"
+   ]
+  },
+  {
+   "from": "studio",
+   "to": "meta",
+   "kind": "http",
+   "name": "POST /query, GET /generators/typescript",
+   "carries": "dashboard SQL",
+   "text": "The table editor, the SQL editor and the policy pages all become SQL here. The connection string travels encrypted in a header, with a key that both containers know.",
+   "example": [
+    {
+     "title": "Request",
+     "line": "POST http://meta:8080/query",
+     "body": {
+      "query": "select count(*) from public.todos"
+     }
+    },
+    {
+     "title": "Answer",
+     "line": "200 OK",
+     "body": [
+      {
+       "count": 42
+      }
+     ]
+    }
+   ],
+   "proof": [
+    "supabase/apps/studio/lib/api/self-hosted/query.ts:37@e62ad28740",
+    "supabase/apps/studio/lib/api/self-hosted/generate-types.ts:40@e62ad28740",
+    "supabase/docker/docker-compose.yml:36@e62ad28740",
+    "postgres-meta/src/server/routes/index.ts:30@125e267b69",
+    "postgres-meta/src/server/routes/query.ts:27@125e267b69"
+   ]
+  },
+  {
+   "from": "studio",
+   "to": "api-gw",
+   "kind": "http",
+   "name": "/auth/v1/admin/users, /storage/v1/bucket, /rest/v1/, /graphql/v1, /functions/v1/{function}",
+   "carries": "users, buckets, tests",
+   "text": "Studio is a client like your app, only with the service role key, which passes every rule.",
+   "proof": [
+    "supabase/apps/studio/lib/api/self-hosted-admin.ts:19@e62ad28740",
+    "supabase/apps/studio/routes/api/platform/auth/$ref/users/index.ts:13@e62ad28740",
+    "supabase/apps/studio/routes/api/platform/storage/$ref/buckets/index.ts:53@e62ad28740",
+    "supabase/apps/studio/routes/api/platform/projects/$ref/api/rest.ts:9@e62ad28740",
+    "supabase/apps/studio/routes/api/platform/projects/$ref/api/graphql.ts:13@e62ad28740",
+    "supabase/apps/studio/routes/api/edge-functions/test.ts:65@e62ad28740",
+    "supabase/docker/docker-compose.yml:54@e62ad28740"
+   ]
+  },
+  {
+   "from": "studio",
+   "to": "analytics",
+   "kind": "http",
+   "name": "GET /api/endpoints/query/logs.all",
+   "carries": "log search",
+   "text": "The log pages of the dashboard ask with SQL in the BigQuery dialect, and get log lines back.",
+   "status": "partial",
+   "note": "Only with docker-compose.logs.yml.",
+   "proof": [
+    "supabase/apps/studio/lib/api/self-hosted/logs.ts:35@e62ad28740",
+    "logflare/lib/logflare_web/router.ex:560@c2868618d8",
+    "supabase/docker/docker-compose.logs.yml:16@e62ad28740"
+   ]
+  },
+  {
+   "from": "studio",
+   "to": "analytics",
+   "kind": "http",
+   "name": "POST /api/backends, POST /api/rules",
+   "carries": "log drains",
+   "text": "Sends a copy of the logs to a place of your choice.",
+   "status": "partial",
+   "note": "Only with docker-compose.logs.yml.",
+   "proof": [
+    "supabase/apps/studio/routes/api/platform/projects/$ref/analytics/log-drains.ts:56@e62ad28740",
+    "supabase/apps/studio/routes/api/platform/projects/$ref/analytics/log-drains.ts:67@e62ad28740",
+    "logflare/lib/logflare_web/router.ex:513@c2868618d8"
+   ]
+  },
+  {
+   "from": "studio",
+   "to": "openai",
+   "kind": "http",
+   "name": "language model call (Vercel AI SDK)",
+   "carries": "question and schema",
+   "status": "partial",
+   "note": "Only when OPENAI_API_KEY is set.",
+   "proof": [
+    "supabase/apps/studio/lib/ai/model.ts:66@e62ad28740",
+    "supabase/apps/studio/routes/api/ai/sql/generate-v4.ts:135@e62ad28740"
+   ]
+  },
+  {
+   "from": "function-files",
+   "to": "studio",
+   "kind": "file",
+   "name": "/app/edge-functions",
+   "carries": "list of functions",
+   "pulled": true,
+   "proof": [
+    "supabase/docker/docker-compose.yml:69@e62ad28740",
+    "supabase/apps/studio/lib/api/self-hosted/functions/fileSystemStore.ts:40@e62ad28740"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "app",
+   "kind": "websocket",
+   "name": "postgres_changes, broadcast, presence_diff",
+   "carries": "live changes",
+   "example": [
+    {
+     "title": "Message on the socket",
+     "line": "postgres_changes realtime:todos",
+     "body": {
+      "ids": [
+       4711
+      ],
+      "data": {
+       "type": "INSERT",
+       "schema": "public",
+       "table": "todos",
+       "record": {
+        "id": 8,
+        "title": "Call the bank",
+        "done": false
+       },
+       "commit_timestamp": "2026-01-05T09:12:44Z"
+      }
+     }
+    }
+   ],
+   "proof": [
+    "supabase/docker/volumes/api/envoy/lds.template.yaml:650-656@e62ad28740",
+    "supabase-js/packages/core/realtime-js/src/RealtimeChannel.ts:262@1da566e46d"
+   ]
+  },
+  {
+   "from": "imgproxy",
+   "to": "object-store",
+   "kind": "s3",
+   "name": "GetObject (signed URL)",
+   "carries": "signed download",
+   "text": "Storage signs the address and gives it to imgproxy, which downloads the picture.",
+   "status": "partial",
+   "note": "Only with docker-compose.s3.yml or docker-compose.rustfs.yml. imgproxy's own code is not in these repos.",
+   "proof": [
+    "storage/src/storage/backend/s3/adapter.ts:761@4b969ca624",
+    "storage/src/storage/renderer/image.ts:578-582@4b969ca624"
+   ]
+  },
+  {
+   "from": "pgbouncer",
+   "to": "db",
+   "kind": "postgres",
+   "name": "db:5432",
+   "carries": "SQL, shared connections",
+   "status": "partial",
+   "note": "Only with docker-compose.pgbouncer.yml.",
+   "proof": [
+    "supabase/docker/docker-compose.pgbouncer.yml:44@e62ad28740"
+   ]
+  },
+  {
+   "from": "api-gw",
+   "to": "vector",
+   "kind": "docker logs",
+   "name": "stdout of the container",
+   "carries": "access log",
+   "pulled": true,
+   "status": "partial",
+   "note": "Only with docker-compose.logs.yml.",
+   "proof": [
+    "supabase/docker/volumes/logs/vector.yml:33@e62ad28740",
+    "supabase/docker/volumes/logs/vector.yml:7@e62ad28740",
+    "supabase/docker/docker-compose.logs.yml:81@e62ad28740"
+   ]
+  },
+  {
+   "from": "auth",
+   "to": "vector",
+   "kind": "docker logs",
+   "name": "stdout of the container",
+   "carries": "log",
+   "pulled": true,
+   "status": "partial",
+   "note": "Only with docker-compose.logs.yml.",
+   "proof": [
+    "supabase/docker/volumes/logs/vector.yml:34@e62ad28740",
+    "supabase/docker/volumes/logs/vector.yml:7@e62ad28740",
+    "supabase/docker/docker-compose.logs.yml:81@e62ad28740"
+   ]
+  },
+  {
+   "from": "rest",
+   "to": "vector",
+   "kind": "docker logs",
+   "name": "stdout of the container",
+   "carries": "log",
+   "pulled": true,
+   "status": "partial",
+   "note": "Only with docker-compose.logs.yml.",
+   "proof": [
+    "supabase/docker/volumes/logs/vector.yml:35@e62ad28740",
+    "supabase/docker/volumes/logs/vector.yml:7@e62ad28740",
+    "supabase/docker/docker-compose.logs.yml:81@e62ad28740"
+   ]
+  },
+  {
+   "from": "realtime",
+   "to": "vector",
+   "kind": "docker logs",
+   "name": "stdout of the container",
+   "carries": "log",
+   "pulled": true,
+   "status": "partial",
+   "note": "Only with docker-compose.logs.yml.",
+   "proof": [
+    "supabase/docker/volumes/logs/vector.yml:36@e62ad28740",
+    "supabase/docker/volumes/logs/vector.yml:7@e62ad28740",
+    "supabase/docker/docker-compose.logs.yml:81@e62ad28740"
+   ]
+  },
+  {
+   "from": "storage",
+   "to": "vector",
+   "kind": "docker logs",
+   "name": "stdout of the container",
+   "carries": "log",
+   "pulled": true,
+   "status": "partial",
+   "note": "Only with docker-compose.logs.yml.",
+   "proof": [
+    "supabase/docker/volumes/logs/vector.yml:37@e62ad28740",
+    "supabase/docker/volumes/logs/vector.yml:7@e62ad28740",
+    "supabase/docker/docker-compose.logs.yml:81@e62ad28740"
+   ]
+  },
+  {
+   "from": "functions",
+   "to": "vector",
+   "kind": "docker logs",
+   "name": "stdout of the container",
+   "carries": "requests and events",
+   "pulled": true,
+   "status": "partial",
+   "note": "Only with docker-compose.logs.yml.",
+   "proof": [
+    "supabase/docker/volumes/logs/vector.yml:38@e62ad28740",
+    "supabase/docker/volumes/logs/vector.yml:7@e62ad28740",
+    "supabase/docker/docker-compose.logs.yml:81@e62ad28740"
+   ]
+  },
+  {
+   "from": "db",
+   "to": "vector",
+   "kind": "docker logs",
+   "name": "stdout of the container",
+   "carries": "errors",
+   "pulled": true,
+   "status": "partial",
+   "note": "Only with docker-compose.logs.yml.",
+   "proof": [
+    "supabase/docker/volumes/logs/vector.yml:39@e62ad28740",
+    "supabase/docker/volumes/logs/vector.yml:7@e62ad28740",
+    "supabase/docker/docker-compose.logs.yml:81@e62ad28740"
+   ]
+  },
+  {
+   "from": "vector",
+   "to": "analytics",
+   "kind": "http",
+   "name": "POST /api/logs?source_name={source}",
+   "carries": "log events",
+   "text": "One source per service, such as gotrue.logs.prod for Auth. The gateway's log goes to cloudflare.logs.prod, a name from the hosted platform.",
+   "status": "partial",
+   "note": "Only with docker-compose.logs.yml.",
+   "example": [
+    {
+     "title": "Request",
+     "line": "POST /api/logs?source_name=gotrue.logs.prod",
+     "body": [
+      {
+       "project": "default",
+       "appname": "supabase-auth",
+       "event_message": "{\"level\":\"info\",\"msg\":\"request completed\",\"path\":\"/token\",\"status\":200}",
+       "timestamp": "2026-01-05T09:12:44Z"
+      }
+     ]
+    }
+   ],
+   "proof": [
+    "supabase/docker/volumes/logs/vector.yml:238@e62ad28740",
+    "logflare/lib/logflare_web/router.ex:598-603@c2868618d8",
+    "supabase/docker/volumes/logs/vector.yml:332@e62ad28740"
+   ]
+  },
+  {
+   "from": "db",
+   "to": "webhook-receiver",
+   "kind": "webhook",
+   "name": "supabase_functions.http_request()",
+   "carries": "old and new row",
+   "text": "A trigger on your table. The pg_net extension sends the request, and the trigger gets only a request id back, not the answer.",
+   "status": "partial",
+   "note": "Only for tables where you create a webhook.",
+   "proof": [
+    "supabase/docker/volumes/db/webhooks.sql:69@e62ad28740",
+    "supabase/docker/volumes/db/webhooks.sql:77-81@e62ad28740",
+    "supabase/docker/volumes/db/webhooks.sql:84@e62ad28740"
+   ]
+  }
+ ]
+}

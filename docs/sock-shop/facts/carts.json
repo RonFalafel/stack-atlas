@@ -1,0 +1,89 @@
+{
+ "services": [
+  {
+   "id": "carts",
+   "name": "carts",
+   "group": "shelves",
+   "icon": "java",
+   "role": "shopping carts",
+   "text": "One cart per customer, or per session before the login. It believes the price that the front-end sends.",
+   "repo": "carts",
+   "runs": "Kubernetes, 1 pod",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:26@9dff06fae4",
+    "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:21@f4e8005166"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "carts",
+   "to": "carts-db",
+   "kind": "mongodb",
+   "name": "save and delete Cart, Item",
+   "carries": "carts",
+   "text": "Saves a cart and its items, or deletes them.",
+   "proof": [
+    "carts/src/main/java/works/weave/socks/cart/configuration/BeanConfiguration.java:23@f4e8005166",
+    "carts/src/main/java/works/weave/socks/cart/configuration/BeanConfiguration.java:28@f4e8005166",
+    "carts/src/main/java/works/weave/socks/cart/configuration/BeanConfiguration.java:49@f4e8005166",
+    "carts/src/main/java/works/weave/socks/cart/configuration/BeanConfiguration.java:44@f4e8005166",
+    "carts/src/main/resources/application.properties:2@f4e8005166"
+   ]
+  },
+  {
+   "from": "carts",
+   "to": "carts-db",
+   "kind": "mongodb",
+   "name": "findByCustomerId",
+   "carries": "cart lookup",
+   "text": "Looks a cart up by customer or session.",
+   "proof": [
+    "carts/src/main/java/works/weave/socks/cart/cart/CartResource.java:30@f4e8005166",
+    "carts/src/main/java/works/weave/socks/cart/repositories/CartRepository.java:12@f4e8005166"
+   ]
+  },
+  {
+   "from": "carts",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "numbers",
+   "text": "Number and duration of requests, as http_request_duration_seconds.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:63@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/04-prometheus-configmap.yaml:61-67@9dff06fae4",
+    "carts/src/main/resources/application.properties:10@f4e8005166"
+   ],
+   "status": "partial",
+   "pulled": true
+  },
+  {
+   "from": "carts",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:41-43@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  },
+  {
+   "from": "carts",
+   "to": "jaeger",
+   "kind": "http",
+   "name": "spring.zipkin",
+   "carries": "traces",
+   "text": "Built in, but turned off.",
+   "proof": [
+    "carts/src/main/resources/application.properties:5@f4e8005166",
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:29@9dff06fae4"
+   ],
+   "status": "off",
+   "note": "The start options turn it off. The Helm chart can set ZIPKIN, but the code reads zipkin_enabled. So a checkout can't be followed from end to end."
+  }
+ ]
+}

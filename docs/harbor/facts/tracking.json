@@ -1,0 +1,51 @@
+{
+ "services": [
+  {
+   "id": "tracking-api",
+   "name": "tracking-api",
+   "role": "\"where is my parcel\"",
+   "icon": "go",
+   "text": "The position and state of a parcel.",
+   "group": "delivery",
+   "repo": "tracking",
+   "proof": [
+    "tracking/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "carriers",
+   "to": "tracking-api",
+   "kind": "webhook",
+   "name": "POST /carrier-updates",
+   "carries": "carrier updates",
+   "status": "live",
+   "proof": [
+    "tracking/src/tracking-api.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "tracking-api",
+   "to": "eta-predictor",
+   "kind": "grpc",
+   "name": "Eta.Predict",
+   "carries": "position",
+   "status": "live",
+   "proof": [
+    "tracking/src/eta-predictor.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "tracking-api",
+   "to": "notifier",
+   "kind": "kafka",
+   "name": "delivery.status.v1",
+   "carries": "\"out for delivery\"",
+   "status": "live",
+   "proof": [
+    "tracking/src/notifier.txt:51@0123abc"
+   ]
+  }
+ ]
+}

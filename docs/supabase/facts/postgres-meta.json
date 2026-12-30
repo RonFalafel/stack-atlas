@@ -1,0 +1,38 @@
+{
+ "services": [
+  {
+   "id": "meta",
+   "name": "postgres-meta",
+   "group": "dashboard",
+   "role": "SQL and schema over HTTP",
+   "icon": "cog",
+   "repo": "postgres-meta",
+   "runs": "supabase/postgres-meta:v1.1.1, port 8080",
+   "aliases": [
+    "pg-meta",
+    "supabase-meta"
+   ],
+   "text": "An HTTP API over the database for the dashboard: lists and changes tables, roles and policies, runs SQL, and generates TypeScript types.",
+   "proof": [
+    "supabase/docker/docker-compose.yml:451@e62ad28740",
+    "postgres-meta/src/server/routes/index.ts:73@125e267b69"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "meta",
+   "to": "db",
+   "kind": "sql",
+   "name": "pg_catalog, and any SQL from the dashboard",
+   "carries": "SQL as postgres",
+   "text": "A new connection for each request, as the user postgres.",
+   "proof": [
+    "postgres-meta/src/lib/db.ts:110@125e267b69",
+    "postgres-meta/src/lib/db.ts:51@125e267b69",
+    "supabase/docker/docker-compose.yml:474@e62ad28740",
+    "supabase/docker/docker-compose.yml:43@e62ad28740"
+   ]
+  }
+ ]
+}

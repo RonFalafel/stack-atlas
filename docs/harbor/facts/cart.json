@@ -1,0 +1,63 @@
+{
+ "services": [
+  {
+   "id": "cart-service",
+   "name": "cart-service",
+   "role": "carts",
+   "icon": "nodejs",
+   "text": "What a shopper is about to buy.",
+   "group": "checkout",
+   "repo": "cart",
+   "proof": [
+    "cart/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "cart-cache",
+   "name": "cart-cache",
+   "role": "carts and sessions",
+   "icon": "redis",
+   "text": "Carts and sessions.",
+   "area": "stores",
+   "repo": "cart",
+   "proof": [
+    "cart/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "cart-service",
+   "to": "cart-cache",
+   "kind": "redis",
+   "name": "cart:{id}",
+   "carries": "carts",
+   "status": "live",
+   "proof": [
+    "cart/src/cart-cache.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "cart-service",
+   "to": "price-engine",
+   "kind": "grpc",
+   "name": "Prices.Quote",
+   "carries": "cart items",
+   "status": "live",
+   "proof": [
+    "cart/src/price-engine.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "cart-service",
+   "to": "stock-service",
+   "kind": "grpc",
+   "name": "Stock.Look",
+   "carries": "product ids",
+   "status": "live",
+   "proof": [
+    "cart/src/stock-service.txt:51@0123abc"
+   ]
+  }
+ ]
+}

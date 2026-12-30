@@ -1,0 +1,49 @@
+{
+ "title": "The app calls an edge function",
+ "question": "Where does my own code run, and how does it get to the data?",
+ "steps": [
+  {
+   "from": "app",
+   "to": "api-gw",
+   "title": "The app calls the function hello",
+   "text": "supabase.functions.invoke('hello')",
+   "api": "POST /functions/v1/{function}"
+  },
+  {
+   "from": "api-gw",
+   "to": "functions",
+   "title": "The main function gets it",
+   "text": "It checks the JWT if FUNCTIONS_VERIFY_JWT is on."
+  },
+  {
+   "from": "function-files",
+   "to": "functions",
+   "title": "It loads the code",
+   "text": "From the folder with the same name, into a worker with 256 MB."
+  },
+  {
+   "from": "functions",
+   "to": "package-registry",
+   "title": "It downloads the packages",
+   "text": "Only the first time. After that they are in a Docker volume."
+  },
+  {
+   "from": "functions",
+   "to": "api-gw",
+   "title": "The function asks for data",
+   "text": "With supabase-js again, so it goes in through the front door like everybody else."
+  },
+  {
+   "from": "api-gw",
+   "to": "rest",
+   "title": "A normal table query",
+   "api": "GET /{table}, POST /{table}, POST /rpc/{function}"
+  },
+  {
+   "from": "rest",
+   "to": "db",
+   "title": "The rules hold here too",
+   "text": "With the user's JWT the function sees the user's rows. With the service role key it sees all."
+  }
+ ]
+}

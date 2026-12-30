@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0
+
+The first public version.
+
+- One page for a whole system: every service, what it sends and gets, and the lines of code that prove it.
+- Flows to play, proposals drawn on today's map, missions, search, and an address for everything.
+- Three styles of the same facts: main path, Board and Metro. Four levels of detail, with a table to change them.
+- The same facts as text files for agents.
+- `scan`, `proof` and `stale` to find facts in code, check them, and keep them true.

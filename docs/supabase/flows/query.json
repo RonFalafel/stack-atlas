@@ -1,0 +1,47 @@
+{
+ "title": "The app reads a table",
+ "question": "How does supabase.from('todos').select() reach the database?",
+ "steps": [
+  {
+   "from": "app",
+   "to": "api-gw",
+   "title": "The app signs in",
+   "text": "supabase-js sends the password once and keeps the JWT that comes back.",
+   "api": "POST /auth/v1/signup, POST /auth/v1/token, GET /auth/v1/verify, GET /auth/v1/user"
+  },
+  {
+   "from": "api-gw",
+   "to": "auth",
+   "title": "The gateway lets it through",
+   "text": "The API key is right, so /auth/v1/token becomes /token.",
+   "api": "POST /signup, POST /token, GET /verify, GET /user"
+  },
+  {
+   "from": "auth",
+   "to": "db",
+   "title": "Auth checks the password",
+   "text": "It reads auth.users and writes a new session. The answer is a JWT, signed with the secret that all services share.",
+   "api": "auth.users, auth.identities, auth.sessions, auth.refresh_tokens"
+  },
+  {
+   "from": "app",
+   "to": "api-gw",
+   "title": "The app asks for its rows",
+   "text": "The filters are in the URL, the JWT is in the Authorization header.",
+   "api": "GET /rest/v1/{table}, POST /rest/v1/{table}, POST /rest/v1/rpc/{function}"
+  },
+  {
+   "from": "api-gw",
+   "to": "rest",
+   "title": "The gateway checks the key again",
+   "text": "It does not look into the JWT. That is PostgREST's job.",
+   "api": "GET /{table}, POST /{table}, POST /rpc/{function}"
+  },
+  {
+   "from": "rest",
+   "to": "db",
+   "title": "PostgREST becomes the user",
+   "text": "It checks the JWT, switches to the role authenticated, and runs one SELECT. Row level security leaves only the rows of this user."
+  }
+ ]
+}

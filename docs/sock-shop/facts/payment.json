@@ -1,0 +1,63 @@
+{
+ "services": [
+  {
+   "id": "payment",
+   "name": "payment",
+   "group": "checkout",
+   "icon": "go",
+   "role": "says yes or no",
+   "text": "Says yes to every amount up to 105, and no above it. It doesn't look at the card and talks to no bank.",
+   "repo": "payment",
+   "runs": "Kubernetes, 1 pod. The Helm chart raises the limit to 200",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:465@9dff06fae4",
+    "payment/service.go:50-55@384e33447d",
+    "payment/cmd/paymentsvc/main.go:28@384e33447d"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "payment",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "numbers",
+   "text": "Number and duration of requests, as http_request_duration_seconds.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:504@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/04-prometheus-configmap.yaml:61-67@9dff06fae4",
+    "payment/transport.go:43@384e33447d"
+   ],
+   "status": "partial",
+   "pulled": true
+  },
+  {
+   "from": "payment",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:76-78@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  },
+  {
+   "from": "payment",
+   "to": "jaeger",
+   "kind": "http",
+   "name": "POST /api/v1/spans",
+   "carries": "traces",
+   "text": "Where the time of each request went.",
+   "proof": [
+    "payment/cmd/paymentsvc/main.go:54@384e33447d",
+    "microservices-demo/deploy/kubernetes/manifests-jaeger/payment-dep.yaml:32-33@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only when payment is installed from the tracing files instead of the normal ones, or with the Helm chart and zipkin.enabled, which is off by default."
+  }
+ ]
+}

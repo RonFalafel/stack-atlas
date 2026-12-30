@@ -1,0 +1,84 @@
+{
+  "title": "Sock Shop",
+  "text": "A demo web shop that sells socks. Live means: in its main Kubernetes files. Partial means: only on Docker Compose, or only with an add-on. Read from the newest code of each repo; the Kubernetes files pin older images. An example of stack-atlas, not made by the Sock Shop project.",
+  "repos": {
+    "carts": "https://github.com/microservices-demo/carts",
+    "catalogue": "https://github.com/microservices-demo/catalogue",
+    "edge-router": "https://github.com/microservices-demo/edge-router",
+    "front-end": "https://github.com/microservices-demo/front-end",
+    "microservices-demo": "https://github.com/microservices-demo/microservices-demo",
+    "orders": "https://github.com/microservices-demo/orders",
+    "payment": "https://github.com/microservices-demo/payment",
+    "queue-master": "https://github.com/microservices-demo/queue-master",
+    "shipping": "https://github.com/microservices-demo/shipping",
+    "user": "https://github.com/microservices-demo/user"
+  },
+  "areas": [
+    {
+      "id": "clients",
+      "name": "Shoppers",
+      "color": "orange"
+    },
+    {
+      "id": "shop",
+      "name": "Sock Shop",
+      "color": "blue",
+      "text": "The shop's own code and its queue.",
+      "groups": [
+        {
+          "id": "door",
+          "name": "Front door"
+        },
+        {
+          "id": "shelves",
+          "name": "Browse"
+        },
+        {
+          "id": "checkout",
+          "name": "Checkout",
+          "color": "green"
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery"
+        }
+      ]
+    },
+    {
+      "id": "stores",
+      "name": "Stores",
+      "color": "teal",
+      "text": "Each store belongs to one service. The main files give none of them a disk, so a new pod starts with only what is in its image."
+    },
+    {
+      "id": "numbers",
+      "name": "Metrics add-on",
+      "color": "pink",
+      "text": "Not part of the normal install. The repo also has an old add-on for automatic scaling (heapster, with an InfluxDB and a Grafana of its own), which is not drawn."
+    },
+    {
+      "id": "watch",
+      "name": "Logs and traces add-ons",
+      "color": "gray",
+      "text": "Not part of the normal install."
+    },
+    {
+      "id": "vendors",
+      "name": "Third party",
+      "color": "purple"
+    }
+  ],
+  "mainPath": [
+    "browser",
+    "front-end",
+    "orders",
+    "shipping",
+    "rabbitmq",
+    "queue-master"
+  ],
+  "quiet": [
+    "prometheus",
+    "fluentd",
+    "jaeger"
+  ]
+}

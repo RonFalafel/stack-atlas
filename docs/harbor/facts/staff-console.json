@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "staff-console",
+   "name": "staff-console",
+   "role": "staff website",
+   "icon": "react",
+   "text": "Support, warehouses and finance work here.",
+   "group": "partners",
+   "repo": "staff-console",
+   "proof": [
+    "staff-console/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "staff-console",
+   "to": "edge-gateway",
+   "kind": "http",
+   "name": "/partners/staff/*",
+   "carries": "staff requests",
+   "status": "live",
+   "proof": [
+    "staff-console/src/edge-gateway.txt:17@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "services": [
+  {
+   "id": "feature-store",
+   "name": "feature-store",
+   "role": "numbers for the models",
+   "icon": "python",
+   "text": "Serves fresh features to the models.",
+   "group": "discovery",
+   "repo": "feature-store",
+   "proof": [
+    "feature-store/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": []
+}

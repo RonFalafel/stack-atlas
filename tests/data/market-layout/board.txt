@@ -1,0 +1,5 @@
+# The purchase runs along the second row, as on the map.
+.         support   payments  .          messaging  shared    watch
+shoppers  edge      checkout  orders     fulfil     delivery  vendors
+partners  identity  catalog   discovery  sellers    data      .
+.         .         .         stores     .          .         .

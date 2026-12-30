@@ -1,0 +1,39 @@
+{
+ "services": [
+  {
+   "id": "analytics",
+   "name": "Logflare",
+   "group": "logs",
+   "role": "stores and searches logs, optional",
+   "icon": "chart-column",
+   "repo": "logflare",
+   "runs": "supabase/logflare:1.56.0, port 4000, only with docker-compose.logs.yml",
+   "aliases": [
+    "analytics",
+    "supabase-analytics"
+   ],
+   "text": "Keeps the logs and answers the questions of the dashboard's log pages. Without its compose file the dashboard hides those pages.",
+   "proof": [
+    "supabase/docker/docker-compose.logs.yml:19@e62ad28740",
+    "supabase/docker/docker-compose.yml:63@e62ad28740"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "analytics",
+   "to": "internal-db",
+   "kind": "sql",
+   "name": "_analytics.log_events_{source token}",
+   "carries": "log events",
+   "status": "partial",
+   "note": "Only with docker-compose.logs.yml. BigQuery can take its place.",
+   "proof": [
+    "logflare/lib/logflare/backends/adaptor/postgres_adaptor/pg_repo.ex:103@c2868618d8",
+    "logflare/lib/logflare/backends/adaptor/postgres_adaptor/pg_repo.ex:50@c2868618d8",
+    "supabase/docker/docker-compose.logs.yml:64@e62ad28740",
+    "supabase/docker/docker-compose.logs.yml:43@e62ad28740"
+   ]
+  }
+ ]
+}

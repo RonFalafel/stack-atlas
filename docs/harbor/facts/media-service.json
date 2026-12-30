@@ -1,0 +1,41 @@
+{
+ "services": [
+  {
+   "id": "media-service",
+   "name": "media-service",
+   "role": "product pictures",
+   "icon": "rust",
+   "text": "Resizes and serves pictures.",
+   "group": "catalog",
+   "repo": "media-service",
+   "proof": [
+    "media-service/deploy/service.yaml:12@0123abc"
+   ]
+  },
+  {
+   "id": "media-bucket",
+   "name": "media-bucket",
+   "role": "pictures and files",
+   "icon": "cloud",
+   "text": "Pictures, labels and invoices.",
+   "area": "stores",
+   "repo": "media-service",
+   "proof": [
+    "media-service/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "media-service",
+   "to": "media-bucket",
+   "kind": "s3",
+   "name": "PutObject products/{id}",
+   "carries": "pictures",
+   "status": "live",
+   "proof": [
+    "media-service/src/media-bucket.txt:17@0123abc"
+   ]
+  }
+ ]
+}

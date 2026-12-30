@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "taxonomy",
+   "name": "taxonomy",
+   "role": "categories",
+   "icon": "tags",
+   "text": "The tree of categories and attributes.",
+   "group": "catalog",
+   "repo": "taxonomy",
+   "proof": [
+    "taxonomy/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "taxonomy",
+   "to": "catalog-db",
+   "kind": "mongodb",
+   "name": "collection categories",
+   "carries": "categories",
+   "status": "live",
+   "proof": [
+    "taxonomy/src/catalog-db.txt:17@0123abc"
+   ]
+  }
+ ]
+}

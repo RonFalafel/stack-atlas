@@ -1,0 +1,3 @@
+.        .          outside  .        .
+clients  entry      apis     .        data
+.        dashboard  logs     pooling  .

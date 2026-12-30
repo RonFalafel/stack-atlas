@@ -1,0 +1,63 @@
+{
+ "id": "track",
+ "title": "Where is my parcel?",
+ "question": "How does a shopper see where the courier is?",
+ "steps": [
+  {
+   "from": "courier-app",
+   "to": "edge-gateway",
+   "api": "/partners/courier/*",
+   "title": "edge-gateway gets scans and positions",
+   "text": ""
+  },
+  {
+   "from": "edge-gateway",
+   "to": "bff-partners",
+   "api": "HTTP with the partner's token",
+   "title": "bff-partners gets partner requests",
+   "text": ""
+  },
+  {
+   "from": "bff-partners",
+   "to": "courier-dispatch",
+   "api": "POST /scans",
+   "title": "courier-dispatch gets courier scans",
+   "text": ""
+  },
+  {
+   "from": "courier-dispatch",
+   "to": "tracking-api",
+   "api": "delivery.positions.v1",
+   "title": "tracking-api gets courier positions",
+   "text": ""
+  },
+  {
+   "from": "tracking-api",
+   "to": "eta-predictor",
+   "api": "Eta.Predict",
+   "title": "When will it arrive?",
+   "text": ""
+  },
+  {
+   "from": "tracking-api",
+   "to": "notifier",
+   "api": "delivery.status.v1",
+   "title": "notifier gets \"out for delivery\"",
+   "text": ""
+  },
+  {
+   "from": "notifier",
+   "to": "push-worker",
+   "api": "messages.push",
+   "title": "push-worker gets push messages",
+   "text": ""
+  },
+  {
+   "from": "push-worker",
+   "to": "ios-app",
+   "api": "APNs",
+   "title": "ios-app gets push messages",
+   "text": ""
+  }
+ ]
+}

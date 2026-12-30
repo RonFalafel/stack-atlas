@@ -1,0 +1,513 @@
+{
+ "services": [
+  {
+   "id": "catalogue-db",
+   "name": "catalogue-db",
+   "area": "stores",
+   "icon": "mysql",
+   "role": "socks and tags",
+   "text": "MySQL with the socks, their prices and tags. The rows are part of the image.",
+   "repo": "catalogue",
+   "runs": "Kubernetes, 1 pod, no volume",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:224@9dff06fae4",
+    "catalogue/docker/catalogue-db/Dockerfile:7@925e08ee17"
+   ]
+  },
+  {
+   "id": "user-db",
+   "name": "user-db",
+   "area": "stores",
+   "icon": "mongodb",
+   "role": "accounts",
+   "text": "MongoDB with customers, addresses and cards. Three test accounts are part of the image.",
+   "repo": "user",
+   "runs": "Kubernetes, 1 pod, no volume",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:852@9dff06fae4",
+    "user/docker/user-db/scripts/customer-insert.js:9-18@e1a79e7786"
+   ]
+  },
+  {
+   "id": "carts-db",
+   "name": "carts-db",
+   "area": "stores",
+   "icon": "mongodb",
+   "role": "carts",
+   "text": "MongoDB with the carts and their items.",
+   "repo": "microservices-demo",
+   "runs": "Kubernetes, 1 pod, no volume",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:94@9dff06fae4"
+   ]
+  },
+  {
+   "id": "orders-db",
+   "name": "orders-db",
+   "area": "stores",
+   "icon": "mongodb",
+   "role": "orders",
+   "text": "MongoDB with every order, including the customer, the card and the items at that moment.",
+   "repo": "microservices-demo",
+   "runs": "Kubernetes, 1 pod, no volume",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:408@9dff06fae4"
+   ]
+  },
+  {
+   "id": "rabbitmq",
+   "name": "rabbitmq",
+   "group": "delivery",
+   "icon": "rabbitmq",
+   "role": "parcel queue",
+   "text": "Holds the parcels until queue-master takes them. The queue isn't durable: a restart empties it.",
+   "repo": "microservices-demo",
+   "runs": "Kubernetes, 1 pod, with a metrics exporter next to it",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:589@9dff06fae4",
+    "shipping/src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java:52@9c0fbfa318"
+   ]
+  },
+  {
+   "id": "load-test",
+   "name": "load test",
+   "area": "clients",
+   "icon": "gauge",
+   "role": "made-up shoppers",
+   "text": "Runs made-up shoppers against the shop all day, so that the graphs move.",
+   "repo": "microservices-demo",
+   "runs": "Docker Compose, or 2 pods from its own Kubernetes file",
+   "aliases": [
+    "user-sim",
+    "locust"
+   ],
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.yml:169-175@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-loadtest/loadtest-dep.yaml:26@9dff06fae4"
+   ]
+  },
+  {
+   "id": "session-db",
+   "name": "session-db",
+   "area": "stores",
+   "icon": "redis",
+   "role": "login sessions",
+   "text": "Redis with the sessions of the front-end. Only on Kubernetes.",
+   "repo": "microservices-demo",
+   "runs": "Kubernetes, 1 pod",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:657@9dff06fae4"
+   ]
+  },
+  {
+   "id": "prometheus",
+   "name": "prometheus",
+   "area": "numbers",
+   "icon": "prometheus",
+   "role": "collects numbers",
+   "text": "Asks every service for its numbers every 15 seconds and checks one alert rule.",
+   "repo": "microservices-demo",
+   "runs": "Kubernetes add-on (manifests-monitoring), or an extra Compose file",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/06-prometheus-dep.yaml:25@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/04-prometheus-configmap.yaml:9@9dff06fae4"
+   ]
+  },
+  {
+   "id": "grafana",
+   "name": "grafana",
+   "area": "numbers",
+   "icon": "grafana",
+   "role": "graphs",
+   "text": "Dashboards about the shop and the cluster. A job that runs once loads them, together with the address of Prometheus.",
+   "repo": "microservices-demo",
+   "runs": "Kubernetes add-on, node port 31300, or an extra Compose file",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/23-grafana-import-dash-batch.yaml:38@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/23-grafana-import-dash-batch.yaml:49@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/21-grafana-dep.yaml:22@9dff06fae4"
+   ]
+  },
+  {
+   "id": "alertmanager",
+   "name": "alertmanager",
+   "area": "numbers",
+   "icon": "bell",
+   "role": "sends alerts",
+   "text": "Turns a Prometheus alert into a chat message.",
+   "repo": "microservices-demo",
+   "runs": "Kubernetes add-on (manifests-alerting)",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-alerting/alertmanager-dep.yaml:18@9dff06fae4"
+   ]
+  },
+  {
+   "id": "slack",
+   "name": "Slack",
+   "area": "vendors",
+   "icon": "slack",
+   "role": "where alerts arrive",
+   "text": "The channel #sockshop-ops. The installer brings the webhook.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-alerting/alertmanager-configmap.yaml:20-24@9dff06fae4"
+   ]
+  },
+  {
+   "id": "fluentd",
+   "name": "fluentd",
+   "area": "watch",
+   "icon": "fluentd",
+   "role": "collects logs",
+   "text": "Reads what the containers print and passes it to Elasticsearch.",
+   "repo": "microservices-demo",
+   "aliases": [
+    "log-server"
+   ],
+   "runs": "Kubernetes add-on, one per node, or an extra Compose file",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-logging/fluentd-daemon.yml:21-29@9dff06fae4",
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:14-20@9dff06fae4"
+   ]
+  },
+  {
+   "id": "elasticsearch",
+   "name": "elasticsearch",
+   "area": "watch",
+   "icon": "elasticsearch",
+   "role": "keeps logs",
+   "text": "Keeps the logs so that people can search them.",
+   "repo": "microservices-demo",
+   "runs": "Kubernetes add-on (manifests-logging), or an extra Compose file",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-logging/elasticsearch.yml:20@9dff06fae4"
+   ]
+  },
+  {
+   "id": "kibana",
+   "name": "kibana",
+   "area": "watch",
+   "icon": "kibana",
+   "role": "searches logs",
+   "text": "The page for searching the logs.",
+   "repo": "microservices-demo",
+   "runs": "Kubernetes add-on, node port 31601",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-logging/kibana.yml:20@9dff06fae4"
+   ]
+  },
+  {
+   "id": "jaeger",
+   "name": "jaeger",
+   "area": "watch",
+   "icon": "jaeger",
+   "role": "follows requests",
+   "text": "Shows how one request travels through the services. It listens under the name zipkin. The Helm chart has the real Zipkin in its place, with its own MySQL, turned off by default.",
+   "repo": "microservices-demo",
+   "aliases": [
+    "zipkin",
+    "zipkin-mysql",
+    "zipkin-cron"
+   ],
+   "runs": "Kubernetes add-on (manifests-jaeger)",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/helm-chart/templates/zipkin-dep.yaml:23-27@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/helm-chart/values.yaml:242@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-jaeger/jaeger.yaml:45-48@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-jaeger/jaeger.yaml:133-137@9dff06fae4"
+   ]
+  },
+  {
+   "id": "node-exporter",
+   "name": "node-exporter",
+   "area": "numbers",
+   "icon": "server",
+   "role": "numbers of a machine",
+   "text": "Processor, memory and disk of every machine in the cluster.",
+   "repo": "microservices-demo",
+   "aliases": [
+    "nodeexporter"
+   ],
+   "runs": "Kubernetes add-on, one per node, or an extra Compose file",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/25-prometheus-node-exporter-daemonset.yaml:30@9dff06fae4",
+    "microservices-demo/deploy/docker-compose/docker-compose.monitoring.yml:21-22@9dff06fae4"
+   ]
+  },
+  {
+   "id": "kube-state-metrics",
+   "name": "kube-state-metrics",
+   "area": "numbers",
+   "icon": "boxes",
+   "role": "numbers of the cluster",
+   "text": "What Kubernetes knows about its pods and deployments, as numbers.",
+   "repo": "microservices-demo",
+   "runs": "Kubernetes add-on, 1 pod",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/13-kube-state-dep.yaml:21@9dff06fae4"
+   ]
+  },
+  {
+   "id": "node-directory-size-metrics",
+   "name": "disk usage",
+   "area": "numbers",
+   "icon": "hard-drive",
+   "role": "size of big folders",
+   "text": "Lists the folders above 100 MB on every machine, every 5 minutes.",
+   "repo": "microservices-demo",
+   "aliases": [
+    "node-directory-size-metrics"
+   ],
+   "runs": "Kubernetes add-on, one per node",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/08-prometheus-exporter-disk-usage-ds.yaml:42@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/08-prometheus-exporter-disk-usage-ds.yaml:57-60@9dff06fae4"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "rabbitmq",
+   "to": "queue-master",
+   "kind": "rabbitmq",
+   "name": "shipping-task",
+   "carries": "parcels to send",
+   "text": "queue-master listens on the queue all the time.",
+   "proof": [
+    "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java:34-38@7dc33721c7",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java:15@7dc33721c7",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java:13@7dc33721c7"
+   ],
+   "pulled": true
+  },
+  {
+   "from": "load-test",
+   "to": "edge-router",
+   "kind": "http",
+   "name": "load test, -h edge-router",
+   "carries": "made-up shoppers",
+   "text": "On Docker Compose the made-up shoppers come in through the same door as people.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.yml:175@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "The code of the load test is not in these repos, so which pages it opens is not known."
+  },
+  {
+   "from": "load-test",
+   "to": "front-end",
+   "kind": "http",
+   "name": "locust --host front-end.sock-shop",
+   "carries": "made-up shoppers",
+   "text": "The same, on Kubernetes.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-loadtest/loadtest-dep.yaml:28@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "An extra Kubernetes file, off by default in the Helm chart. Which pages it opens is not known."
+  },
+  {
+   "from": "node-exporter",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics, port 9100",
+   "carries": "machine numbers",
+   "text": "The dashboard about the machines is drawn from these.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/04-prometheus-configmap.yaml:159-165@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/25-prometheus-node-exporter-daemonset.yaml:48-51@9dff06fae4",
+    "microservices-demo/deploy/docker-compose/prometheus.yml:73@9dff06fae4"
+   ],
+   "status": "partial",
+   "pulled": true
+  },
+  {
+   "from": "kube-state-metrics",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics, port 8080",
+   "carries": "cluster numbers",
+   "text": "Collected, but none of the dashboards in the repo asks for them.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/04-prometheus-configmap.yaml:156-158@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/13-kube-state-dep.yaml:29-31@9dff06fae4"
+   ],
+   "status": "partial",
+   "pulled": true
+  },
+  {
+   "from": "node-directory-size-metrics",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics, port 9102",
+   "carries": "folder sizes",
+   "text": "Collected, but none of the dashboards in the repo asks for them.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/08-prometheus-exporter-disk-usage-ds.yaml:22-23@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/04-prometheus-configmap.yaml:111-117@9dff06fae4"
+   ],
+   "status": "partial",
+   "pulled": true
+  },
+  {
+   "from": "rabbitmq",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics, port 9090",
+   "carries": "numbers of the queue",
+   "text": "From the exporter next to rabbitmq, not from rabbitmq itself.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:618-619@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/complete-demo.yaml:605-609@9dff06fae4"
+   ],
+   "status": "partial",
+   "pulled": true
+  },
+  {
+   "from": "grafana",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "data source prometheus",
+   "carries": "graph query",
+   "text": "Grafana asks Prometheus whenever someone looks at a dashboard.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/20-grafana-configmap.yaml:4164-4171@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "The shop's dashboard asks for request_duration_seconds. In the code of today only shipping sends that name."
+  },
+  {
+   "from": "prometheus",
+   "to": "alertmanager",
+   "kind": "http",
+   "name": "alert HighErrorRate",
+   "carries": "too many errors",
+   "text": "Fires when a service gives more than one error 500 per second, for 5 minutes.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/05-prometheus-alertrules.yaml:14-16@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-monitoring/04-prometheus-configmap.yaml:12-16@9dff06fae4",
+    "shipping/src/main/java/works/weave/socks/shipping/middleware/HTTPMonitoringInterceptor.java:23@9c0fbfa318"
+   ],
+   "status": "partial",
+   "note": "The rule watches request_duration_seconds_count. In the code of today only shipping sends it; the others say http_request_duration_seconds. So an error in orders would stay silent."
+  },
+  {
+   "from": "alertmanager",
+   "to": "slack",
+   "kind": "webhook",
+   "name": "hooks.slack.com, #sockshop-ops",
+   "carries": "alert message",
+   "text": "One message per group of alerts, and one more when it is over.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-alerting/alertmanager-configmap.yaml:27@9dff06fae4",
+    "microservices-demo/deploy/kubernetes/manifests-alerting/alertmanager-dep.yaml:20-24@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Works after someone puts the webhook in the secret slack-hook-url. The Compose setup sends an email instead."
+  },
+  {
+   "from": "fluentd",
+   "to": "elasticsearch",
+   "kind": "http",
+   "name": "elk.conf",
+   "carries": "logs",
+   "text": "The logs of all containers.",
+   "proof": [
+    "microservices-demo/deploy/kubernetes/manifests-logging/fluentd-daemon.yml:24-25@9dff06fae4",
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:17-18@9dff06fae4"
+   ],
+   "status": "unknown",
+   "note": "The file elk.conf is inside the image log-server, whose code is not in these repos. The name and the start order point to Elasticsearch, the line that sends was not seen."
+  },
+  {
+   "from": "kibana",
+   "to": "elasticsearch",
+   "kind": "http",
+   "name": "Kibana's Elasticsearch address",
+   "carries": "log search",
+   "text": "Back come the lines that people see when they search.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:7-11@9dff06fae4"
+   ],
+   "status": "unknown",
+   "note": "No setting names the address. Only the start order in the Compose file links the two."
+  },
+  {
+   "from": "catalogue-db",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:36-38@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  },
+  {
+   "from": "user-db",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:86-88@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  },
+  {
+   "from": "carts-db",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:46-48@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  },
+  {
+   "from": "orders-db",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:56-58@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  },
+  {
+   "from": "rabbitmq",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:71-73@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  },
+  {
+   "from": "load-test",
+   "to": "fluentd",
+   "kind": "logs",
+   "name": "logging driver fluentd",
+   "carries": "what it prints",
+   "text": "Everything the container prints.",
+   "proof": [
+    "microservices-demo/deploy/docker-compose/docker-compose.logging.yml:91-93@9dff06fae4"
+   ],
+   "status": "partial",
+   "note": "Only with the logging add-on."
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "price-engine",
+   "name": "price-engine",
+   "role": "prices",
+   "icon": "scala",
+   "text": "Works out the price for this shopper, now.",
+   "group": "catalog",
+   "repo": "price-engine",
+   "proof": [
+    "price-engine/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "price-engine",
+   "to": "promotions",
+   "kind": "grpc",
+   "name": "Promotions.Active",
+   "carries": "shopper and product",
+   "status": "live",
+   "proof": [
+    "price-engine/src/promotions.txt:17@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "audit-log",
+   "name": "audit-log",
+   "role": "who did what",
+   "icon": "scroll-text",
+   "text": "Keeps what staff and sellers changed.",
+   "group": "shared",
+   "repo": "audit-log",
+   "proof": [
+    "audit-log/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "audit-log",
+   "to": "data-warehouse",
+   "kind": "sql",
+   "name": "table audit",
+   "carries": "audit trail",
+   "status": "live",
+   "proof": [
+    "audit-log/src/data-warehouse.txt:17@0123abc"
+   ]
+  }
+ ]
+}

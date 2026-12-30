@@ -1,0 +1,133 @@
+{
+ "services": [
+  {
+   "id": "checkout-service",
+   "name": "checkout-service",
+   "role": "runs a checkout",
+   "icon": "java",
+   "text": "Takes a cart through price, tax, stock and payment to an order.",
+   "group": "checkout",
+   "repo": "checkout",
+   "proof": [
+    "checkout/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "checkout-service",
+   "to": "cart-service",
+   "kind": "http",
+   "name": "GET /carts/{id}",
+   "carries": "cart id",
+   "status": "live",
+   "proof": [
+    "checkout/src/cart-service.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "checkout-service",
+   "to": "price-engine",
+   "kind": "grpc",
+   "name": "Prices.Fix",
+   "carries": "final price",
+   "status": "live",
+   "proof": [
+    "checkout/src/price-engine.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "checkout-service",
+   "to": "tax-service",
+   "kind": "http",
+   "name": "POST /tax",
+   "carries": "address and items",
+   "status": "live",
+   "proof": [
+    "checkout/src/tax-service.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "checkout-service",
+   "to": "stock-service",
+   "kind": "grpc",
+   "name": "Stock.Hold",
+   "carries": "items to hold",
+   "status": "live",
+   "proof": [
+    "checkout/src/stock-service.txt:68@0123abc"
+   ]
+  },
+  {
+   "from": "checkout-service",
+   "to": "payment-gateway",
+   "kind": "http",
+   "name": "POST /payments",
+   "carries": "payment",
+   "status": "live",
+   "text": "The amount, the order and a one-time card token.",
+   "proof": [
+    "checkout/src/payment-gateway.txt:85@0123abc"
+   ],
+   "example": [
+    {
+     "title": "Request",
+     "line": "POST /payments",
+     "body": {
+      "order_ref": "ord_1042",
+      "amount": {
+       "value": 4990,
+       "currency": "EUR"
+      },
+      "card_token": "one-time-token"
+     }
+    }
+   ]
+  },
+  {
+   "from": "checkout-service",
+   "to": "gift-cards",
+   "kind": "http",
+   "name": "POST /gift-cards/{code}/use",
+   "carries": "gift card code",
+   "status": "live",
+   "proof": [
+    "checkout/src/gift-cards.txt:102@0123abc"
+   ]
+  },
+  {
+   "from": "checkout-service",
+   "to": "order-service",
+   "kind": "http",
+   "name": "POST /orders",
+   "carries": "paid order",
+   "status": "live",
+   "proof": [
+    "checkout/src/order-service.txt:119@0123abc"
+   ]
+  },
+  {
+   "from": "checkout-service",
+   "to": "account-service",
+   "kind": "grpc",
+   "name": "Accounts.Address",
+   "carries": "shopper id",
+   "status": "live",
+   "proof": [
+    "checkout/src/account-service.txt:136@0123abc"
+   ]
+  },
+  {
+   "from": "checkout-service",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "metrics",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "checkout/src/prometheus.txt:153@0123abc"
+   ]
+  }
+ ]
+}

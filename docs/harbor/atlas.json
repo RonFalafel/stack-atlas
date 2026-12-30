@@ -1,0 +1,190 @@
+{
+ "title": "Harbor (made up)",
+ "text": "A made-up marketplace with 100 services, to test the atlas.",
+ "areas": [
+  {
+   "id": "clients",
+   "name": "Clients",
+   "color": "teal",
+   "groups": [
+    {
+     "id": "shoppers",
+     "name": "Shoppers"
+    },
+    {
+     "id": "partners",
+     "name": "Partners and staff"
+    }
+   ]
+  },
+  {
+   "id": "platform",
+   "name": "Harbor platform",
+   "color": "blue",
+   "groups": [
+    {
+     "id": "edge",
+     "name": "Edge"
+    },
+    {
+     "id": "identity",
+     "name": "Identity"
+    },
+    {
+     "id": "catalog",
+     "name": "Catalog"
+    },
+    {
+     "id": "discovery",
+     "name": "Search and advice"
+    },
+    {
+     "id": "checkout",
+     "name": "Cart and checkout"
+    },
+    {
+     "id": "payments",
+     "name": "Payments",
+     "color": "green"
+    },
+    {
+     "id": "orders",
+     "name": "Orders"
+    },
+    {
+     "id": "fulfil",
+     "name": "Warehouses"
+    },
+    {
+     "id": "delivery",
+     "name": "Delivery"
+    },
+    {
+     "id": "sellers",
+     "name": "Sellers"
+    },
+    {
+     "id": "messaging",
+     "name": "Messages"
+    },
+    {
+     "id": "support",
+     "name": "Support"
+    },
+    {
+     "id": "data",
+     "name": "Data and learning"
+    },
+    {
+     "id": "shared",
+     "name": "Shared"
+    }
+   ]
+  },
+  {
+   "id": "vendors",
+   "name": "Other companies",
+   "color": "orange",
+   "groups": []
+  },
+  {
+   "id": "stores",
+   "name": "Data stores",
+   "color": "green",
+   "groups": []
+  },
+  {
+   "id": "watch",
+   "name": "Watching it run",
+   "color": "gray",
+   "groups": []
+  }
+ ],
+ "repos": {
+  "web-shop": "https://example.com/harbor/web-shop",
+  "ios-app": "https://example.com/harbor/ios-app",
+  "android-app": "https://example.com/harbor/android-app",
+  "kiosk": "https://example.com/harbor/kiosk",
+  "seller-portal": "https://example.com/harbor/seller-portal",
+  "courier-app": "https://example.com/harbor/courier-app",
+  "staff-console": "https://example.com/harbor/staff-console",
+  "scanner-firmware": "https://example.com/harbor/scanner-firmware",
+  "edge-gateway": "https://example.com/harbor/edge-gateway",
+  "bff-shop": "https://example.com/harbor/bff-shop",
+  "bff-partners": "https://example.com/harbor/bff-partners",
+  "bot-shield": "https://example.com/harbor/bot-shield",
+  "identity": "https://example.com/harbor/identity",
+  "consent-service": "https://example.com/harbor/consent-service",
+  "access-service": "https://example.com/harbor/access-service",
+  "catalog": "https://example.com/harbor/catalog",
+  "media-service": "https://example.com/harbor/media-service",
+  "price-engine": "https://example.com/harbor/price-engine",
+  "promotions": "https://example.com/harbor/promotions",
+  "reviews": "https://example.com/harbor/reviews",
+  "taxonomy": "https://example.com/harbor/taxonomy",
+  "search": "https://example.com/harbor/search",
+  "search-ranker": "https://example.com/harbor/search-ranker",
+  "recommendations": "https://example.com/harbor/recommendations",
+  "feature-store": "https://example.com/harbor/feature-store",
+  "cart": "https://example.com/harbor/cart",
+  "checkout": "https://example.com/harbor/checkout",
+  "tax-service": "https://example.com/harbor/tax-service",
+  "gift-cards": "https://example.com/harbor/gift-cards",
+  "payments": "https://example.com/harbor/payments",
+  "fraud-scorer": "https://example.com/harbor/fraud-scorer",
+  "refunds": "https://example.com/harbor/refunds",
+  "ledger": "https://example.com/harbor/ledger",
+  "payouts": "https://example.com/harbor/payouts",
+  "invoice-maker": "https://example.com/harbor/invoice-maker",
+  "orders": "https://example.com/harbor/orders",
+  "order-history": "https://example.com/harbor/order-history",
+  "returns": "https://example.com/harbor/returns",
+  "subscriptions": "https://example.com/harbor/subscriptions",
+  "stock": "https://example.com/harbor/stock",
+  "warehouse-router": "https://example.com/harbor/warehouse-router",
+  "pick-pack": "https://example.com/harbor/pick-pack",
+  "stock-sync": "https://example.com/harbor/stock-sync",
+  "replenishment": "https://example.com/harbor/replenishment",
+  "supplier-hub": "https://example.com/harbor/supplier-hub",
+  "shipments": "https://example.com/harbor/shipments",
+  "route-planner": "https://example.com/harbor/route-planner",
+  "courier-dispatch": "https://example.com/harbor/courier-dispatch",
+  "tracking": "https://example.com/harbor/tracking",
+  "eta-predictor": "https://example.com/harbor/eta-predictor",
+  "label-printer": "https://example.com/harbor/label-printer",
+  "seller-onboarding": "https://example.com/harbor/seller-onboarding",
+  "listing-import": "https://example.com/harbor/listing-import",
+  "seller-stats": "https://example.com/harbor/seller-stats",
+  "commission-engine": "https://example.com/harbor/commission-engine",
+  "notifier": "https://example.com/harbor/notifier",
+  "message-workers": "https://example.com/harbor/message-workers",
+  "template-store": "https://example.com/harbor/template-store",
+  "ticket-bridge": "https://example.com/harbor/ticket-bridge",
+  "chat-service": "https://example.com/harbor/chat-service",
+  "help-bot": "https://example.com/harbor/help-bot",
+  "event-collector": "https://example.com/harbor/event-collector",
+  "stream-jobs": "https://example.com/harbor/stream-jobs",
+  "lake-loader": "https://example.com/harbor/lake-loader",
+  "metrics-api": "https://example.com/harbor/metrics-api",
+  "experiments": "https://example.com/harbor/experiments",
+  "model-trainer": "https://example.com/harbor/model-trainer",
+  "model-registry": "https://example.com/harbor/model-registry",
+  "config-service": "https://example.com/harbor/config-service",
+  "scheduler": "https://example.com/harbor/scheduler",
+  "audit-log": "https://example.com/harbor/audit-log",
+  "file-service": "https://example.com/harbor/file-service",
+  "monitoring": "https://example.com/harbor/monitoring",
+  "alert-router": "https://example.com/harbor/alert-router"
+ },
+ "mainPath": [
+  "web-shop",
+  "edge-gateway",
+  "bff-shop",
+  "checkout-service",
+  "order-service",
+  "warehouse-router",
+  "pick-pack",
+  "shipment-service",
+  "courier-dispatch"
+ ]
+}

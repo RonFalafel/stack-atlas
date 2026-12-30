@@ -1,0 +1,4 @@
+# The purchase runs along the first row, as on the map.
+clients  door     checkout  delivery
+.        shelves  .         .
+watch    stores   numbers   vendors

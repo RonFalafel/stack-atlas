@@ -1,0 +1,29 @@
+{
+ "services": [
+  {
+   "id": "metrics-api",
+   "name": "metrics-api",
+   "role": "business numbers",
+   "icon": "go",
+   "text": "Serves sales numbers to websites.",
+   "group": "data",
+   "repo": "metrics-api",
+   "proof": [
+    "metrics-api/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "metrics-api",
+   "to": "data-warehouse",
+   "kind": "sql",
+   "name": "views of finance and sales",
+   "carries": "report name",
+   "status": "live",
+   "proof": [
+    "metrics-api/src/data-warehouse.txt:17@0123abc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "services": [
+  {
+   "id": "bff-shop",
+   "name": "bff-shop",
+   "role": "backend for the shop",
+   "icon": "typescript",
+   "text": "Joins several services into one answer for the shop and its apps.",
+   "group": "edge",
+   "repo": "bff-shop",
+   "proof": [
+    "bff-shop/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "bff-shop",
+   "to": "account-service",
+   "kind": "http",
+   "name": "GET /accounts/{id}",
+   "carries": "account id",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/account-service.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "catalog-api",
+   "kind": "http",
+   "name": "GET /products/{id}",
+   "carries": "product id",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/catalog-api.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "search-api",
+   "kind": "http",
+   "name": "GET /search",
+   "carries": "query",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/search-api.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "recommendations",
+   "kind": "http",
+   "name": "GET /recommendations",
+   "carries": "shopper and page",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/recommendations.txt:68@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "cart-service",
+   "kind": "http",
+   "name": "POST /carts/{id}/items",
+   "carries": "cart items",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/cart-service.txt:85@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "checkout-service",
+   "kind": "http",
+   "name": "POST /checkouts",
+   "carries": "cart to buy",
+   "status": "live",
+   "text": "Starts a checkout. The answer comes when the order is placed or refused.",
+   "proof": [
+    "bff-shop/src/checkout-service.txt:102@0123abc"
+   ],
+   "example": [
+    {
+     "title": "Request",
+     "line": "POST /checkouts",
+     "body": {
+      "cart_id": "cart_31",
+      "address_id": "addr_1",
+      "payment": {
+       "token": "one-time-token",
+       "gift_card": null
+      }
+     }
+    }
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "order-history",
+   "kind": "http",
+   "name": "GET /orders",
+   "carries": "shopper id",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/order-history.txt:119@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "tracking-api",
+   "kind": "http",
+   "name": "GET /parcels/{id}",
+   "carries": "parcel id",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/tracking-api.txt:136@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "reviews-api",
+   "kind": "http",
+   "name": "POST /reviews",
+   "carries": "a review",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/reviews-api.txt:153@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "returns-service",
+   "kind": "http",
+   "name": "POST /returns",
+   "carries": "return request",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/returns-service.txt:170@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "chat-service",
+   "kind": "websocket",
+   "name": "/chat",
+   "carries": "chat messages",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/chat-service.txt:187@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "experiments",
+   "kind": "grpc",
+   "name": "Experiments.Assign",
+   "carries": "shopper id",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/experiments.txt:204@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "consent-service",
+   "kind": "http",
+   "name": "PUT /consents",
+   "carries": "privacy choices",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/consent-service.txt:221@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "subscriptions",
+   "kind": "http",
+   "name": "POST /subscriptions",
+   "carries": "repeat order",
+   "status": "live",
+   "proof": [
+    "bff-shop/src/subscriptions.txt:238@0123abc"
+   ]
+  },
+  {
+   "from": "bff-shop",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "metrics",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "bff-shop/src/prometheus.txt:255@0123abc"
+   ]
+  }
+ ]
+}

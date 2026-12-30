@@ -1,0 +1,85 @@
+{
+ "services": [
+  {
+   "id": "notifier",
+   "name": "notifier",
+   "role": "who gets which message",
+   "icon": "elixir",
+   "text": "Picks channel, language and time.",
+   "group": "messaging",
+   "repo": "notifier",
+   "proof": [
+    "notifier/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "notifier",
+   "to": "template-store",
+   "kind": "http",
+   "name": "GET /templates/{id}",
+   "carries": "template id",
+   "status": "live",
+   "proof": [
+    "notifier/src/template-store.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "notifier",
+   "to": "email-worker",
+   "kind": "rabbitmq",
+   "name": "messages.email",
+   "carries": "emails",
+   "status": "live",
+   "proof": [
+    "notifier/src/email-worker.txt:34@0123abc"
+   ]
+  },
+  {
+   "from": "notifier",
+   "to": "sms-worker",
+   "kind": "rabbitmq",
+   "name": "messages.sms",
+   "carries": "texts",
+   "status": "live",
+   "proof": [
+    "notifier/src/sms-worker.txt:51@0123abc"
+   ]
+  },
+  {
+   "from": "notifier",
+   "to": "push-worker",
+   "kind": "rabbitmq",
+   "name": "messages.push",
+   "carries": "push messages",
+   "status": "live",
+   "proof": [
+    "notifier/src/push-worker.txt:68@0123abc"
+   ]
+  },
+  {
+   "from": "notifier",
+   "to": "consent-service",
+   "kind": "grpc",
+   "name": "Consents.May",
+   "carries": "person and topic",
+   "status": "live",
+   "proof": [
+    "notifier/src/consent-service.txt:85@0123abc"
+   ]
+  },
+  {
+   "from": "notifier",
+   "to": "prometheus",
+   "kind": "http",
+   "name": "GET /metrics",
+   "carries": "metrics",
+   "pulled": true,
+   "status": "live",
+   "proof": [
+    "notifier/src/prometheus.txt:102@0123abc"
+   ]
+  }
+ ]
+}

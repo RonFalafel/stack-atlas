@@ -1,0 +1,40 @@
+{
+ "services": [
+  {
+   "id": "recommendations",
+   "name": "recommendations",
+   "role": "\"you may also like\"",
+   "icon": "python",
+   "text": "Suggests products.",
+   "group": "discovery",
+   "repo": "recommendations",
+   "proof": [
+    "recommendations/deploy/service.yaml:12@0123abc"
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "from": "recommendations",
+   "to": "feature-store",
+   "kind": "grpc",
+   "name": "Features.Get",
+   "carries": "shopper id",
+   "status": "live",
+   "proof": [
+    "recommendations/src/feature-store.txt:17@0123abc"
+   ]
+  },
+  {
+   "from": "recommendations",
+   "to": "catalog-api",
+   "kind": "http",
+   "name": "GET /products?ids=",
+   "carries": "product ids",
+   "status": "live",
+   "proof": [
+    "recommendations/src/catalog-api.txt:34@0123abc"
+   ]
+  }
+ ]
+}

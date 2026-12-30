@@ -1,0 +1,56 @@
+{
+ "id": "learn",
+ "title": "Clicks teach the ranking",
+ "question": "How do yesterday's clicks change today's results?",
+ "steps": [
+  {
+   "from": "web-shop",
+   "to": "edge-gateway",
+   "api": "GET /shop/* , POST /shop/*",
+   "title": "edge-gateway gets shop requests",
+   "text": ""
+  },
+  {
+   "from": "edge-gateway",
+   "to": "event-collector",
+   "api": "POST /events",
+   "title": "event-collector gets clicks and views",
+   "text": ""
+  },
+  {
+   "from": "event-collector",
+   "to": "stream-enricher",
+   "api": "events.raw.v2",
+   "title": "stream-enricher gets clicks and views",
+   "text": ""
+  },
+  {
+   "from": "stream-enricher",
+   "to": "lake-loader",
+   "api": "events.clean.v2",
+   "title": "lake-loader gets clean events",
+   "text": ""
+  },
+  {
+   "from": "lake-loader",
+   "to": "data-warehouse",
+   "api": "COPY INTO raw.*",
+   "title": "data-warehouse gets everything",
+   "text": ""
+  },
+  {
+   "from": "model-trainer",
+   "to": "model-registry",
+   "api": "PUT /models/{name}",
+   "title": "model-registry gets trained models",
+   "text": ""
+  },
+  {
+   "from": "search-ranker",
+   "to": "model-registry",
+   "api": "GET /models/ranker",
+   "title": "model-registry gets ranking model",
+   "text": ""
+  }
+ ]
+}
