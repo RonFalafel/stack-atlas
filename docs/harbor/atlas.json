@@ -100,6 +100,10 @@
    "groups": []
   }
  ],
+ "back": {
+  "label": "GitHub",
+  "url": "https://github.com/RonFalafel/stack-atlas"
+ },
  "repos": {
   "web-shop": "https://example.com/harbor/web-shop",
   "ios-app": "https://example.com/harbor/ios-app",

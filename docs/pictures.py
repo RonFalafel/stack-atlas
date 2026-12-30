@@ -32,7 +32,7 @@ def open_page(browser, name, view="", dark=False, size=(1440, 810), scale=2, lev
     if moving:
         page.clock.install(time=0)
     page.goto((DOCS / name / "index.html").as_uri() + ("#" + view if view else ""))
-    page.evaluate("document.fonts.ready")
+    page.evaluate("document.fonts.ready.then(() => { document.getElementById('back').hidden = true; })")          # only the demos have it
     return page
 
 
@@ -116,12 +116,8 @@ def metro(browser, dark):
 @picture
 def levels(browser, dark):
     """The same 100 services at the four levels of detail."""
-    shots = [grab(open_page(browser, "harbor", dark=dark, size=(1440, 810), level=n)) for n in ("clean", "calm", "detailed", "full")]
-    w, h = 1000, round(1000 * 810 / 1440)
-    sheet = Image.new("RGBA", (w * 2 + 40, h * 2 + 40), (0, 0, 0, 0))
-    for i, shot in enumerate(shots):
-        sheet.paste(framed(shot.resize((w, h), Image.LANCZOS), dark, 1.2), (i % 2 * (w + 40), i // 2 * (h + 40)))
-    save(sheet, "levels", dark)
+    for level in ("clean", "calm", "detailed", "full"):
+        still(browser, "level-" + level, dark, "harbor", size=(1280, 720), level=level)
 
 
 @picture

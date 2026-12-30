@@ -54,6 +54,10 @@ const rowOf = (key) => settings.shows[key] || USUAL[key];
 const shows = (key) => rowOf(key)[Object.keys(LEVELS).indexOf(settings.level)] === "1";
 try { const old = JSON.parse(localStorage.getItem(MEMORY)); for (const k in settings) if (old?.[k]) settings[k] = old[k]; } catch { /* nothing kept, or not allowed to look */ }
 if (!LEVELS[settings.level]) settings.level = "calm";
+/* A link may ask for a level: ?level=full. It holds for this visit, and does not replace what the reader chose before */
+let ownLevel = settings.level;
+const asked = new URLSearchParams(location.search).get("level");
+if (Object.hasOwn(LEVELS, asked)) settings.level = asked;
 settings.shows = Object.fromEntries(Object.entries(settings.shows).filter(([key, row]) => USUAL[key] && /^[01]{4}$/.test(row)));
 const night = matchMedia("(prefers-color-scheme: dark)"), host = document.documentElement;
 let given = host.dataset.theme;        /* a site that shows this page may set its own theme on the root */
@@ -64,7 +68,11 @@ function applySettings() {
 }
 function change(what, to) {
   settings[what] = to; applySettings();
-  try { localStorage.setItem(MEMORY, JSON.stringify(settings)); } catch { /* it holds until the page is closed */ }
+  if (what === "level") {
+    ownLevel = to;
+    try { if (asked) history.replaceState(null, "", location.pathname + location.hash); } catch { /* a page opened from the disk keeps its address */ }
+  }
+  try { localStorage.setItem(MEMORY, JSON.stringify({ ...settings, level: ownLevel })); } catch { /* it holds until the page is closed */ }
 }
 night.addEventListener("change", applySettings);
 /* the style on the screen: the chosen one, or the one that a link asked for. "main" is the drawing "map" */
@@ -1076,6 +1084,10 @@ let size = 0;
 addEventListener("resize", () => { clearTimeout(size); size = setTimeout(() => { placeLegend(); fit(); if (parked) parked.box = null; if (flow?.from) flow.from.box = null; if (flow?.step) { const s = flow.f.steps[flow.step - 1]; reveal([s.from, s.to], lineOf(s)); } else if (sel?.kind === "svc") reveal([sel.id]); }, 80); });
 
 $("title").textContent = D.title; $("title").title = D.text;
+if (D.back) {
+  Object.assign($("back"), { href: D.back.url, title: "Back to " + D.back.label, hidden: false, innerHTML: `${icon("left")}<span>${esc(D.back.label)}</span>` });
+  $("back").setAttribute("aria-label", $("back").title);
+}
 applySettings();
 { const plain_ = /^#?(map)?$/.test(location.hash); go(location.hash); if (plain_ && shows("about")) pickAbout(); }
 /* names are measured with the page's own font */

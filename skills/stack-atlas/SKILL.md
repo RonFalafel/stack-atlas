@@ -26,7 +26,7 @@ Views for `shot` and for links (`index.html#...`): `map`, `about`, `svc-<id>`, `
 
 The same facts are drawn in three styles, and the reader picks one in the settings of the page: **Main path** (every service, the default), **Board** (a card per group) and **Metro** (a colored line per flow). A link can name the style: `main`, `board`, `metro`, or in front of a view: `metro--flow-<id>`.
 
-The settings also have a level of detail: **Clean** (services and the main path), **Calm** (the default: also the lines that a flow uses, labels, a legend), **Detailed** (also the other lines, and what is not in production) and **Full** (everything, unfolded, with the lines of the `quiet` services). The gear next to it opens a table where the reader ticks what each level shows. What a level leaves out comes back when someone points at a service or opens it. An atlas without flows shows its other lines on Calm too.
+The settings also have a level of detail: **Clean** (services and the main path), **Calm** (the default: also the lines that a flow uses, labels, a legend), **Detailed** (also the other lines, and what is not in production) and **Full** (everything, unfolded, with the lines of the `quiet` services). The gear next to it opens a table where the reader ticks what each level shows. What a level leaves out comes back when someone points at a service or opens it. An atlas without flows shows its other lines on Calm too. A link can ask for a level, for that visit only: `index.html?level=full#flow-<id>`.
 
 ## Keep it true
 

@@ -440,7 +440,7 @@ class Atlas:
         areas = [{"id": a["id"], "name": a.get("name", a["id"]), "text": a.get("text", ""),
                   "color": a.get("color") or model.COLORS[n % len(model.COLORS)], "many": a.get("many", ""),
                   "groups": [clean(g) for g in a.get("groups", [])]} for n, a in enumerate(m.areas)]
-        return {"title": m.about.get("title", "Atlas"), "text": m.about.get("text", ""), "repos": m.about.get("repos", {}), "home": m.about.get("home", ""),
+        return {"title": m.about.get("title", "Atlas"), "text": m.about.get("text", ""), "repos": m.about.get("repos", {}), "home": m.about.get("home", ""), "back": m.about.get("back"),
                 "date": datetime.date.today().isoformat(), "areas": areas,
                 "mainPath": m.about.get("mainPath", []), "quiet": sorted(self.quiet), "names": self.names,
                 "services": {s["id"]: clean(s) for s in m.services}, "apis": [clean(x) for x in m.apis],

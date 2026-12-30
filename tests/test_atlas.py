@@ -147,6 +147,20 @@ class Drawing(Temp):
         data = a.data(a.draw())
         self.assertEqual((data["home"], [x["many"] for x in data["areas"]]), ("https://git.example/atlas", ["", "one per shop"]))
 
+    def test_back_reaches_the_page_and_must_be_an_address(self):
+        f = small(self.dir)
+        d = json.loads((f / "atlas.json").read_text(encoding="utf-8"))
+
+        def errors(back):
+            (f / "atlas.json").write_text(json.dumps(dict(d, back=back)), encoding="utf-8")
+            return atlas.Atlas(f).m.errors
+        for good in ({"label": "Docs", "url": "https://docs.example"}, {"label": "Docs", "url": "../"}):
+            self.assertEqual(errors(good), [])
+        a = atlas.Atlas(f)
+        self.assertEqual(a.data(a.draw())["back"], {"label": "Docs", "url": "../"})
+        for bad in ({"label": "Docs", "url": "javascript:alert(1)"}, {"url": "https://docs.example"}, {"label": "Docs"}, "https://docs.example"):
+            self.assertIn('"back"', " ".join(errors(bad)), bad)
+
     def test_random_maps(self):
         for n in (5, 14, 40, 90, 150):
             rng = random.Random(n)

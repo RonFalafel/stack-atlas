@@ -56,36 +56,46 @@ Then ask for it in your own words:
 
 ## What you get
 
+Every picture opens the live page at that spot.
+
 <table>
   <tr>
     <td width="50%" valign="top">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/service-dark.webp">
-        <img src="docs/pictures/service.webp" alt="The card of the service orders: nine things it sends and two it gets, while the map lights up its neighbours" width="100%">
-      </picture>
+      <a href="https://ronfalafel.github.io/stack-atlas/sock-shop/#svc-orders">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/service-dark.webp">
+          <img src="docs/pictures/service.webp" alt="The card of the service orders: nine things it sends and two it gets, while the map lights up its neighbours" width="100%">
+        </picture>
+      </a>
       <p><b>Every service, with proof</b><br>Click one to see what it sends and gets, whether that runs in production, and a link to the lines of code behind it.</p>
     </td>
     <td width="50%" valign="top">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/proposal-dark.webp">
-        <img src="docs/pictures/proposal.webp" alt="A proposal drawn on the map: one new service and two new APIs in orange, on top of the services that exist" width="100%">
-      </picture>
+      <a href="https://ronfalafel.github.io/stack-atlas/sock-shop/#proposal-parcel-tracking">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/proposal-dark.webp">
+          <img src="docs/pictures/proposal.webp" alt="A proposal drawn on the map: one new service and two new APIs in orange, on top of the services that exist" width="100%">
+        </picture>
+      </a>
       <p><b>New ideas on today's system</b><br>Draw a feature before anyone builds it. Only what is new is orange, so a reviewer sees at once what it adds and what it touches.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/board-dark.webp">
-        <img src="docs/pictures/board.webp" alt="Self-hosted Supabase as a Board: seven cards, such as App services and Data, and thick arrows for what they share" width="100%">
-      </picture>
+      <a href="https://ronfalafel.github.io/stack-atlas/supabase/#board">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/board-dark.webp">
+          <img src="docs/pictures/board.webp" alt="Self-hosted Supabase as a Board: seven cards, such as App services and Data, and thick arrows for what they share" width="100%">
+        </picture>
+      </a>
       <p><b>Board</b><br>The same facts as one card per group. Good for the first five minutes with a new colleague.</p>
     </td>
     <td width="50%" valign="top">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/metro-dark.webp">
-        <img src="docs/pictures/metro.webp" alt="The Sock Shop as a Metro: five flows, such as buying socks and logging in, run like train lines through shared stations" width="100%">
-      </picture>
+      <a href="https://ronfalafel.github.io/stack-atlas/sock-shop/#metro">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/metro-dark.webp">
+          <img src="docs/pictures/metro.webp" alt="The Sock Shop as a Metro: five flows, such as buying socks and logging in, run like train lines through shared stations" width="100%">
+        </picture>
+      </a>
       <p><b>Metro</b><br>Each flow is a line and each service a stop. Shows which flows share a service.</p>
     </td>
   </tr>
@@ -102,10 +112,48 @@ Also in the page:
 
 A map of 100 services with every line on it helps nobody. The page starts calm, and one switch goes from **Clean** to **Full**. What a level leaves out comes back when you point at a service, and you choose what each level shows.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/levels-dark.webp">
-  <img src="docs/pictures/levels.webp" alt="The same 100 services at four levels of detail: Clean, Calm, Detailed and Full" width="100%">
-</picture>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ronfalafel.github.io/stack-atlas/harbor/?level=clean">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/level-clean-dark.webp">
+          <img src="docs/pictures/level-clean.webp" alt="100 services without lines, except for one path that runs straight through" width="100%">
+        </picture>
+      </a>
+      <p><b>Clean</b><br>The services and the main path.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ronfalafel.github.io/stack-atlas/harbor/?level=calm">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/level-calm-dark.webp">
+          <img src="docs/pictures/level-calm.webp" alt="The same 100 services with the lines that a flow uses" width="100%">
+        </picture>
+      </a>
+      <p><b>Calm</b><br>Adds the lines of flows, what travels on them, and a legend. This is how it opens.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ronfalafel.github.io/stack-atlas/harbor/?level=detailed">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/level-detailed-dark.webp">
+          <img src="docs/pictures/level-detailed.webp" alt="The same 100 services with nearly all their lines" width="100%">
+        </picture>
+      </a>
+      <p><b>Detailed</b><br>Adds the other lines, and what is not in production.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ronfalafel.github.io/stack-atlas/harbor/?level=full">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/level-full-dark.webp">
+          <img src="docs/pictures/level-full.webp" alt="The same 100 services with all lines, and the card about the map open" width="100%">
+        </picture>
+      </a>
+      <p><b>Full</b><br>Shows everything there is, with every card unfolded.</p>
+    </td>
+  </tr>
+</table>
 
 ## Examples
 

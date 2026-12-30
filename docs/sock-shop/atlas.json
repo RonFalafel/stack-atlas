@@ -1,6 +1,7 @@
 {
   "title": "Sock Shop",
   "text": "A demo web shop that sells socks. Live means: in its main Kubernetes files. Partial means: only on Docker Compose, or only with an add-on. Read from the newest code of each repo; the Kubernetes files pin older images. An example of stack-atlas, not made by the Sock Shop project.",
+  "back": {"label": "GitHub", "url": "https://github.com/RonFalafel/stack-atlas"},
   "repos": {
     "carts": "https://github.com/microservices-demo/carts",
     "catalogue": "https://github.com/microservices-demo/catalogue",

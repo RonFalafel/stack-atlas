@@ -112,6 +112,7 @@ def write(folder):
         (folder / "layout" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
     areas = [{"id": a[0], "name": a[1], "color": a[2], "groups": [dict(id=g[0], name=g[1], **({"color": g[3]} if len(g) > 3 else {})) for g in t["group"] if g[2] == a[0]]} for a in t["area"]]
     about = {"title": "Harbor (made up)", "text": "A made-up marketplace with 100 services, to test the atlas.", "areas": areas,
+             "back": {"label": "GitHub", "url": "https://github.com/RonFalafel/stack-atlas"},
              "repos": {r: "https://example.com/harbor/" + r for r in files if r != "vendors"},
              "mainPath": ["web-shop", "edge-gateway", "bff-shop", "checkout-service", "order-service", "warehouse-router", "pick-pack", "shipment-service", "courier-dispatch"]}
     (folder / "atlas.json").write_text(json.dumps(about, indent=1), encoding="utf-8")

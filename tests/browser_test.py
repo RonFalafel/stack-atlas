@@ -389,6 +389,25 @@ def main():
         check("Full opens with the card about the map", shown("#card") and address() == "#about")
         open_("svc-" + one)
         check("but not over what a link asks for", address() == "#svc-" + one and page.locator("#card details.api:not([open])").count() == 0)
+        # a link may ask for a level, for that visit only
+        now, kept = "settings.level", "JSON.parse(localStorage.getItem('stack-atlas-look')).level"
+        page.evaluate("localStorage.setItem('stack-atlas-look', JSON.stringify({level: 'detailed'}))")
+        leave(page)
+        page.goto(url + "?level=clean#svc-" + one)
+        check("a link opens the page at its level, and at its place", page.evaluate(now) == "clean" and address() == "#svc-" + one)
+        page.evaluate("change('theme', 'dark')")
+        check("which is not kept for the next visit", page.evaluate(now) == "clean" and page.evaluate(kept) == "detailed")
+        page.evaluate("change('level', 'full')")
+        check("unless the reader picks a level", page.evaluate(kept) == "full")
+        for odd in ("loud", "toString", ""):
+            leave(page)
+            page.goto(url + "?level=" + odd)
+            check("a level that does not exist changes nothing: %r" % odd, page.evaluate(now) == "full" and page.locator(".node").count() == len(d["services"]))
+        back = page.evaluate("D.back")
+        check("the way back is there when the atlas has one", shown("#back") == bool(back))
+        if back:
+            check("it says where it leads", page.locator("#back").inner_text() == back["label"] and page.locator("#back").get_attribute("href") == back["url"])
+            check("the title still fits next to it", page.evaluate("(e => e.scrollWidth <= e.clientWidth)(document.getElementById('title'))"))
         page.evaluate("localStorage.clear()")
 
         # the card about the map
@@ -608,7 +627,7 @@ def main():
             check("no sideways scroll at %d" % w, small.evaluate("document.documentElement.scrollWidth <= innerWidth"))
             open_("svc-" + one, small)
             check("a card at %d" % w, small.locator("#card").is_visible())
-            out = small.evaluate("[...document.querySelectorAll('header button, #q, #card .x')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.left < 0 || r.right > innerWidth); }).map(e => e.textContent || e.id)")
+            out = small.evaluate("[...document.querySelectorAll('header button, #back, #q, #card .x')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.left < 0 || r.right > innerWidth); }).map(e => e.textContent || e.id)")
             check("every button is on the screen at %d: %s" % (w, out), not out)
             open_("", small)
             small.locator('[data-menu="Settings"]').click()

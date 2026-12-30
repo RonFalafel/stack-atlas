@@ -17,7 +17,7 @@ FIELDS = {
                 "owners": "texts", "people": "texts", "aliases": "texts", "proof": "texts", "links": "items", "runs": "any"},
     "API": {"from": "text", "to": "text", "kind": "text", "name": "text", "carries": "text", "text": "text", "status": "text", "note": "text", "pulled": "yes or no",
             "example": "items", "proof": "texts"},
-    "atlas": {"title": "text", "text": "text", "repos": "object", "areas": "items", "mainPath": "texts", "quiet": "texts", "home": "text"},
+    "atlas": {"title": "text", "text": "text", "repos": "object", "areas": "items", "mainPath": "texts", "quiet": "texts", "home": "text", "back": "object"},
     "area": {"id": "text", "name": "text", "color": "text", "text": "text", "many": "text", "groups": "items"},
     "group": {"id": "text", "name": "text", "color": "text", "text": "text"},
     "flow": FLOW, "step": STEP, "change": {"service": "text", "job": "text"},
@@ -115,6 +115,9 @@ def load(folder):
     if not shape(m, "atlas.json", "atlas", m.about, "the file"):
         m.about = m.about if isinstance(m.about, dict) else {}
         return m
+    back = m.about.get("back")
+    if back and shape(m, "atlas.json", "link", back, '"back"') and not (back.get("label") and re.match(r"(?i)https?://|[^:]*$", back["url"])):
+        m.error('atlas.json: "back" needs a label and a url, a web address or a path such as "../"')
     m.areas = m.about.get("areas", [])
     for path in sorted((folder / "facts").glob("*.json")):
         data, where = read_json(m, path), "facts/" + path.name

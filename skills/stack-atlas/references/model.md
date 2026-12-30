@@ -34,6 +34,7 @@ Unknown fields are errors, so a typo doesn't get lost. Ids have small letters, d
 - **mainPath**: the one path that explains the system, 4 to 10 services. Drawn thick and blue, so there must be an API between each two of them.
 - **many** (optional, on an area): "one per shop" or "50 of these", for a part that exists many times, such as the tills in each shop. It is drawn as a stack.
 - **home** (optional): the address or path where this folder is kept, for the "Link for Claude" button. The page finds the folder by itself when it stands in it; without both, the button copies the facts.
+- **back** (optional): `{"label": "Docs", "url": "https://..."}`, a button in front of the title, for an atlas that is part of a website or a repo.
 - **quiet** (optional): services that nearly everything talks to, such as metrics or settings. Most of their lines show only when someone points at them. Left out, the build picks those with far more neighbours than the others (in a small system about half of all services, in a big one 12 or more) and says which. Look if you agree. `[]` turns it off.
 - **repos**: the name that proofs use, which is also the name of the clone's folder, and the URL that turns every proof into a link.
 

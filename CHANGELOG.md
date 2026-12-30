@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `back` in `atlas.json`: a button in front of the title that leads back to your website or repo.
+- `?level=clean`, `calm`, `detailed` or `full` in the address opens the page at that level of detail.
+
 ## 1.0.0
 
 The first public version.
