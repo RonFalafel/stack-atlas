@@ -247,7 +247,7 @@ function move(to) {
   if (calm.matches || document.hidden || !box.ready) { box = { ...to, ready: true }; place(); return; }
   const from = { ...box }, t0 = performance.now();
   const tick = (t) => {
-    const q = Math.min(1, (t - t0) / 260), e = 1 - (1 - q) ** 3;
+    const q = Math.max(0, Math.min(1, (t - t0) / 260)), e = 1 - (1 - q) ** 3;      /* a late frame carries a time from before t0 */
     box = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, k: from.k + (to.k - from.k) * e, ready: true };
     place();
     if (q < 1) moving = requestAnimationFrame(tick);
@@ -1080,8 +1080,8 @@ addEventListener("keydown", (e) => {
   else if ((e.key === "Enter" || e.key === " ") && e.target.closest(".node")) { e.preventDefault(); const n = e.target.closest(".node"); n.dataset.svc ? pickService(n.dataset.svc) : pickGroup(n.dataset.group); focusCard(); }
   else if (flow && e.key === " " && !e.target.closest("button, summary, a")) { e.preventDefault(); play(); }
 });
-let size = 0;
-addEventListener("resize", () => { clearTimeout(size); size = setTimeout(() => { placeLegend(); fit(); if (parked) parked.box = null; if (flow?.from) flow.from.box = null; if (flow?.step) { const s = flow.f.steps[flow.step - 1]; reveal([s.from, s.to], lineOf(s)); } else if (sel?.kind === "svc") reveal([sel.id]); }, 80); });
+let size = 0;                                            /* no ride for the map here: reveal looks at where it stands */
+addEventListener("resize", () => { clearTimeout(size); size = setTimeout(() => { placeLegend(); box.ready = false; fit(); if (parked) parked.box = null; if (flow?.from) flow.from.box = null; if (flow?.step) { const s = flow.f.steps[flow.step - 1]; reveal([s.from, s.to], lineOf(s)); } else if (sel?.kind === "svc") reveal([sel.id]); }, 80); });
 
 $("title").textContent = D.title; $("title").title = D.text;
 if (D.back) {

@@ -71,7 +71,7 @@ def main():
         problems = []
 
         def fresh(w=1440, h=810, **more):
-            page = browser.new_page(viewport={"width": w, "height": h}, reduced_motion="reduce", **more)
+            page = browser.new_page(viewport={"width": w, "height": h}, **{"reduced_motion": "reduce", **more})
             page.set_default_timeout(8000)
             page.set_default_navigation_timeout(30000)
             page.on("pageerror", lambda e: problems.append(str(e)))
@@ -653,6 +653,28 @@ def main():
                 high = small.evaluate("[document.getElementById('player').offsetHeight, document.querySelector('#player .said').offsetWidth]")
                 check("the bar of %s stays low at %d: %s" % (i, w, high), high[0] < 190 and high[1] > 250)
             small.close()
+        # the map moves in these two: a phone that resizes the page, and a computer that is slow to draw
+        small = fresh(390, 844, reduced_motion="no-preference")
+        open_("svc-" + one, small)
+        small.set_viewport_size({"width": 390, "height": 780})
+        small.wait_for_timeout(700)
+        seen = small.evaluate("""() => { const n = document.querySelector('.node.sel').getBoundingClientRect(), s = document.getElementById('stage').getBoundingClientRect(), c = document.getElementById('card').getBoundingClientRect();
+            return n.top >= s.top && n.bottom <= c.top && n.left >= 0 && n.right <= innerWidth && box.k > 0.6; }""")
+        check("a chosen service stays in view when a phone resizes the page", seen)
+        small.close()
+        slow = fresh(reduced_motion="no-preference")
+        slow.add_init_script("{ const real = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => real(t => f(t - 900)); }")
+        try:
+            slow.goto(url + "#svc-" + one, timeout=8000)
+            slow.wait_for_function("box.k > 0 && document.querySelector('.node.sel')", timeout=8000)
+            slow.wait_for_timeout(1500)
+            slow.wait_for_function("box.k > 0", timeout=8000)
+            alive = True
+        except Error:
+            alive = False
+        check("a frame that comes late does not freeze the page", alive)
+        slow.close()
+
         r = subprocess.run([sys.executable, str(ATLAS), "shot", str(corners()), "nothing"], capture_output=True, encoding="utf-8")
         check("shot fails for a view that is not there", r.returncode == 1 and 'no view "nothing"' in r.stdout)
         r = subprocess.run([sys.executable, str(ATLAS), "shot", str(corners()), "map", "board", "--detail", "calm"], capture_output=True, encoding="utf-8")
