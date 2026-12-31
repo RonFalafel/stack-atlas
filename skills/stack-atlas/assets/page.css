@@ -2,7 +2,8 @@
 @font-face { font-family: "DM Mono"; font-weight: 400; src: url(data:font/woff2;base64,%%MONO%%) format("woff2"); }
 @font-face { font-family: "DM Mono"; font-weight: 500; src: url(data:font/woff2;base64,%%MONO5%%) format("woff2"); }
 
-/* ==== 1. Colours. Areas and groups name one of seven colours, flows take ten more in turn. */
+/* ==== 1. Colours. Areas and groups name one of six colours, flows take ten more in turn. Only what is new
+ * in a proposal is orange (--fresh); --orange is for atlases that chose it for an area before that. */
 :root {
   color-scheme: light;
   --ground: #f8f8fc; --grain: #d9dbea; --surface: #fff; --well: #f1f2f9; --edge: #dcdeeb; --hover: #eeeffc;
@@ -11,7 +12,7 @@
   --data: #7a80a0; --data-2: #b5b9d0; --data-3: #333859; --fresh: #b45310; --good: #2a7848; --care: #a35500;
   --blue: #2766c4; --green: #35824a; --orange: #c2761b; --purple: #7a51a8; --teal: #177d87; --pink: #b93f76; --gray: #6a7588;
   --wash: 7%; --rim: 47%; --name: 85%;
-  --f0: #4353dc; --f1: #d9480f; --f2: #0b8a8f; --f3: #b5179e; --f4: #5c8a00; --f5: #b38600; --f6: #7a4a21; --f7: #e0559a; --f8: #5b6577; --f9: #1f8fd0;
+  --f0: #4353dc; --f1: #cf2f35; --f2: #0b8a8f; --f3: #b5179e; --f4: #5c8a00; --f5: #b38600; --f6: #7a4a21; --f7: #e0559a; --f8: #5b6577; --f9: #1f8fd0;
   --lift: 0 2px 4px #16182b0d, 0 10px 28px #16182b21; --relief: drop-shadow(0 1px 1px #16182b1f);
   --way: color-mix(in srgb, var(--main) 62%, var(--surface));
   --words: "Nunito Sans", ui-sans-serif, system-ui, "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans", sans-serif;
@@ -25,7 +26,7 @@
   --data: #868cab; --data-2: #50556f; --data-3: #cdd2e8; --fresh: #ffa24b; --good: #7ac995; --care: #ffb765;
   --blue: #80b2f9; --green: #84c791; --orange: #e8b36a; --purple: #c0a1e8; --teal: #6fc6d0; --pink: #ea92ba; --gray: #9ba7ba;
   --wash: 7%; --rim: 41%; --name: 88%;
-  --f0: #8f9bff; --f1: #ff8a5c; --f2: #45c9c4; --f3: #ec7fdc; --f4: #a9cf4a; --f5: #f0c443; --f6: #c99a6b; --f7: #ffa6cd; --f8: #a3aec2; --f9: #63bdf2;
+  --f0: #8f9bff; --f1: #ff7a7a; --f2: #45c9c4; --f3: #ec7fdc; --f4: #a9cf4a; --f5: #f0c443; --f6: #c99a6b; --f7: #ffa6cd; --f8: #a3aec2; --f9: #63bdf2;
   --lift: 0 2px 4px #0005, 0 12px 32px #0009; --relief: drop-shadow(0 1px 1px #0008);
 }
 

@@ -397,6 +397,15 @@ class Facts(Temp):
         self.assertEqual(m.errors, [])
         self.assertTrue(any("is a fact now" in w for w in m.warnings))
 
+    def test_orange_is_kept_for_what_is_new(self):
+        about = json.loads((small(self.dir) / "atlas.json").read_text(encoding="utf-8"))
+        about["areas"][0]["color"] = "orange"
+        (self.dir / "atlas.json").write_text(json.dumps(about), encoding="utf-8")
+        m = model.load(self.dir)
+        self.assertEqual(m.errors, [])
+        self.assertTrue(any("is orange" in w for w in m.warnings))
+        self.assertNotIn("orange", model.COLORS)
+
 
 class Commands(Temp):
     def run_atlas(self, *args, ok=True, terminal="utf-8"):

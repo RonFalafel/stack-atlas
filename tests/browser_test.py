@@ -296,6 +296,17 @@ def main():
         check("%d of %d labels cover a title: %s" % (len(over), seen, over[:3]), len(over) <= seen * 0.05)
         check("a label is as wide as its text: %s" % loose[:3], not loose)
 
+        # orange says new, so no flow and no area may look like it
+        orange = page.evaluate("""() => {
+            const paint = document.createElement('canvas').getContext('2d'), out = [];
+            const hsv = name => { paint.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); const [r, g, b] = [1, 3, 5].map(i => parseInt(paint.fillStyle.slice(i, i + 2), 16) / 255), v = Math.max(r, g, b), d = v - Math.min(r, g, b);
+                return [(d ? v === r ? (g - b) / d : v === g ? 2 + (b - r) / d : 4 + (r - g) / d : 0) * 60, v && d / v, v]; };
+            const names = [...Array(10).keys()].map(n => '--f' + n).concat(D.areas.flatMap(a => [a, ...a.groups]).filter(x => x.color).map(x => '--' + x.color)), was = document.documentElement.dataset.theme;
+            for (const theme of ['light', 'dark']) { document.documentElement.dataset.theme = theme; const [fresh] = hsv('--fresh');
+                for (const n of names) { const [h, s, v] = hsv(n); if (Math.abs(h - fresh) < 14 && s > .5 && v > .6) out.push(theme + n); } }
+            document.documentElement.dataset.theme = was; return out; }""")
+        check("only what is new is orange: %s" % orange, not orange)
+
         # the link for Claude
         open_("")
         page.wait_for_function("folder")

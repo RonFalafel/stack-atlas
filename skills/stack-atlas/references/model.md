@@ -21,7 +21,7 @@ Unknown fields are errors, so a typo doesn't get lost. Ids have small letters, d
   "text": "One sentence about the system.",
   "repos": {"checkout": "https://github.com/harbor/checkout"},
   "areas": [
-    {"id": "clients", "name": "Clients", "color": "orange"},
+    {"id": "clients", "name": "Clients", "color": "teal"},
     {"id": "platform", "name": "Harbor platform", "color": "blue", "text": "Runs in one cluster.",
      "groups": [{"id": "payments", "name": "Payments", "color": "green"}, {"id": "orders", "name": "Orders"}]}
   ],
@@ -29,7 +29,7 @@ Unknown fields are errors, so a typo doesn't get lost. Ids have small letters, d
 }
 ```
 
-- **Area**: a big part of the map, such as clients, your platform, data stores, third parties. 3 to 6 of them. Colors: blue, green, orange, purple, teal, pink, gray.
+- **Area**: a big part of the map, such as clients, your platform, data stores, third parties. 3 to 6 of them. Colors: blue, green, purple, teal, pink, gray. Orange is only for what is new in a proposal.
 - **Group**: services that belong together, by job and not by repo. 2 to 8 services each. Give a color only to one or two groups that matter most.
 - **mainPath**: the one path that explains the system, 4 to 10 services. Drawn thick and blue, so there must be an API between each two of them.
 - **many** (optional, on an area): "one per shop" or "50 of these", for a part that exists many times, such as the tills in each shop. It is drawn as a stack.

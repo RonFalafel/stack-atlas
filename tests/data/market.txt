@@ -3,7 +3,7 @@
 @area
 clients | Clients | teal
 platform | Harbor platform | blue
-vendors | Other companies | orange
+vendors | Other companies | purple
 stores | Data stores | green
 watch | Watching it run | gray
 @group
