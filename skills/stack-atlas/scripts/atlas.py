@@ -599,7 +599,7 @@ def cmd_init(args):
     for d in ("facts", "flows", "missions", "proposals", "icons", "layout"):
         (folder / d).mkdir(parents=True, exist_ok=True)
     about = {"title": args.title or "Atlas", "text": "", "repos": {}, "mainPath": [], "areas": [
-        {"id": "clients", "name": "Clients", "color": "orange", "groups": []},
+        {"id": "clients", "name": "Clients", "color": "teal", "groups": []},
         {"id": "platform", "name": "Platform", "color": "blue", "groups": []},
         {"id": "stores", "name": "Data stores", "color": "green", "groups": []},
         {"id": "vendors", "name": "Third parties", "color": "purple", "groups": []}]}

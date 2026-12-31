@@ -18,7 +18,7 @@
     {
       "id": "clients",
       "name": "Shoppers",
-      "color": "orange"
+      "color": "pink"
     },
     {
       "id": "shop",
@@ -54,7 +54,7 @@
     {
       "id": "numbers",
       "name": "Metrics add-on",
-      "color": "pink",
+      "color": "gray",
       "text": "Not part of the normal install. The repo also has an old add-on for automatic scaling (heapster, with an InfluxDB and a Grafana of its own), which is not drawn."
     },
     {

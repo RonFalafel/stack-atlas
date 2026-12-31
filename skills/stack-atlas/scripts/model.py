@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 STATUS = ("live", "partial", "dev", "off", "planned", "unknown")
-COLORS = ("blue", "green", "orange", "purple", "teal", "pink", "gray")
+COLORS = ("blue", "green", "purple", "teal", "pink", "gray")          # orange is what is new, in a proposal
 PROOF = re.compile(r"^([\w.-]+)/(.+?):(\d+)(?:-(\d+))?@([0-9a-f]{7,40})$")
 ID = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*")
 
@@ -149,7 +149,9 @@ def check(m):
     groups = {}
     for a in m.areas:
         for x in [a] + a.get("groups", []):
-            if x.get("color") and x["color"] not in COLORS:
+            if x.get("color") == "orange":           # version 1.0.0 offered it
+                m.warn('atlas.json: "%s" is orange, the color of what is new in a proposal. Choose one of %s' % (x.get("id"), ", ".join(COLORS)))
+            elif x.get("color") and x["color"] not in COLORS:
                 m.error('atlas.json: "%s": color must be one of %s' % (x.get("id"), ", ".join(COLORS)))
         for g in a.get("groups", []):
             if g["id"] in groups:
