@@ -4,8 +4,8 @@
 
 - `back` in `atlas.json`: a button in front of the title that leads back to your website or repo.
 - `?level=clean`, `calm`, `detailed` or `full` in the address opens the page at that level of detail.
-- Fixed: on a slow computer the page could freeze while the map moved.
-- Fixed: on a phone, a link to a service opened on an empty piece of the map, with the service behind its card.
+- Fixed: the page could freeze while the map moved on a slow computer, and in a frame without a size.
+- Fixed: on a phone, a link to a service, a line or an area opened on the whole map, with what it meant tiny or behind its card.
 
 ## 1.0.0
 
